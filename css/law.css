@@ -206,7 +206,7 @@
 .eng .law-nav a:hover { color: var(--eng); }
 .eng .law-rule { background: none; }
 .eng .law-hero__paint { width: min(calc(100% - 150px), 1290px, max(240px, calc(100svh - 300px)) * 1916 / 640); }
-.eng .law-hero__intro { max-width: 1100px; }
+.eng .law-hero__intro { max-width: 830px; }
 /* Programmes: 4 x 2 cells, icon + name; the cell fills orange on hover */
 .eng-progs { padding: 40px 60px 0; }
 .eng-progs__grid { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); row-gap: 36px; }
@@ -215,6 +215,9 @@
 .eng-prog svg { flex: none; color: var(--eng); transition: color .25s; }
 .eng-prog:hover, .eng-prog:focus-visible { background: var(--eng); border-right-color: var(--eng); color: #fff; }
 .eng-prog:hover svg, .eng-prog:focus-visible svg { color: #fff; }
+/* As in the design, the first programme is filled until another is hovered */
+.eng-progs__grid:not(:hover) .eng-prog:first-child { background: var(--eng); border-right-color: var(--eng); color: #fff; }
+.eng-progs__grid:not(:hover) .eng-prog:first-child svg { color: #fff; }
 /* Beyond the classroom: four photo cards */
 .eng .journey { padding-top: 60px; }
 .eng:not(.is-mobile) .journey__list { grid-template-columns: repeat(4, 1fr); max-width: 1076px; }
@@ -264,14 +267,14 @@
 .sci-degrees .law-title span { color: #303030; }
 .sci .sci-degrees .campus__marquee { margin: 0; }
 .sci-subject { flex: none; margin: 0 7px 0 0; text-align: center; }
-.sci-subject img { display: block; width: 100%; height: auto; object-fit: cover; border-radius: 0 0 8px 8px; }
+.sci-subject img { display: block; width: 100%; height: auto; object-fit: cover; border-radius: 10px; }
 .sci-subject figcaption { margin-top: 18px; font-size: 20px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: #0b1f3a; }
 .sci-subject--physics { width: calc(100vw * 682 / 1440); }
 .sci-subject--physics img { aspect-ratio: 682 / 414; }
 .sci-subject--chemistry { width: calc(100vw * 479 / 1440); }
-.sci-subject--chemistry img { aspect-ratio: 479 / 382; border-radius: 8px; }
+.sci-subject--chemistry img { aspect-ratio: 479 / 382; border-radius: 10px; }
 .sci-subject--maths { width: calc(100vw * 400 / 1440); }
-.sci-subject--maths img { aspect-ratio: 400 / 414; border-radius: 8px; }
+.sci-subject--maths img { aspect-ratio: 400 / 414; border-radius: 10px; }
 .sci .sci-degrees .campus__foot { margin: 60px 60px 0; }
 /* Economics meets data: tower bottom-left, heading, numbered list right of a divider */
 .sci-econ { padding-top: 24px; }
@@ -292,7 +295,7 @@
 .sci-path__list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 clamp(48px, 7vw, 100px); max-width: 1290px; margin: 56px auto 0; list-style: none; }
 .sci-step:nth-child(odd) { margin-top: 74px; }
 .sci-step__media { position: relative; }
-.sci-step__media img { display: block; width: 100%; height: auto; aspect-ratio: 266 / 192; object-fit: cover; border-radius: 8px; }
+.sci-step__media img { display: block; width: 100%; height: auto; aspect-ratio: 266 / 192; object-fit: cover; border-radius: 10px; }
 .sci-step__link { position: absolute; left: 100%; width: clamp(48px, 7vw, 100px); height: 74px; color: #f4b400; }
 .sci-step__link--up { bottom: 50%; }
 .sci-step__link--down { top: 50%; }
@@ -302,10 +305,11 @@
 /* Learn from researchers: title, three photos fading at the outer edges, copy */
 .sci-mentors { display: grid; grid-template-columns: 250px 1fr 310px; gap: 40px; align-items: start; padding: 30px 60px 0; }
 .sci-mentors .law-title i, .sci-mentors .law-title span { display: block; }
-.sci-mentors__photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-.sci-mentors__photos img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 8px; }
-.sci-mentors__photos img:first-child { -webkit-mask-image: linear-gradient(90deg, transparent, #000 45%); mask-image: linear-gradient(90deg, transparent, #000 45%); }
-.sci-mentors__photos img:last-child { -webkit-mask-image: linear-gradient(270deg, transparent, #000 45%); mask-image: linear-gradient(270deg, transparent, #000 45%); }
+/* Researchers slider: three photos in view, the outer edges fade as in the design */
+.sci-mentors__photos { min-width: 0; overflow: hidden; padding: 4px 0; cursor: grab; touch-action: pan-y; user-select: none; -webkit-mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent); mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent); }
+.sci-mentors__photos:active { cursor: grabbing; }
+.sci-mentors__track { display: flex; gap: 8px; transition: transform .8s cubic-bezier(.6, .05, .25, 1); }
+.sci-mentors__photos img { flex: 0 0 calc((100% - 16px) / 3); display: block; width: calc((100% - 16px) / 3); height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 10px; pointer-events: none; }
 .sci .sci-mentors__copy p { font-size: 15px; }
 .sci .sci-mentors__copy p + p { margin-top: 22px; }
 .sci-mentors__cta { font-weight: 600; color: #454b51; }
@@ -382,3 +386,327 @@
 /* Tablets: pull the law header in so its links clear the centred logo */
 @media (min-width: 768px) and (max-width: 1100px) { .law:not(.eng, .sci) .law-header__bar { margin: 0 24px; } .law:not(.eng, .sci) .law-nav { gap: 16px; } }
 @media (min-width: 768px) and (max-width: 1100px) { .law:not(.eng, .sci) .academics__body { width: min(413px, calc(50% - 16px)); } }
+
+/* ---------- Subtle motion for the law, engineering and science pages ----------
+   Hover: photos ease in, icons nudge. Scroll (where supported): items rise in a light stagger. */
+.journey__photo, .sci-step__media img, .sci-mentors__photos img, .campus__photo, .sci-subject img, .faculty__photo { transition: transform .7s cubic-bezier(.2, .7, .2, 1), filter .7s ease; }
+.journey__item { overflow: visible; }
+.sci-step:hover .sci-step__media img { transform: scale(1.035); filter: saturate(1.08); }
+/* Journey photos zoom inside a fixed rounded frame */
+.journey__frame { display: block; overflow: hidden; border-radius: 10px; }
+.journey__frame .journey__photo { display: block; border-radius: 0; }
+.journey__item:hover .journey__photo { transform: scale(1.08); filter: saturate(1.08); }
+.is-mobile .journey__frame { flex: none; width: 88px; border-radius: 10px; }
+.is-mobile .journey__frame .journey__photo { width: 100%; }
+.campus__photo:hover, .sci-subject:hover img { transform: translateY(-4px); filter: saturate(1.08); }
+.faculty__person:hover .faculty__photo { transform: scale(1.02); }
+.eng-prog svg { transition: color .25s, transform .4s cubic-bezier(.2, .7, .2, 1); }
+.eng-prog:hover svg { transform: translateX(3px) rotate(-8deg); }
+.law-more svg { transition: transform .3s ease; }
+.law-more:hover svg { transform: translateX(4px); }
+.sci-econ__list li { transition: background-color .3s ease; }
+.sci-num { display: inline-block; transition: transform .4s cubic-bezier(.2, .7, .2, 1); }
+.sci-econ__list li:hover .sci-num { transform: translateX(4px); }
+/* The dashed curves between steps keep a slow flow */
+.sci-step__link use { stroke-dasharray: 4.5 7; animation: sciFlow 2.4s linear infinite; }
+@keyframes sciFlow { to { stroke-dashoffset: -23; } }
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .journey__item, .eng-prog, .sci-econ__list li, .sci-step, .sci-mentors__photos, .sci-mentors__copy p, .sci-econ__head > :not(.law-title), .sci-subject figcaption {
+      animation: lawRise linear both; animation-timeline: view();
+      animation-range: entry calc(5% + var(--i, 0) * 7%) entry calc(70% + var(--i, 0) * 7%);
+    }
+    :is(.journey__item, .eng-prog, .sci-econ__list li, .sci-step, .sci-mentors__photos, .sci-mentors__copy p, .sci-econ__head > *):nth-child(2) { --i: 1; }
+    :is(.journey__item, .eng-prog, .sci-econ__list li, .sci-step, .sci-mentors__photos, .sci-mentors__copy p, .sci-econ__head > *):nth-child(3) { --i: 2; }
+    :is(.journey__item, .eng-prog, .sci-econ__list li, .sci-step, .sci-mentors__photos, .sci-mentors__copy p, .sci-econ__head > *):nth-child(4) { --i: 3; }
+    :is(.journey__item, .sci-econ__head > *):nth-child(5) { --i: 4; }
+    .eng-prog:nth-child(n + 5) { --i: calc(var(--n) * 1); }
+    .eng-prog:nth-child(5) { --n: 0; } .eng-prog:nth-child(6) { --n: 1; } .eng-prog:nth-child(7) { --n: 2; } .eng-prog:nth-child(8) { --n: 3; }
+    /* Titles rise a moment before the content under them */
+    .law-title { animation: lawRise linear both; animation-timeline: view(); animation-range: entry 5% entry 65%; }
+    /* Photos and illustrations drift gently as the page scrolls */
+    .faculty__photo, .sci-econ__tower, .academics__tower { animation: lawDrift linear both; animation-timeline: view(); animation-range: cover; }
+    .sci-econ__list { animation: lawLine linear both; animation-timeline: view(); animation-range: entry 0% entry 80%; }
+  }
+}
+@keyframes lawRise { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+@keyframes lawDrift { from { translate: 0 18px; } to { translate: 0 -18px; } }
+@keyframes lawLine { from { border-left-color: transparent; } to { border-left-color: var(--ice-line); } }
+@media (prefers-reduced-motion: reduce) {
+  .sci-step__link use { animation: none; }
+  .journey__photo, .sci-step__media img, .sci-mentors__photos img, .campus__photo, .sci-subject img, .faculty__photo, .eng-prog svg, .sci-num, .law-more svg { transition: none; }
+}
+/* The divider under the four steps sits well below them, as in the design */
+.law.sci main > section.sci-path:has(+ .law-rule) { padding-bottom: 210px; }
+.law.sci.is-mobile main > section.sci-path:has(+ .law-rule) { padding-bottom: 100px; }
+.sci:not(.is-mobile) .sci-path__list { max-width: none; margin: 56px 27px 0; padding: 0; }
+.sci-path__list { padding: 0; }
+.sci:not(.is-mobile) .sci-step h3 { font-size: 20px; }
+.sci:not(.is-mobile) .sci-step p { max-width: 250px; font-size: 16px; line-height: 23px; }
+.law .campus__photo, .faculty__photo { border-radius: 10px; }
+/* Eng/sci fountains are cut just below the basin rim, like the law page */
+:is(.eng, .sci) .foundation__art { overflow: hidden; }
+.law.eng .foundation__art.law-paint { height: calc(100vw * 362 / 2000); }
+.law.sci .foundation__art.law-paint { height: calc(100vw * 368 / 2000); }
+.law.eng.is-mobile .foundation__art.law-paint { height: 85px; }
+.law.sci.is-mobile .foundation__art.law-paint { height: 84px; }
+
+/* ---------- School of Commerce (body.law.com): the law layout in purple and navy ---------- */
+.com { --com: #6e1ba9; --com-navy: #172c46; --com-line: #eaeaea; }
+.com .law-title { font-size: 44px; line-height: 1.18; color: var(--com-navy); }
+.com .law-title i { color: var(--com); }
+.com .law-brand i { color: var(--com); }
+.com .law-brand { color: #000; }
+.com .law-nav { gap: 30px; font-size: 13px; }
+.com .law-nav a:hover { color: var(--com); }
+.com .law-more { color: #ff8a00; }
+.com:not(.is-mobile) .law-hero__paint { width: min(calc(100% - 150px), 1200px, max(240px, calc(100svh - 300px)) * 1916 / 685); }
+.com .law-hero__intro { max-width: 700px; }
+.com main > section:not(.law-hero, .com-stats) { padding-top: 200px; }
+
+/* Why study here: four big numbers split by thin rules */
+.com-stats { padding: 69px 60px 0; }
+/* Columns size to their two-line captions, as in the design */
+.com-stats__list { display: flex; justify-content: center; list-style: none; }
+.com-stats__list li { flex: none; display: flex; flex-direction: column; align-items: center; gap: 30px; padding: 0 min(28px, 1.95vw) 6px; border-left: 1px solid var(--com-line); text-align: center; }
+.com-stats__list li:first-child { border-left: 0; }
+.com-stats b { font-family: var(--serif); font-weight: 400; font-size: clamp(88px, 8.4vw, 124px); line-height: .85; color: var(--com-navy); }
+.com-stats span { font-size: clamp(14px, 1.11vw, 16px); line-height: 22px; color: #303030; white-space: nowrap; }
+
+/* Programme cards: the first is filled until another is hovered */
+.com-progs { padding-inline: 42px; }
+.com-progs__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; max-width: 1356px; margin: 0 auto; }
+.com-prog { position: relative; display: flex; flex-direction: column; align-items: center; min-height: 343px; padding: 52px 20px 42px; border: 1px solid var(--com-line); border-radius: 10px; text-align: center; color: var(--com-navy); transition: background-color .3s, border-color .3s, color .3s; }
+.com-prog h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 2.8vw, 40px); line-height: 1.12; }
+.com-prog h3 span { display: block; margin-top: 4px; font-family: var(--sans, inherit); font-size: 19px; line-height: 1.3; }
+.law .com-prog p { margin-top: auto; padding-top: 32px; max-width: 360px; font-size: 16px; line-height: 22px; color: #454b51; transition: color .3s; }
+.com-prog__arrow { position: absolute; top: 12px; right: 12px; color: #faf7f0; opacity: 0; transition: opacity .3s, transform .3s; }
+.com-prog:hover, .com-prog:focus-visible { background: var(--com); border-color: var(--com); color: #fff; }
+.com-prog:hover p, .com-prog:focus-visible p { color: #fff; }
+.com-prog:hover .com-prog__arrow, .com-prog:focus-visible .com-prog__arrow { opacity: 1; }
+.com-prog:hover .com-prog__arrow { transform: translate(2px, -2px); }
+
+/* Our story reuses the law page's tower-and-trees block */
+.com .academics__head { left: 30.5%; top: 42px; }
+.com .academics__head p { margin-top: 10px; line-height: 22px; }
+.com .academics__body { top: 175px; width: min(560px, calc(50% - 40px)); }
+
+/* Two programmes: one bordered card, two columns */
+.com-paths { padding-inline: 60px; text-align: center; }
+.com-paths .law-title i, .com-paths .law-title span { display: block; }
+.com-paths__card { display: grid; grid-template-columns: 1fr 1fr; max-width: 1232px; margin: 50px auto 0; border: 1px solid var(--com-line); border-radius: 10px; text-align: left; }
+.com-path { display: flex; flex-direction: column; padding: 30px 30px 28px; }
+.com-path + .com-path { border-left: 1px solid var(--com-line); }
+.com-path > * { padding: 26px 0; border-top: 1px solid var(--com-line); }
+.com-path > :first-child { padding-top: 0; border-top: 0; }
+.com-path > :last-child { padding-bottom: 0; }
+.com-path h3 { font-size: 19px; font-weight: 500; line-height: 1.3; color: var(--com-navy); }
+.law .com-path__head p { margin-top: 4px; font-size: 15px; color: var(--com-navy); }
+.law .com-path p b { font-weight: 600; color: #000; }
+.law .com-path > p { font-size: 15.5px; line-height: 22px; color: #000; }
+.com-path__credits strong { display: block; font-size: 19px; font-weight: 500; color: var(--com-navy); }
+.com-path__credits span { display: block; margin-top: 6px; font-size: 15px; color: #000; }
+
+/* Campus life: a moving strip of photos under a left-aligned title */
+.com .campus .wrap { padding: 0 65px; max-width: none; }
+.com .campus .law-title { margin-bottom: 18px; }
+.com .campus__marquee { margin: 0; }
+
+.com .campus__photo { margin-right: 10px; border-radius: 10px; }
+.com:not(.is-mobile) .campus__photo--1 { width: calc(100vw * 666 / 1440); aspect-ratio: 665 / 382; }
+.com:not(.is-mobile) .campus__photo--2 { width: calc(100vw * 628 / 1440); aspect-ratio: 622 / 382; }
+.com:not(.is-mobile) .campus__photo--3 { width: calc(100vw * 596 / 1440); aspect-ratio: 1588 / 1266; }
+
+/* Admissions */
+.com .foundation__copy { max-width: 640px; }
+.law.com .foundation__copy p { max-width: 460px; margin-inline: auto; }
+.com .foundation .law-more { color: var(--com); }
+.com .foundation .law-title span { white-space: nowrap; }
+.com .foundation__art { margin-top: 70px; }
+
+/* Below 1280px the four captions no longer fit on one row: two by two */
+@media (max-width: 1279px) {
+  .com-stats__list { display: grid; grid-template-columns: repeat(2, 1fr); row-gap: 48px; }
+  .com-stats__list li { padding-inline: 20px; }
+  .com-stats__list li:nth-child(3) { border-left: 0; }
+  .com-stats span { font-size: 16px; white-space: normal; }
+  .com-stats span br { display: none; }
+}
+/* Tablets */
+@media (min-width: 768px) and (max-width: 1100px) {
+  .com .law-header__bar { margin: 0 24px; }
+  .com .law-nav { gap: 16px; font-size: 12px; }
+  .com-progs__grid { grid-template-columns: 1fr; max-width: 640px; }
+  .com-prog { min-height: 0; }
+  .com .academics__inner { height: auto; min-height: 360px; padding: 30px 24px 60px 50%; }
+  .law.com .academics__head, .law.com .academics__body { position: static; width: auto; }
+  .com .academics__body { margin-top: 28px; }
+  .com .academics__tower { left: 0; width: 50%; }
+  .com .academics__trees { width: 110px; }
+}
+
+/* Phones */
+.com.is-mobile .law-title { font-size: 28px; }
+.com.is-mobile main > section:not(.law-hero, .com-stats) { padding-top: 100px; }
+.com.is-mobile .law-nav { gap: 0; justify-content: space-between; font-size: 12px; }
+.com.is-mobile .law-hero__intro { max-width: none; }
+.com.is-mobile .com-stats { padding: 40px 11px 0; }
+.com.is-mobile .com-stats__list { display: grid; grid-template-columns: 1fr 1fr; row-gap: 36px; }
+.com.is-mobile .com-stats span br { display: none; }
+.com.is-mobile .com-stats__list li { gap: 14px; padding: 0 10px; }
+.com.is-mobile .com-stats__list li:nth-child(3) { border-left: 0; }
+.com.is-mobile .com-stats b { font-size: 72px; }
+.com.is-mobile .com-stats span { font-size: 14px; line-height: 19px; }
+.com.is-mobile .com-progs { padding-inline: 11px; }
+.com.is-mobile .com-progs__grid { grid-template-columns: 1fr; gap: 12px; }
+.com.is-mobile .com-prog { min-height: 0; padding: 36px 22px 28px; }
+.com.is-mobile .com-prog h3 { font-size: 30px; }
+.com.is-mobile .com-prog h3 span { font-size: 16px; }
+.law.com.is-mobile .com-prog p { padding-top: 20px; font-size: 14.5px; line-height: 20px; }
+.com.is-mobile .com-prog__arrow { width: 32px; height: 32px; }
+.com.is-mobile .academics__body { width: auto; }
+.com.is-mobile .com-paths { padding-inline: 11px; }
+.com.is-mobile .com-paths__card { grid-template-columns: 1fr; margin-top: 28px; }
+.com.is-mobile .com-path { padding: 22px 18px; }
+.com.is-mobile .com-path + .com-path { border-left: 0; border-top: 1px solid var(--com-line); }
+.com.is-mobile .com-path > * { padding: 18px 0; }
+.com.is-mobile .com-path > :first-child { padding-top: 0; }
+.com.is-mobile .com-path > :last-child { padding-bottom: 0; }
+.com.is-mobile .campus .wrap { padding: 0 11px; }
+.com.is-mobile .campus__photo { margin-right: 8px; }
+.com.is-mobile .campus__photo--1 { width: 290px; aspect-ratio: 665 / 382; }
+.com.is-mobile .campus__photo--2 { width: 271px; aspect-ratio: 622 / 382; }
+.com.is-mobile .campus__photo--3 { width: 260px; aspect-ratio: 1588 / 1266; }
+.com.is-mobile .foundation__art { height: 100px; margin-top: 40px; }
+/* Title line-height eats ~4px of the gap above these sections */
+.com main > section:is(.com-paths, .campus, .foundation) { padding-top: 204px; }
+.com.is-mobile main > section:is(.com-story, .com-paths, .campus, .foundation) { padding-top: 103px; }
+
+/* ---------- School of Management (body.law.mgt): the law layout in red and navy ---------- */
+.mgt { --mgt: #e90000; --mgt-deep: #c80000; --mgt-navy: #071c40; --mgt-ink: #172c46; --mgt-line: #eaeaea; --mgt-blush: #fcebeb; }
+.mgt .law-brand { color: #000; }
+.mgt .law-brand i { color: var(--mgt); }
+.mgt .law-nav { gap: 30px; font-size: 13px; }
+.mgt .law-nav a:hover { color: var(--mgt); }
+.mgt:not(.is-mobile) .law-hero__paint { width: min(calc(100% - 150px), 1120px, max(240px, calc(100svh - 300px)) * 1600 / 581); }
+.mgt .law-hero__intro { max-width: 420px; }
+.mgt main > section:not(.law-hero) { padding: 200px 60px 0; }
+.mgt main > section.mgt-story { padding-top: 83px; }
+.mgt .law-title { font-size: 44px; line-height: 1.18; color: var(--mgt-ink); text-align: center; }
+.mgt .law-title i { color: var(--mgt); }
+.mgt main .mgt-eyebrow { margin: 0 0 18px; font-size: 13px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--mgt); }
+.mgt main .mgt-story .mgt-eyebrow, .mgt main .mgt-intern .mgt-eyebrow { text-align: center; }
+.mgt main .mgt-display { margin: 0; font-family: var(--serif); font-style: italic; font-weight: 400; font-size: clamp(40px, 3.6vw, 52px); line-height: 1.1; letter-spacing: -.01em; color: var(--mgt-navy); }
+.mgt main .mgt-sub { margin: 18px 0 0; font-size: 16px; font-weight: 500; color: #080808; }
+
+/* Story timeline and stats */
+.mgt main .mgt-story__title { max-width: 820px; margin: 0 auto; }
+.mgt main .mgt-time { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 30px; max-width: 1392px; margin: 44px auto 0; padding: 0; list-style: none; background: linear-gradient(var(--mgt-line), var(--mgt-line)) 0 6px / 100% 1px no-repeat; }
+.mgt main .mgt-time__dot { display: block; width: 12px; height: 12px; border-radius: 50%; background: var(--mgt); }
+.mgt main .mgt-time__year { margin: 40px 0 14px; font-family: var(--serif); font-style: italic; font-size: 36px; line-height: 1; color: var(--mgt); }
+.mgt main .mgt-time h3 { margin: 0 0 12px; font-size: 18px; font-weight: 500; color: #080808; }
+.mgt main .mgt-time p:last-child { margin: 0; font-size: 14px; line-height: 21px; color: var(--mgt-ink); max-width: 300px; }
+.mgt main .mgt-why__title { margin-top: 130px; }
+.mgt main .mgt-stats { display: flex; justify-content: center; margin: 46px 0 0; padding: 0; list-style: none; }
+.mgt main .mgt-stats li { flex: 0 1 380px; display: flex; flex-direction: column; align-items: center; gap: 22px; padding: 22px 20px 0; text-align: center; border-left: 1px solid var(--mgt-line); }
+.mgt main .mgt-stats li:first-child { border-left: 0; }
+.mgt main .mgt-stats b { font-family: var(--serif); font-weight: 400; font-size: clamp(64px, 6.2vw, 92px); line-height: .9; letter-spacing: -.02em; color: var(--mgt-ink); }
+.mgt main .mgt-stats span { max-width: 260px; font-size: 16px; line-height: 23px; color: #454b51; }
+
+/* Programme: tower beside four cells */
+.mgt main > section.mgt-prog { display: grid; grid-template-columns: clamp(300px, 30vw, 470px) minmax(0, 890px); justify-content: center; align-items: end; gap: 30px; padding-left: 30px; }
+.mgt main .mgt-prog__tower { width: 100%; aspect-ratio: 456 / 547; }
+.mgt main .mgt-prog__main { padding-top: 0; }
+.mgt main .mgt-cells { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 42px; border-block: 1px solid var(--mgt-line); }
+.mgt main .mgt-cell { min-height: 324px; padding: 26px clamp(14px, 1.5vw, 22px) 30px; border-left: 1px solid var(--mgt-line); }
+.mgt main .mgt-cell:first-child { border-left: 0; }
+.mgt main .mgt-cell h3 { margin: 0; }
+.mgt main .mgt-cell__head { padding: 0; border: 0; background: none; font: italic 400 clamp(21px, 1.8vw, 26px)/1.02 var(--serif); color: var(--mgt-deep); text-align: left; cursor: pointer; }
+.mgt main .mgt-cell__body { margin: 38px 0 0; font-size: 14px; line-height: 24px; color: #454b51; opacity: 0; transform: translateY(8px); transition: opacity .35s ease, transform .35s ease; }
+.mgt main .mgt-cell.is-open .mgt-cell__body { opacity: 1; transform: none; }
+.mgt main .mgt-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 25px; margin-top: 40px; }
+.mgt main .mgt-links a { display: flex; justify-content: center; align-items: center; gap: 8px; padding: 18px 0 16px; border-bottom: 1px solid #8a8a8a; font-size: 15px; color: var(--mgt); text-decoration: none; transition: border-color .2s ease; }
+.mgt main .mgt-links a:hover { border-color: var(--mgt); }
+
+/* Internships: three steps rising to the right */
+.mgt main .mgt-intern .mgt-display, .mgt main .mgt-intern .mgt-sub { text-align: center; }
+.mgt main .mgt-intern .mgt-sub { margin-top: 14px; font-size: 15px; }
+.mgt main .mgt-steps { display: grid; grid-template-columns: repeat(3, 1fr); align-items: end; gap: 36px; max-width: 1352px; margin: 60px auto 0; padding: 0; list-style: none; }
+.mgt main .mgt-step__when { position: relative; z-index: 1; margin: 0 0 -.42em; padding: 0 32px; font-family: var(--serif); font-style: italic; font-size: clamp(34px, 3vw, 44px); line-height: .95; color: var(--mgt-navy); }
+.mgt main .mgt-step__card { display: flex; flex-direction: column; justify-content: flex-end; padding: 40px 32px 34px; background: var(--mgt-blush); }
+.mgt main .mgt-step--1 .mgt-step__card { min-height: 253px; }
+.mgt main .mgt-step--2 .mgt-step__card { min-height: 359px; }
+.mgt main .mgt-step--3 .mgt-step__card { min-height: 464px; }
+.mgt main .mgt-step__meta { margin: 0; font-size: 15px; color: var(--mgt); }
+.mgt main .mgt-step h3 { margin: 14px 0 12px; font-size: 26px; font-weight: 400; color: var(--mgt-navy); }
+.mgt main .mgt-step__card p:last-child { margin: 0; max-width: 330px; font-size: 14px; line-height: 21px; color: var(--mgt-ink); }
+
+/* Admissions list and fountain */
+.mgt main .mgt-admit__inner { display: grid; grid-template-columns: minmax(400px, 1fr) minmax(0, 800px); gap: 50px; max-width: 1352px; margin: 0 auto; }
+.mgt main .mgt-admit__main .mgt-display { margin-top: 0; }
+.mgt main .mgt-btn { display: inline-block; margin-top: 44px; padding: 19px 34px; background: var(--mgt); color: #fff; font-size: 15px; text-decoration: none; transition: background .2s ease; }
+.mgt main .mgt-btn:hover { background: var(--mgt-deep); }
+.mgt main .mgt-admit__list { margin: 0; border-bottom: 1px solid #fae5e5; }
+.mgt main .mgt-admit__row { display: grid; grid-template-columns: 258px 1fr; gap: 0 20px; padding: 32px 0 30px; border-top: 1px solid #fae5e5; }
+.mgt main .mgt-admit__row dt { font-family: var(--serif); font-size: 22px; line-height: 1.1; color: var(--mgt); }
+.mgt main .mgt-admit__row dd { margin: 0; font-size: 14px; line-height: 21px; color: var(--mgt-ink); }
+.mgt main > section.mgt-admit { padding-left: 0; padding-right: 0; }
+.mgt main .mgt-admit__inner { padding: 0 60px; }
+.mgt .mgt-admit .foundation__art { margin-top: 160px; aspect-ratio: 1440 / 267; }
+
+/* Tablet */
+@media (min-width: 768px) and (max-width: 1199px) {
+  .mgt .law-header__bar { margin: 0 24px; }
+  .mgt .law-nav { gap: 16px; font-size: 12px; }
+  .mgt main > section:not(.law-hero) { padding-left: 40px; padding-right: 40px; }
+  .mgt main .mgt-time { grid-template-columns: repeat(2, 1fr); row-gap: 40px; background: none; }
+  .mgt main .mgt-time li { border-top: 1px solid var(--mgt-line); }
+  .mgt main .mgt-time__dot { margin-top: -6px; }
+  .mgt main > section.mgt-prog { grid-template-columns: 1fr; }
+  .mgt main .mgt-prog__tower { display: none; }
+  .mgt main .mgt-cells { grid-template-columns: repeat(2, 1fr); }
+  .mgt main .mgt-cell { min-height: 0; }
+  .mgt main .mgt-cell:nth-child(3) { border-left: 0; }
+  .mgt main .mgt-cell:nth-child(n+3) { border-top: 1px solid var(--mgt-line); }
+  .mgt main .mgt-cell__body { margin-top: 20px; opacity: 1; transform: none; }
+  .mgt main .mgt-steps { grid-template-columns: 1fr; gap: 50px; max-width: 620px; }
+  .mgt main .mgt-steps li .mgt-step__card { min-height: 0; }
+  .mgt main .mgt-admit__inner { grid-template-columns: 1fr; padding: 0 40px; }
+}
+
+/* Phone */
+.mgt.is-mobile main > section:not(.law-hero) { padding: 100px 20px 0; }
+.mgt.is-mobile main > section.mgt-story { padding-top: 60px; }
+.mgt.is-mobile main > section.mgt-admit { padding-left: 0; padding-right: 0; }
+.mgt.is-mobile .law-nav { gap: 0; justify-content: space-between; font-size: 12px; }
+.mgt.is-mobile .law-hero__intro { max-width: none; }
+.mgt.is-mobile .law-title { font-size: 28px; }
+.mgt.is-mobile .mgt-display { font-size: 32px; }
+.mgt.is-mobile .mgt-time { grid-template-columns: 1fr; gap: 0; margin-top: 30px; background: none; }
+.mgt.is-mobile .mgt-time li { position: relative; padding: 0 0 30px 28px; border-left: 1px solid var(--mgt-line); margin-left: 5px; }
+.mgt.is-mobile .mgt-time__dot { position: absolute; left: -6px; top: 4px; }
+.mgt.is-mobile .mgt-time__year { margin: 0 0 10px; font-size: 28px; }
+.mgt.is-mobile .mgt-why__title { margin-top: 70px; }
+.mgt.is-mobile .mgt-stats { flex-direction: column; margin-top: 20px; }
+.mgt.is-mobile .mgt-stats li { flex: none; padding: 24px 0; border-left: 0; border-top: 1px solid var(--mgt-line); gap: 12px; }
+.mgt.is-mobile .mgt-stats li:first-child { border-top: 0; }
+.mgt.is-mobile .mgt-stats b { font-size: 60px; }
+.mgt.is-mobile .mgt-stats span { font-size: 14px; }
+.mgt.is-mobile main > section.mgt-prog { display: block; }
+.mgt.is-mobile .mgt-prog__tower { width: 180px; margin: 0 auto 30px; }
+.mgt.is-mobile .mgt-cells { grid-template-columns: 1fr; margin-top: 28px; }
+.mgt.is-mobile .mgt-cell { min-height: 0; padding: 22px 0; border-left: 0; border-top: 1px solid var(--mgt-line); }
+.mgt.is-mobile .mgt-cell:first-child { border-top: 0; }
+.mgt.is-mobile .mgt-cell__head { font-size: 24px; }
+.mgt.is-mobile .mgt-cell__body { margin-top: 12px; opacity: 1; transform: none; }
+.mgt.is-mobile .mgt-links { grid-template-columns: 1fr; gap: 0; margin-top: 20px; }
+.mgt.is-mobile .mgt-steps { grid-template-columns: 1fr; gap: 40px; margin-top: 40px; }
+.mgt.is-mobile .mgt-step__when { padding: 0 20px; font-size: 32px; }
+.mgt.is-mobile main .mgt-steps .mgt-step__card { min-height: 0; padding: 34px 20px 26px; }
+.mgt.is-mobile .mgt-step h3 { font-size: 22px; }
+.mgt.is-mobile .mgt-admit__inner { grid-template-columns: 1fr; gap: 36px; padding: 0 20px; }
+.mgt.is-mobile .mgt-btn { margin-top: 26px; padding: 16px 22px; }
+.mgt.is-mobile .mgt-admit__row { grid-template-columns: 1fr; gap: 10px; padding: 22px 0; }
+.mgt.is-mobile .mgt-admit__row dt { font-size: 20px; }
+.mgt.is-mobile .mgt-admit .foundation__art { margin-top: 70px; }

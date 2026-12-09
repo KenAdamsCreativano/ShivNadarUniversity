@@ -6,26 +6,28 @@
 <title>School of Commerce | SNU Chennai</title>
 <meta name="description" content="The School of Commerce at Shiv Nadar University Chennai: B.Com (Professional Accounting), B.Com / B.Com (Hons) and B.Sc Economics (Data Science), with CA and ACCA pathways.">
 <link rel="preload" href="fonts/dmserif-display-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dmserif-display.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/commerce/hero.webp" as="image" imagesrcset="img/commerce/hero-960.webp 960w, img/commerce/hero.webp 1440w" imagesizes="100vw">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Edu+QLD+Beginner:wght@500&display=swap">
 <link rel="stylesheet" href="css/base.css">
-<!-- One page for every screen: the shared desktop and mobile styles (dock, footer) apply by width -->
+<!-- One page for every screen: desktop and mobile layouts switch at 768px -->
 <link rel="stylesheet" href="css/desktop.css" media="(min-width: 768px)">
 <link rel="stylesheet" href="css/mobile.css" media="(max-width: 767px)">
-<link rel="stylesheet" href="css/commerce.css">
-<script>
-  // Intro plays on the first page view of a visit only.
-  try { if (!sessionStorage.getItem("cm-intro")) { document.documentElement.classList.add("cm-play"); sessionStorage.setItem("cm-intro", "1"); } } catch (e) {}
-</script>
+<link rel="stylesheet" href="css/law.css">
 </head>
-<body class="commerce">
+<body class="law com">
+<script>
+  // body.is-mobile mirrors the mobile breakpoint; the law styles key off it.
+  (function () {
+    var mq = matchMedia("(max-width: 767px)");
+    function sync() { document.body.classList.toggle("is-mobile", mq.matches); }
+    sync();
+    mq.addEventListener("change", sync);
+  })();
+</script>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-download" viewBox="0 0 20 20" fill="none"><path d="M10.0001 14.1667V2.5M15.0001 9.16667L10.0001 14.1667L5.00008 9.16667M15.8334 17.5H4.16675" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/></symbol>
   <symbol id="i-bot" viewBox="0 0 20 20" fill="none"><path d="M14.5328 4.00512H14.0331V2.91323C14.7215 2.66996 15.1347 1.96577 15.0111 1.24602C14.8875 0.526084 14.2635 0 13.5332 0C12.8028 0 12.1788 0.526084 12.0552 1.24602C11.9317 1.96577 12.3448 2.66996 13.0332 2.91323V4.00512H7.03509V2.91323C7.72372 2.66996 8.13668 1.96577 8.0133 1.24602C7.88975 0.526084 7.26573 0 6.53536 0C5.805 0 5.1808 0.526084 5.05742 1.24602C4.93387 1.96577 5.34682 2.66996 6.03546 2.91323V4.00512H5.53555C4.15591 4.00658 3.03784 5.12465 3.03638 6.50429V15.0016C3.03784 16.3814 4.15591 17.4995 5.53555 17.501H7.03509V19.5002C7.03527 19.682 7.13393 19.8493 7.29282 19.9374C7.45171 20.0254 7.64592 20.0203 7.79987 19.924L11.6772 17.501H14.5328C15.9126 17.4997 17.0309 16.3814 17.0321 15.0016V6.50429C17.0309 5.12465 15.9126 4.0064 14.5328 4.00512ZM7.535 7.0042C8.36274 7.00511 9.03362 7.67599 9.03454 8.50374C9.03454 8.77978 8.81085 9.00346 8.53463 9.00346C8.25859 9.00346 8.0349 8.77978 8.0349 8.50374C8.0349 8.2277 7.81103 8.00383 7.535 8.00383C7.25896 8.00383 7.03509 8.2277 7.03509 8.50374C7.03509 8.77978 6.8114 9.00346 6.53536 9.00346C6.25933 9.00346 6.03546 8.77978 6.03546 8.50374C6.03637 7.67599 6.70725 7.00511 7.535 7.0042ZM13.7567 13.1995C12.5934 13.7481 11.3203 14.0247 10.0342 14.0078C8.74806 14.0247 7.47514 13.7483 6.31168 13.1995C6.06474 13.0761 5.9648 12.7757 6.08817 12.5288C6.21173 12.2819 6.51193 12.1817 6.75887 12.3053C8.62597 13.2385 11.4429 13.2385 13.3097 12.3053C13.5566 12.1817 13.8568 12.2819 13.9803 12.5288C14.1037 12.7757 14.0036 13.0761 13.7567 13.1995ZM13.5332 9.00346C13.4006 9.00365 13.2734 8.95093 13.1797 8.85721C13.086 8.76348 13.0332 8.63627 13.0332 8.50374C13.0332 8.2277 12.8096 8.00383 12.5335 8.00383C12.2575 8.00383 12.0336 8.2277 12.0336 8.50374C12.0336 8.77978 11.8099 9.00346 11.5337 9.00346C11.2577 9.00346 11.034 8.77978 11.034 8.50374C11.034 7.67544 11.7052 7.0042 12.5335 7.0042C13.3616 7.0042 14.0331 7.67544 14.0331 8.50374C14.0331 8.63627 13.9805 8.76348 13.8866 8.85721C13.7929 8.95093 13.6657 9.00365 13.5332 9.00346Z" fill="#172C46"/> <path d="M18.5316 8.00391H18.0317V13.0024H18.5316C19.3594 13.0015 20.0303 12.3306 20.0312 11.5029V9.50345C20.0303 8.6757 19.3594 8.00482 18.5316 8.00391Z" fill="#172C46"/> <path d="M0.0373535 9.50345V11.5029C0.0382688 12.3306 0.709144 13.0015 1.53689 13.0024H2.0368V8.00391H1.53689C0.709144 8.00482 0.0382688 8.6757 0.0373535 9.50345Z" fill="#172C46"/></symbol>
-  <symbol id="i-arrow-circle" viewBox="0 0 15 15" fill="none"><path d="M7.5 4.7L10.3 7.5L7.5 10.3M10.3 7.5H4.7M14.5 7.5C14.5 11.366 11.366 14.5 7.5 14.5C3.63401 14.5 0.5 11.366 0.5 7.5C0.5 3.63401 3.63401 0.5 7.5 0.5C11.366 0.5 14.5 3.63401 14.5 7.5Z" stroke-linecap="round" stroke-linejoin="round" stroke="#FF8A00"/></symbol>
+  <symbol id="i-arrow-circle" viewBox="0 0 15 15" fill="none"><path d="M7.5 4.7L10.3 7.5L7.5 10.3M10.3 7.5H4.7M14.5 7.5C14.5 11.366 11.366 14.5 7.5 14.5C3.63401 14.5 0.5 11.366 0.5 7.5C0.5 3.63401 3.63401 0.5 7.5 0.5C11.366 0.5 14.5 3.63401 14.5 7.5Z" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></symbol>
   <symbol id="i-fb" viewBox="0 0 24 24"><path fill="currentColor" d="M13.5 21v-7.5H16l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4A20 20 0 0014.3 4C12 4 10.5 5.4 10.5 8v2.5H8v3h2.5V21z"/></symbol>
   <symbol id="i-ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="4"/></g><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></symbol>
   <symbol id="i-in" viewBox="0 0 24 24"><path fill="currentColor" d="M4 3h16a1 1 0 011 1v16a1 1 0 01-1 1H4a1 1 0 01-1-1V4a1 1 0 011-1zm2.5 7v8h2.6v-8zm1.3-4a1.5 1.5 0 100 3 1.5 1.5 0 000-3zM11 10v8h2.6v-4.2c0-1.1.4-1.9 1.5-1.9s1.4.9 1.4 2V18h2.6v-4.7c0-2.4-1.3-3.5-3-3.5-1.4 0-2 .7-2.5 1.3V10z"/></symbol>
@@ -35,133 +37,244 @@
   <symbol id="i-search" viewBox="0 0 14 14" fill="none"><path d="M12.25 12.25L9.71833 9.71833M11.0833 6.41667C11.0833 8.994 8.994 11.0833 6.41667 11.0833C3.83934 11.0833 1.75 8.994 1.75 6.41667C1.75 3.83934 3.83934 1.75 6.41667 1.75C8.994 1.75 11.0833 3.83934 11.0833 6.41667Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#454B51"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path fill="currentColor" d="M17.8 3h3l-6.6 7.6L22 21h-6.1l-4.8-6.2L5.6 21h-3l7.1-8.1L2.2 3h6.2l4.3 5.7zm-1 16.2h1.7L7.3 4.7H5.5z"/></symbol>
   <symbol id="i-yt" viewBox="0 0 24 24"><path fill="currentColor" d="M21.6 7.2a2.5 2.5 0 00-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 002.4 7.2 26 26 0 002 12a26 26 0 00.4 4.8 2.5 2.5 0 001.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 001.8-1.8A26 26 0 0022 12a26 26 0 00-.4-4.8zM10 15V9l5.2 3z"/></symbol>
-  <symbol id="i-arrow-ur" viewBox="0 0 28 28" fill="none"><path d="M3 25L25 3M25 3H8M25 3V20" stroke="currentColor" stroke-width="1.6"/></symbol>
-  <symbol id="i-arrow-l" viewBox="0 0 46 16" fill="none"><path d="M45 8H2M9 1L2 8L9 15" stroke="currentColor" stroke-width="1.6"/></symbol>
-  <symbol id="i-arrow-r" viewBox="0 0 46 16" fill="none"><path d="M1 8H44M37 1L44 8L37 15" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-arrow-ur" viewBox="0 0 50 50" fill="none"><path d="M35.4193 35.4193V14.5859H14.5859M35.4193 14.5859L14.5859 35.4193" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
 </svg>
 
 <!-- ========== Header ========== -->
-<header class="cm-header">
-  <div class="cm-header__bar">
-    <a href="#top" class="cm-brand">School of Commerce</a>
-    <a href="home.html" class="logo cm-header__logo" aria-label="Shiv Nadar University Chennai home"><img src="img/logo.png" width="590" height="165" alt="Shiv Nadar University Chennai"></a>
-    <nav class="cm-nav" aria-label="School of Commerce"><a href="#programmes">Programmes</a><a href="#apart">Faculty</a><a href="#life">Campus</a><a href="#story">Foundation</a></nav>
+<header class="law-header">
+  <div class="law-header__bar">
+    <a href="#top" class="law-brand"><i>School of</i> Commerce</a>
+    <a href="home.html" class="logo law-header__logo" aria-label="Shiv Nadar University Chennai home"><img src="img/logo.png" width="590" height="165" alt="Shiv Nadar University Chennai"></a>
+    <nav class="law-nav" aria-label="School of Commerce"><a href="#programmes">Programmes</a><a href="#story">Faculty</a><a href="#campus">Campus</a><a href="#begin">Foundation</a></nav>
   </div>
 </header>
 
 <main id="top">
-<!-- ========== 1. Hero + why study here (one cream panel behind both curves) ========== -->
-<div class="cm-intro">
-  <section class="cm-hero" aria-labelledby="cm-hero-title">
-    <img class="cm-hero__img" src="img/commerce/hero.webp" srcset="img/commerce/hero-960.webp 960w, img/commerce/hero.webp 1440w" sizes="100vw" width="1440" height="751" alt="" fetchpriority="high">
-    <div class="cm-hero__copy">
-      <h1 class="cm-hero__title" id="cm-hero-title">Commerce, Reimagined<br> for a Digital Age.</h1>
-      <p>Strong foundations in accounting and finance, sharpened with analytics and ethics, and a pathway to CA and ACCA while you earn your degree.</p>
-    </div>
-    <div class="dock cm-dock" id="apply" data-dock>
-      <a href="#" class="icon-btn dock__dl" aria-label="Download brochure"><svg width="20" height="20"><use href="#i-download"/></svg></a>
-      <a href="#" class="btn btn--orange">Apply Now</a>
-      <form class="dock__search" role="search" data-search>
-        <svg width="16" height="16"><use href="#i-search"/></svg>
-        <label class="sr-only" for="dock-q">Search programs</label>
-        <input id="dock-q" type="search" name="q" placeholder="Search “programs”" autocomplete="off">
-      </form>
-      <button class="icon-btn dock__bot" aria-label="Chat with our assistant"><svg width="20" height="20"><use href="#i-bot"/></svg></button>
-    </div>
-  </section>
+<!-- ========== 1. Hero ========== -->
+<section class="law-hero" aria-labelledby="com-hero-title">
+  <h1 class="sr-only" id="com-hero-title">Shiv Nadar School of Commerce</h1>
+  <div class="law-paint law-hero__paint" data-paint="load">
+    <img class="law-paint__img" src="img/com/hero.webp" srcset="img/com/hero-960.webp 960w, img/com/hero.webp 1916w" sizes="(max-width: 767px) 100vw, min(calc(100vw - 150px), 1200px)" width="1916" height="685" alt="Watercolour illustration of the Shiv Nadar School of Commerce building under spreading trees" fetchpriority="high">
+    <svg class="law-paint__svg" viewBox="0 0 1916 685" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+        <defs>
+          <filter id="lp-wet-chero" filterUnits="userSpaceOnUse" x="-307" y="-307" width="2530" height="1299">
+            <feTurbulence type="fractalNoise" baseFrequency="0.0110" numOctaves="3" seed="7" result="n"><animate attributeName="baseFrequency" values="0.0110;0.0159;0.0121" dur="3.4s" begin="indefinite" fill="freeze"/></feTurbulence>
+            <feDisplacementMap in="SourceGraphic" in2="n" scale="90" xChannelSelector="R" yChannelSelector="G" result="d"/>
+            <feGaussianBlur in="d" stdDeviation="10"/>
+          </filter>
+          <filter id="lp-rough-chero" filterUnits="userSpaceOnUse" x="-307" y="-307" width="2530" height="1299">
+            <feTurbulence type="fractalNoise" baseFrequency="0.0200 0.0600" numOctaves="2" seed="3" result="n"/>
+            <feDisplacementMap in="SourceGraphic" in2="n" scale="59" xChannelSelector="R" yChannelSelector="G"/>
+          </filter>
+          <mask id="lp-sketch-chero" maskUnits="userSpaceOnUse" x="0" y="0" width="1916" height="685">
+            <rect class="lp-sweep" x="-80" y="-80" width="2076" height="845" fill="#fff" filter="url(#lp-rough-chero)"/>
+          </mask>
+          <mask id="lp-wash-chero" maskUnits="userSpaceOnUse" x="0" y="0" width="1916" height="685">
+            <g filter="url(#lp-wet-chero)" fill="#fff">
+              <circle class="lp-bloom lp-bloom--1" cx="958" cy="380" r="680"/>
+              <circle class="lp-bloom lp-bloom--2" cx="330" cy="340" r="450"/>
+              <circle class="lp-bloom lp-bloom--3" cx="1680" cy="340" r="440"/>
+              <circle class="lp-bloom lp-bloom--4" cx="958" cy="650" r="580"/>
+            </g>
+          </mask>
+        </defs>
+        <image class="lp-lines" href="img/com/hero-lines.webp" width="1916" height="685" preserveAspectRatio="none" mask="url(#lp-sketch-chero)"/>
+        <image class="lp-full" width="1916" height="685" preserveAspectRatio="none" mask="url(#lp-wash-chero)"/>
+      </svg>
+  </div>
+  <p class="law-hero__intro">Strong foundations in accounting and finance, sharpened with analytics and ethics, and a pathway to CA and ACCA while you earn your degree.</p>
+  <div class="dock law-dock" id="apply" data-dock>
+    <a href="#" class="icon-btn dock__dl" aria-label="Download brochure"><svg width="20" height="20"><use href="#i-download"/></svg></a>
+    <a href="#" class="btn btn--orange">Apply Now</a>
+    <form class="dock__search" role="search" data-search>
+      <svg width="16" height="16"><use href="#i-search"/></svg>
+      <label class="sr-only" for="dock-q">Search programs</label>
+      <input id="dock-q" type="search" name="q" placeholder="Search “programs”" autocomplete="off">
+    </form>
+    <button class="icon-btn dock__bot" aria-label="Chat with our assistant"><svg width="20" height="20"><use href="#i-bot"/></svg></button>
+  </div>
+</section>
 
-  <section class="cm-why" aria-labelledby="cm-why-title">
-    <h2 class="cm-why__title" id="cm-why-title"><img src="img/commerce/laurel-right.webp" width="92" height="146" alt="">Why study here<img src="img/commerce/laurel-left.webp" width="92" height="146" alt=""></h2>
-    <ul class="cm-stats">
-      <li><b>9</b><span>ACCA paper exemptions for B.Com (Professional Accounting) graduates</span></li>
-      <li><b>2</b><span>professional pathways, CA and ACCA, alongside your degree</span></li>
-      <li><b>3</b><span>specialisation tracks in B.Com: Finance, Business Analytics and Management</span></li>
-      <li><b>17</b><span>faculty and practitioners, including Chartered Accountants and Company Secretaries</span></li>
-    </ul>
-  </section>
-</div>
+<span class="law-rule" aria-hidden="true"></span>
 
-<!-- ========== 2. Programmes ========== -->
-<section class="cm-progs" id="programmes" aria-labelledby="cm-progs-title">
-  <h2 class="cm-title" id="cm-progs-title"><i>Commerce Programmes</i></h2>
-  <div class="cm-progs__grid">
-    <a href="#paths" class="cm-prog">
-      <svg class="cm-prog__arrow" width="28" height="28" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
+<!-- ========== 2. Why study here ========== -->
+<section class="com-stats" aria-label="Why study here">
+  <ul class="com-stats__list">
+    <li><b>9</b><span>ACCA paper exemptions for B.Com<br> (Professional Accounting) graduates</span></li>
+    <li><b>2</b><span>professional pathways, CA and<br> ACCA, alongside your degree</span></li>
+    <li><b>3</b><span>specialisation tracks in B.Com: Finance,<br> Business Analytics and Management</span></li>
+    <li><b>17</b><span>faculty and practitioners, including Chartered<br> Accountants and Company Secretaries</span></li>
+  </ul>
+</section>
+
+<!-- ========== 3. Programmes ========== -->
+<section class="com-progs" id="programmes" aria-label="Commerce programmes">
+  <div class="com-progs__grid">
+    <a href="#paths" class="com-prog">
+      <svg class="com-prog__arrow" width="40" height="40" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
       <h3>B.Com <span>(Professional Accounting)</span></h3>
       <p>For students set on a career in accounting and finance. A three-year degree mapped to the CA syllabus and accredited by ACCA (London), with nine ACCA paper exemptions on graduation.</p>
     </a>
-    <a href="#paths" class="cm-prog">
-      <svg class="cm-prog__arrow" width="28" height="28" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
+    <a href="#paths" class="com-prog">
+      <svg class="com-prog__arrow" width="40" height="40" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
       <h3>B.Com / B.Com (Hons)</h3>
       <p>A broad, flexible commerce degree with a choice of specialisation in Finance, Business Analytics or Management. Built for corporate careers, start-ups, higher studies and global opportunities.</p>
     </a>
-    <a href="#" class="cm-prog">
-      <svg class="cm-prog__arrow" width="28" height="28" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
+    <a href="#" class="com-prog">
+      <svg class="com-prog__arrow" width="40" height="40" aria-hidden="true"><use href="#i-arrow-ur"/></svg>
       <h3>B.Sc Economics <span>(Data Science)</span></h3>
       <p>Economics, finance and data science in one degree, with R, Python and econometric tools to model policy and forecast outcomes.</p>
     </a>
   </div>
 </section>
 
-<!-- ========== 3. Our story ========== -->
-<section class="cm-story" id="story" aria-labelledby="cm-story-title">
-  <div class="cm-story__art" aria-hidden="true"><img src="img/commerce/story-art.webp" width="620" height="360" alt="" loading="lazy"><span>Our<br>Story</span></div>
-  <h2 class="cm-story__title" id="cm-story-title"><span class="cm-hand">Deep roots in commerce.</span> A future-ready outlook.</h2>
-  <div class="cm-story__copy">
-    <p>Commerce is about understanding how business works. That’s how we teach it. The Department of Commerce at Shiv Nadar University Chennai combines foundations in accounting, finance and business with analytical thinking, ethics and data skills for today’s decisions.</p>
-    <p>The curriculum keeps pace with business practice, regulations and emerging trends. Case studies, projects, industrial visits and real-world applications prepare you for finance, accounting, consulting, banking, analytics, entrepreneurship or higher studies.</p>
-    <p>You never learn alone. Experienced faculty, practising Chartered Accountants, Company Secretaries, Cost Accountants and industry specialists guide you in a research-enabled department backed by the Shiv Nadar Foundation.</p>
+<!-- ========== 4. Our story ========== -->
+<section class="academics com-story" id="story" aria-labelledby="story-title">
+  <div class="wrap academics__inner">
+    <div class="law-paint academics__tower" data-paint>
+      <img class="law-paint__img" src="img/law/academics-tower.webp" width="628" height="425" alt="Illustration of the campus clock tower with trees" loading="lazy">
+      <svg class="law-paint__svg" viewBox="0 0 628 425" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+          <defs>
+            <filter id="lp-wet-tower" filterUnits="userSpaceOnUse" x="-100" y="-100" width="828" height="625">
+              <feTurbulence type="fractalNoise" baseFrequency="0.0336" numOctaves="3" seed="7" result="n"><animate attributeName="baseFrequency" values="0.0336;0.0487;0.0369" dur="3.4s" begin="indefinite" fill="freeze"/></feTurbulence>
+              <feDisplacementMap in="SourceGraphic" in2="n" scale="30" xChannelSelector="R" yChannelSelector="G" result="d"/>
+              <feGaussianBlur in="d" stdDeviation="3"/>
+            </filter>
+            <filter id="lp-rough-tower" filterUnits="userSpaceOnUse" x="-100" y="-100" width="828" height="625">
+              <feTurbulence type="fractalNoise" baseFrequency="0.0610 0.1831" numOctaves="2" seed="3" result="n"/>
+              <feDisplacementMap in="SourceGraphic" in2="n" scale="19" xChannelSelector="R" yChannelSelector="G"/>
+            </filter>
+            <mask id="lp-sketch-tower" maskUnits="userSpaceOnUse" x="0" y="0" width="628" height="425">
+              <rect class="lp-sweep lp-sweep--up" x="-25" y="-25" width="678" height="475" fill="#fff" filter="url(#lp-rough-tower)"/>
+            </mask>
+            <mask id="lp-wash-tower" maskUnits="userSpaceOnUse" x="0" y="0" width="628" height="425">
+              <g filter="url(#lp-wet-tower)" fill="#fff">
+                <circle class="lp-bloom lp-bloom--1" cx="308" cy="200" r="283"/>
+                <circle class="lp-bloom lp-bloom--2" cx="132" cy="400" r="201"/>
+                <circle class="lp-bloom lp-bloom--3" cx="477" cy="391" r="201"/>
+                <circle class="lp-bloom lp-bloom--4" cx="308" cy="421" r="257"/>
+              </g>
+            </mask>
+          </defs>
+          <image class="lp-lines" href="img/law/academics-tower-lines.webp" width="628" height="425" preserveAspectRatio="none" mask="url(#lp-sketch-tower)"/>
+          <image class="lp-full" width="628" height="425" preserveAspectRatio="none" mask="url(#lp-wash-tower)"/>
+        </svg>
+    </div>
+    <div class="law-paint academics__trees" data-paint>
+      <img class="law-paint__img" src="img/law/academics-trees.webp" width="269" height="443" alt="" loading="lazy">
+      <svg class="law-paint__svg" viewBox="0 0 269 443" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+          <defs>
+            <filter id="lp-wet-trees" filterUnits="userSpaceOnUse" x="-71" y="-71" width="411" height="585">
+              <feTurbulence type="fractalNoise" baseFrequency="0.0476" numOctaves="3" seed="7" result="n"><animate attributeName="baseFrequency" values="0.0476;0.0690;0.0523" dur="3.4s" begin="indefinite" fill="freeze"/></feTurbulence>
+              <feDisplacementMap in="SourceGraphic" in2="n" scale="21" xChannelSelector="R" yChannelSelector="G" result="d"/>
+              <feGaussianBlur in="d" stdDeviation="2"/>
+            </filter>
+            <filter id="lp-rough-trees" filterUnits="userSpaceOnUse" x="-71" y="-71" width="411" height="585">
+              <feTurbulence type="fractalNoise" baseFrequency="0.0865 0.2595" numOctaves="2" seed="3" result="n"/>
+              <feDisplacementMap in="SourceGraphic" in2="n" scale="14" xChannelSelector="R" yChannelSelector="G"/>
+            </filter>
+            <mask id="lp-sketch-trees" maskUnits="userSpaceOnUse" x="0" y="0" width="269" height="443">
+              <rect class="lp-sweep lp-sweep--up" x="-18" y="-18" width="305" height="479" fill="#fff" filter="url(#lp-rough-trees)"/>
+            </mask>
+            <mask id="lp-wash-trees" maskUnits="userSpaceOnUse" x="0" y="0" width="269" height="443">
+              <g filter="url(#lp-wet-trees)" fill="#fff">
+                <circle class="lp-bloom lp-bloom--1" cx="134" cy="328" r="222"/>
+                <circle class="lp-bloom lp-bloom--2" cx="59" cy="421" r="151"/>
+                <circle class="lp-bloom lp-bloom--3" cx="210" cy="399" r="159"/>
+                <circle class="lp-bloom lp-bloom--4" cx="134" cy="199" r="222"/>
+              </g>
+            </mask>
+          </defs>
+          <image class="lp-lines" href="img/law/academics-trees-lines.webp" width="269" height="443" preserveAspectRatio="none" mask="url(#lp-sketch-trees)"/>
+          <image class="lp-full" width="269" height="443" preserveAspectRatio="none" mask="url(#lp-wash-trees)"/>
+        </svg>
+    </div>
+    <div class="academics__head">
+      <h2 class="law-title" id="story-title"><i>Our</i> <span>Story</span></h2>
+      <p>Deep roots in commerce.<br>A future-ready outlook.</p>
+    </div>
+    <div class="academics__body">
+      <p>Commerce is about understanding how business works. That’s how we teach it. The Department of Commerce at Shiv Nadar University Chennai combines foundations in accounting, finance and business with analytical thinking, ethics and data skills for today’s decisions. The curriculum keeps pace with business practice, regulations and emerging trends. Case studies, projects, industrial visits and real-world applications prepare you for finance, accounting, consulting, banking, analytics, entrepreneurship or higher studies.</p>
+      <a href="#" class="law-more">Read more <svg width="15" height="15"><use href="#i-arrow-circle"/></svg></a>
+    </div>
   </div>
-</section>
-
-<!-- ========== 4. What sets the degree apart ========== -->
-<section class="cm-apart" id="apart" aria-labelledby="cm-apart-title">
-  <div class="cm-apart__main">
-    <h2 class="cm-title cm-title--left" id="cm-apart-title"><span class="cm-hand">What sets a commerce</span> <i>degree here apart.</i></h2>
-    <ol class="cm-apart__list" data-apart>
-      <li class="is-open"><button type="button" aria-expanded="true"><i>01</i>Professionally aligned</button><p><span>Mapped to the ICAI CA syllabus and accredited by ACCA (London), while meeting UGC standards.</span></p></li>
-      <li><button type="button" aria-expanded="false"><i>02</i>Taught by practitioners</button><p><span>Chartered Accountants, Company Secretaries and lawyers teach tax, financial reporting and company law, the way the professional exams expect.</span></p></li>
-      <li><button type="button" aria-expanded="false"><i>03</i>Data-ready</button><p><span>Business analytics, quantitative tools and data-driven decision-making are part of the core, with a full Business Analytics track in B.Com.</span></p></li>
-      <li><button type="button" aria-expanded="false"><i>04</i>Career-ready from Year 2</button><p><span>Placement training from the second year covers aptitude tests, group discussions and interviews, alongside internships and industrial visits.</span></p></li>
-    </ol>
-  </div>
-  <img class="cm-apart__img" src="img/commerce/students.webp" width="860" height="882" alt="Commerce students in business suits walking past the Shiv Nadar University building" loading="lazy">
 </section>
 
 <!-- ========== 5. Two programmes ========== -->
-<section class="cm-paths" id="paths" aria-labelledby="cm-paths-title">
-  <h2 class="cm-title" id="cm-paths-title"><span class="cm-hand">Two programmes.</span> <i>Choose the path that fits your plans.</i></h2>
-  <div class="cm-paths__card">
-    <div class="cm-path">
-      <h3>B.Com (Professional Accounting):</h3>
-      <p class="cm-path__for">For students aiming for CA or ACCA.</p>
+<section class="com-paths" id="paths" aria-labelledby="paths-title">
+  <h2 class="law-title" id="paths-title"><i>Two programmes.</i> <span>Choose the path that fits your plans.</span></h2>
+  <div class="com-paths__card">
+    <div class="com-path">
+      <div class="com-path__head"><h3>B.Com (Professional Accounting):</h3><p>For students aiming for CA or ACCA.</p></div>
       <p><b>CA pathway:</b> Prepare for CA Foundation after Semester 2 and Intermediate after Semester 4, with CA Final preparation in Semesters 5 and 6.</p>
       <p><b>ACCA pathway:</b> Get exemptions from 9 of 13 ACCA papers, with the option to complete the remaining papers during or after graduation.</p>
-      <div class="cm-path__credits"><strong>143 credits over six semesters</strong><span>15 elective credits across Finance, Business Analytics and Management.</span></div>
+      <div class="com-path__credits"><strong>143 credits over six semesters</strong><span>15 elective credits across Finance, Business Analytics and Management.</span></div>
     </div>
-    <div class="cm-path">
-      <h3>B.Com / B.Com (Hons):</h3>
-      <p class="cm-path__for">For students who want broader business foundations.</p>
+    <div class="com-path">
+      <div class="com-path__head"><h3>B.Com / B.Com (Hons):</h3><p>For students who want broader business foundations.</p></div>
       <p>Build expertise in accounting, finance and analytics through a 12-credit specialisation, with flexible electives, MOOC credits and an eight-week summer internship after Year 2.</p>
       <p>Students with a CGPA of 8.0 or above can pursue the Honours route with additional electives and an Honours paper or project.</p>
-      <div class="cm-path__credits"><strong>135 credits over six semesters.</strong></div>
+      <div class="com-path__credits"><strong>135 credits over six semesters.</strong></div>
     </div>
   </div>
 </section>
 
-<!-- ========== 6. Life at SNU ========== -->
-<section class="cm-life" id="life" aria-labelledby="cm-life-title">
-  <div class="cm-life__head">
-    <h2 class="cm-title cm-title--left" id="cm-life-title">Life at SNU <span class="cm-hand">School of Commerce</span></h2>
-    <div class="cm-life__nav">
-      <button type="button" data-life="-1" aria-label="Previous photo"><svg width="46" height="16"><use href="#i-arrow-l"/></svg></button>
-      <button type="button" data-life="1" aria-label="Next photo"><svg width="46" height="16"><use href="#i-arrow-r"/></svg></button>
+<!-- ========== 6. Campus life ========== -->
+<section class="campus com-campus" id="campus" aria-labelledby="campus-title">
+  <div class="wrap">
+    <h2 class="law-title" id="campus-title"><i>Campus</i> <span>Life</span></h2>
+  </div>
+  <div class="campus__marquee" role="region" aria-label="Campus life photos">
+    <div class="campus__track">
+      <img class="campus__photo campus__photo--1" src="img/com/campus-gym.webp" width="665" height="382" alt="A student training on gym equipment" loading="lazy">
+      <img class="campus__photo campus__photo--2" src="img/com/campus-visit.webp" width="622" height="382" alt="Commerce students on an industrial visit outside Sundram Fasteners" loading="lazy">
+      <img class="campus__photo campus__photo--3" src="img/com/campus-garden.webp" width="760" height="606" alt="Garden path leading to the fountain outside the Career Development Centre" loading="lazy">
+      <!-- Second copy makes the loop seamless; hidden from assistive tech -->
+      <span class="campus__set" aria-hidden="true">
+      <img class="campus__photo campus__photo--1" src="img/com/campus-gym.webp" width="665" height="382" alt="" loading="lazy">
+      <img class="campus__photo campus__photo--2" src="img/com/campus-visit.webp" width="622" height="382" alt="" loading="lazy">
+      <img class="campus__photo campus__photo--3" src="img/com/campus-garden.webp" width="760" height="606" alt="" loading="lazy">
+      </span>
     </div>
   </div>
-  <ul class="cm-life__track" data-life-track>
-    <li><figure><img src="img/commerce/life-wellness.webp" width="701" height="440" alt="A student training on gym equipment" loading="lazy"><figcaption>Health &amp; wellness</figcaption></figure></li>
-    <li><figure><img src="img/commerce/life-industrial-visit.webp" width="563" height="440" alt="Commerce students on an industrial visit outside Sundram Fasteners" loading="lazy"><figcaption>Industrial visit, Sundram Fasteners (TVS)</figcaption></figure></li>
-  </ul>
+</section>
+
+<!-- ========== 7. Admissions ========== -->
+<section class="foundation" id="begin" aria-labelledby="begin-title">
+  <div class="foundation__copy">
+    <h2 class="law-title" id="begin-title"><i>Admissions open</i> <span>for 2027&nbsp;–&nbsp;28</span></h2>
+    <p>Open to Class 12 students from Commerce, Arts and Science streams with a 70% aggregate. Mathematics is desirable. Start your application today.</p>
+    <a href="#" class="law-more">Know more <svg width="15" height="15"><use href="#i-arrow-circle"/></svg></a>
+  </div>
+  <div class="law-paint foundation__art" data-paint>
+    <img class="law-paint__img" src="img/com/foundation-fountain.webp" srcset="img/com/foundation-fountain-1000.webp 1000w, img/com/foundation-fountain.webp 2000w" sizes="100vw" width="2000" height="371" alt="Watercolour illustration of the campus fountain between hedges" loading="lazy">
+    <svg class="law-paint__svg" viewBox="0 0 2000 371" preserveAspectRatio="xMidYMin slice" aria-hidden="true" focusable="false">
+        <defs>
+          <filter id="lp-wet-cfountain" filterUnits="userSpaceOnUse" x="-320" y="-320" width="2640" height="1011">
+            <feTurbulence type="fractalNoise" baseFrequency="0.0110" numOctaves="3" seed="7" result="n"><animate attributeName="baseFrequency" values="0.0110;0.0159;0.0121" dur="3.4s" begin="indefinite" fill="freeze"/></feTurbulence>
+            <feDisplacementMap in="SourceGraphic" in2="n" scale="90" xChannelSelector="R" yChannelSelector="G" result="d"/>
+            <feGaussianBlur in="d" stdDeviation="10"/>
+          </filter>
+          <filter id="lp-rough-cfountain" filterUnits="userSpaceOnUse" x="-320" y="-320" width="2640" height="1011">
+            <feTurbulence type="fractalNoise" baseFrequency="0.0200 0.0600" numOctaves="2" seed="3" result="n"/>
+            <feDisplacementMap in="SourceGraphic" in2="n" scale="59" xChannelSelector="R" yChannelSelector="G"/>
+          </filter>
+          <mask id="lp-sketch-cfountain" maskUnits="userSpaceOnUse" x="0" y="0" width="2000" height="371">
+            <rect class="lp-sweep" x="-80" y="-80" width="2160" height="531" fill="#fff" filter="url(#lp-rough-cfountain)"/>
+          </mask>
+          <mask id="lp-wash-cfountain" maskUnits="userSpaceOnUse" x="0" y="0" width="2000" height="371">
+            <g filter="url(#lp-wet-cfountain)" fill="#fff">
+              <circle class="lp-bloom lp-bloom--1" cx="1000" cy="120" r="420"/>
+              <circle class="lp-bloom lp-bloom--2" cx="300" cy="300" r="520"/>
+              <circle class="lp-bloom lp-bloom--3" cx="1700" cy="300" r="520"/>
+              <circle class="lp-bloom lp-bloom--4" cx="1000" cy="371" r="700"/>
+            </g>
+          </mask>
+        </defs>
+        <image class="lp-lines" href="img/com/foundation-fountain-lines.webp" width="2000" height="371" preserveAspectRatio="none" mask="url(#lp-sketch-cfountain)"/>
+        <image class="lp-full" width="2000" height="371" preserveAspectRatio="none" mask="url(#lp-wash-cfountain)"/>
+      </svg>
+  </div>
 </section>
 </main>
 
@@ -223,64 +336,28 @@
 </footer>
 
 <script>
-  // Page behaviour: "what sets us apart" accordion and Life at SNU photo arrows.
+  // Watercolour intro for [data-paint] images: pencil sweep, then wash bloom. Hero plays on load, others when scrolled into view.
   (function () {
-    var list = document.querySelector("[data-apart]");
-    if (list) {
-      var items = list.querySelectorAll("li");
-      var open = function (li) {
-        items.forEach(function (it) { var on = it === li; it.classList.toggle("is-open", on); it.querySelector("button").setAttribute("aria-expanded", on); });
-      };
-      var hover = matchMedia("(hover: hover) and (pointer: fine)");
-      var phone = matchMedia("(max-width: 767px)");
-      var fit = function () {
-        if (phone.matches) items.forEach(function (it) { it.classList.add("is-open"); it.querySelector("button").setAttribute("aria-expanded", "true"); });
-        else open(list.querySelector("li"));
-      };
-      // Reserve the tallest open state so switching items never moves the next section.
-      var reserve = function () {
-        list.style.minHeight = "";
-        if (phone.matches) return;
-        var current = list.querySelector("li.is-open"), tallest = 0;
-        list.classList.add("is-measuring");
-        items.forEach(function (it) { open(it); tallest = Math.max(tallest, list.offsetHeight); });
-        open(current || items[0]);
-        list.offsetHeight;
-        list.classList.remove("is-measuring");
-        list.style.minHeight = tallest + "px";
-      };
-      var timer;
-      window.addEventListener("resize", function () { clearTimeout(timer); timer = setTimeout(reserve, 150); });
-      phone.addEventListener("change", function () { fit(); reserve(); });
-      fit();
-      reserve();
-      if (document.fonts) document.fonts.ready.then(reserve);
-      items.forEach(function (li) {
-        li.querySelector("button").addEventListener("click", function () { if (!phone.matches) open(li); });
-        // Real pointer movement only, so rows sliding under a still cursor don't switch items.
-        li.addEventListener("pointermove", function (e) {
-          if (hover.matches && !li.classList.contains("is-open") && (e.movementX || e.movementY)) open(li);
-        });
-      });
+    var paints = document.querySelectorAll("[data-paint]");
+    if (!paints.length || !window.SVGAnimationElement || !window.IntersectionObserver || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    function stop(w) { w.classList.remove("is-painting", "is-playing"); }
+    function play(w) {
+      var img = w.querySelector(".law-paint__img"), svg = w.querySelector(".law-paint__svg"), lines = new Image();
+      var give = setTimeout(function () { stop(w); }, 2500);
+      lines.src = svg.querySelector(".lp-lines").getAttribute("href");
+      Promise.all([img.decode ? img.decode() : Promise.resolve(), lines.decode()]).then(function () {
+        clearTimeout(give);
+        if (!w.classList.contains("is-painting")) return;
+        svg.querySelector(".lp-full").setAttribute("href", img.currentSrc || img.src);
+        w.classList.add("is-playing");
+        svg.querySelectorAll("animate").forEach(function (a) { a.beginElement(); });
+        setTimeout(function () { stop(w); }, 3600);
+      }, function () { clearTimeout(give); stop(w); });
     }
-
-    var track = document.querySelector("[data-life-track]");
-    if (track) {
-      var btns = document.querySelectorAll("[data-life]");
-      var sync = function () {
-        btns[0].disabled = track.scrollLeft < 4;
-        btns[1].disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 4;
-      };
-      btns.forEach(function (b) {
-        b.addEventListener("click", function () {
-          var step = track.querySelector("li").offsetWidth + 20;
-          track.scrollBy({ left: step * Number(b.dataset.life), behavior: "smooth" });
-        });
-      });
-      track.addEventListener("scroll", sync, { passive: true });
-      window.addEventListener("resize", sync);
-      sync();
-    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); play(e.target); } });
+    }, { threshold: 0.3 });
+    paints.forEach(function (w) { w.classList.add("is-painting"); if (w.dataset.paint === "load") play(w); else io.observe(w); });
   })();
 </script>
 <script src="js/search.js" defer></script>

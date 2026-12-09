@@ -53,7 +53,7 @@
 
 /* ---------- 3. Map ---------- */
 .campus-map { padding: 20px 0 120px; }
-.map { border-radius: 7px; }
+.map { border-radius: 10px; }
 .pin { height: 28px; padding: 0 12px 0 10px; font-size: 11.5px; gap: 7px; }
 .map__filters { left: 14px; bottom: 12px; }
 .map__filter { height: 26px; padding: 0 12px; font-size: 11.5px; }

@@ -105,6 +105,52 @@ svg { flex-shrink: 0; }
 .map__ctrl { width: 46px; height: 46px; border-radius: 50%; background: rgba(0,0,0,.3); color: #fff; display: grid; place-items: center; font-weight: 600; }
 .map__zoom { display: flex; flex-direction: column; border-radius: 24px; background: rgba(0,0,0,.3); }
 .map__zoom .map__ctrl { background: none; }
+/* Zoom hint for a plain scroll over the map */
+.map__wheel-hint { position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; background: rgba(15, 25, 40, .38); color: #fff; font-size: 15px; font-weight: 500; opacity: 0; pointer-events: none; transition: opacity .3s; }
+.map.is-wheel-hint .map__wheel-hint { opacity: 1; }
+.map.is-zoomed .map__stage { touch-action: none; }
+/* 3D spot: the map tilts into a ground plane and the photos stand up from the spot */
+.map, .map__scroller { perspective: 1300px; }
+.map__stage { transform-style: preserve-3d; }
+.map__scroller.is-3d { overflow: hidden !important; }
+.map.is-3d { touch-action: none; }
+.map.is-3d .pin, .map.is-3d .map__hint { opacity: 0; pointer-events: none; }
+/* Sky behind the tilted ground, and haze where the map meets the horizon */
+@property --fog { syntax: "<percentage>"; inherits: false; initial-value: 0%; }
+.map::before { content: ""; position: absolute; inset: 0; background: linear-gradient(#9cc0dd, #cfe0ea 45%, #e9eef0); opacity: 0; transition: opacity .6s ease; }
+.map.is-3d::before { opacity: 1; }
+.map__img { -webkit-mask-image: linear-gradient(transparent, #000 var(--fog)); mask-image: linear-gradient(transparent, #000 var(--fog)); transition: --fog .9s ease; }
+.map.is-3d .map__img { --fog: 30%; }
+.pin--spot { transform: translate(-50%, calc(-100% - 20px)); cursor: pointer; }
+.pin--spot.is-hidden { transform: translate(-50%, calc(-100% - 6px)); }
+.pin--spot::before { content: ""; position: absolute; left: 50%; top: 100%; width: 1.5px; height: 14px; background: #fff; transform: translateX(-50%); }
+.pin--spot::after { content: ""; position: absolute; left: 50%; top: calc(100% + 14px); width: 12px; height: 12px; margin-left: -6px; border: 2px solid #fff; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 0 rgba(244, 180, 0, .6); animation: spotPulse 2.2s ease-out infinite; }
+@keyframes spotPulse { 70%, 100% { box-shadow: 0 0 0 14px rgba(244, 180, 0, 0); } }
+.spot-ground { position: absolute; width: 150px; height: 150px; margin: -75px 0 0 -75px; border-radius: 50%; background: radial-gradient(closest-side, rgba(10, 20, 30, .55), rgba(10, 20, 30, .25) 55%, transparent); box-shadow: 0 0 0 2px rgba(255, 255, 255, .7) inset; opacity: 0; transform: scale(.4); transition: opacity .5s, transform .9s cubic-bezier(.2, .9, .3, 1.2); pointer-events: none; }
+.map.is-3d .spot-ground { opacity: 1; transform: scale(1); transition-delay: .45s; }
+.spot-view { position: absolute; z-index: 2; transform-origin: 50% 100%; transform-style: preserve-3d; transition: transform .8s cubic-bezier(.2, 1.25, .4, 1) .5s, opacity .35s ease .5s; opacity: 0; }
+.map.is-3d .spot-view { opacity: 1; }
+.map:not(.is-3d) .spot-view { transition: transform .5s ease, opacity .3s ease .15s; }
+.spot-view__card { position: relative; width: 100%; height: 100%; transform-style: preserve-3d; }
+.spot-view__photos { position: absolute; inset: 0; transform-style: preserve-3d; cursor: pointer; }
+.spot-view__photos img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 12px; box-shadow: 0 30px 50px -20px rgba(0, 0, 0, .55); transform: translateX(calc(var(--d, 0) * 13%)) translateZ(calc(var(--d, 0) * -90px)) rotateY(calc(var(--d, 0) * -9deg)); opacity: calc(1 - var(--d, 0) * .3); transition: transform .65s cubic-bezier(.3, .8, .3, 1), opacity .65s; }
+.spot-view__bar { position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; padding: 40px 16px 16px; border-radius: 0 0 12px 12px; background: linear-gradient(transparent, rgba(8, 18, 32, .78)); color: #fff; transform: translateZ(2px); pointer-events: none; }
+.spot-view__bar h3 { font-family: var(--serif); font-style: italic; font-weight: 400; font-size: 24px; line-height: 1.1; }
+.spot-view__bar p { margin-top: 4px; font-size: 12px; opacity: .85; }
+.spot-view__nav { display: flex; gap: 6px; pointer-events: auto; }
+.spot-view__nav button, .spot-view__close { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: rgba(255, 255, 255, .2); color: #fff; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); transition: background-color .2s; }
+.spot-view__nav button:hover, .spot-view__close:hover { background: rgba(255, 255, 255, .38); }
+.spot-view__close { position: absolute; top: 12px; right: 12px; transform: translateZ(2px); }
+/* Small cards (short maps on tablets): tighter caption */
+.spot-view__card { container-type: inline-size; }
+@container (max-width: 240px) {
+  .spot-view__bar { padding: 28px 10px 10px; gap: 6px; }
+  .spot-view__bar h3 { font-size: 17px; white-space: nowrap; }
+  .spot-view__bar p { font-size: 10.5px; }
+  .spot-view__nav button, .spot-view__close { width: 24px; height: 24px; }
+  .spot-view__close { top: 8px; right: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { .pin--spot::after { animation: none; } .map__stage, .spot-view, .spot-ground, .spot-view__photos img { transition: none !important; } }
 
 /* Tab panels */
 .pillar[hidden] { display: none; }
@@ -235,3 +281,6 @@ body.no-scroll { overflow: hidden; }
 @keyframes heroWord { from { opacity: 0; transform: translateY(6px); } }
 @keyframes heroLine { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 50.1% { transform: scaleY(1); transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
 @keyframes heroFade { from { opacity: 0; } }
+/* Photos use a 10px corner radius site-wide */
+.pillar img, .news-card > img { border-radius: 10px; }
+/* Clock Tower chip in the filters row opens its 3D view */

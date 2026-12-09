@@ -563,3 +563,6 @@
 @media (min-width: 1200px) and (max-width: 1439px) { .cm-progs { padding-top: 74px; } .mg-prog { padding-top: calc(201px + 1.25vw); } .mg-admit { margin-top: calc(205px + 4.17vw); } }
 @media (min-width: 768px) and (max-width: 1023px) { .mg-prog { padding-top: 200px; } .mg-admit { margin-top: 219px; } }
 @media (min-width: 1024px) and (max-width: 1199px) { .mg-prog { padding-top: 216px; } .mg-admit { margin-top: 252px; } }
+/* Photos use a 10px corner radius; the apart photo keeps its arched top-right corner */
+.cm-life__track img { border-radius: 10px; }
+.cm-apart__img { border-top-left-radius: 10px; border-bottom-left-radius: 10px; border-bottom-right-radius: 10px; }
