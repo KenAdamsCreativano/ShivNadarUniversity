@@ -55,6 +55,8 @@ a[href], button, [role=tab], label[for], summary { cursor: var(--cursor); }
 .dock > .dock__apply.is-landing { visibility: hidden; }
 .apply-ghost { position: fixed; z-index: 60; margin: 0; pointer-events: none; }
 .hero__aside .btn.is-away { visibility: hidden; }
+/* Every dock item shares one navy outline */
+.dock > :is(.dock__dl, .btn, .dock__search, .dock__bot) { border-color: #172c46; }
 @media (prefers-reduced-motion: reduce) { .dock > *, .dock__search { transition: none; } }
 
 /* Schools grid: each school has its own accent (set inline as --accent) for the label, arrow and hover fill */
