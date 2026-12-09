@@ -19,26 +19,28 @@
 .hero { display: flex; flex-direction: column; justify-content: center; width: 100%; min-height: calc(100vh - 62px); min-height: calc(100svh - 62px); padding: 18px 60px 80px; }
 .hero .hero__video { max-height: max(320px, calc(100svh - 160px)); }
 .hero__grid { display: grid; grid-template-columns: 1fr 51.5%; align-items: center; gap: 24px; }
-.hero__copy { display: flex; align-items: center; gap: 0; padding-left: 2px; position: relative; }
+.hero__copy { display: flex; flex-wrap: wrap; align-items: center; gap: 0; padding-left: 2px; position: relative; container-type: inline-size; }
 .hero__title { font-family: var(--serif); font-weight: 400; font-size: 92px; line-height: .925; letter-spacing: -.02em; color: var(--blue-head); }
 .hero__title span { display: block; }
 .hero__title .ink { color: var(--ink); }
-.hero__aside { position: absolute; left: 363px; top: 8%; width: 172px; }
+.hero__aside { position: absolute; left: min(411px, calc(100% - 172px)); top: 8%; width: 172px; }
 .hero__aside p { font-size: 13px; line-height: 1.33; color: #333; margin-bottom: 16px; }
 .hero__aside .btn { height: 40px; padding: 0 13px; font-size: 12px; }
+/* Too narrow to sit beside "curious": the line and button drop below the headline */
+@container (max-width: 480px) { .hero__aside { position: static; flex-basis: 100%; width: auto; max-width: 260px; margin-top: 28px; } }
 .hero__media { border-radius: 4px; overflow: hidden; }
 .hero__media img { width: 100%; height: auto; }
 
 .dock { position: fixed; left: 50%; bottom: 20px; z-index: 40; display: flex; gap: 5px; transform: translateX(-50%); transition: opacity .3s ease, transform .3s ease, visibility .3s; }
 .dock.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; transform: translate(-50%, 16px); }
 .dock .btn, .dock .icon-btn { height: 40px; }
-.dock__dl { width: 40px; background: var(--blue-btn); color: #fff; border: 1px solid #184c8f; }
+.dock__dl { width: 40px; background: var(--blue-btn); color: #fff; border: 1px solid #184c8f; border-radius: 2px; }
 .dock .btn--orange { padding: 0 13px; font-size: 12px; }
-.dock__search { display: flex; align-items: center; gap: 8px; width: 151px; height: 42px; margin-top: -1px; padding: 0 12px; border: 1px solid #333; border-radius: 2px; background: #fff; }
+.dock__search { display: flex; align-items: center; gap: 8px; width: 201px; height: 40px; padding: 0 12px; border: 1px solid #333; border-radius: 2px; background: #fff; }
 .dock__search input { width: 100%; border: 0; outline: 0; font-size: 12px; text-overflow: ellipsis; }
 .dock__search input::placeholder { color: #222; opacity: 1; }
 .dock .dock__search:focus-within { width: 380px; }
-.dock__bot { width: 40px; background: var(--ice-line); border: 1px solid var(--blue-btn); color: var(--navy); }
+.dock__bot { width: 40px; background: var(--ice-line); border: 1px solid var(--blue-btn); border-radius: 2px; color: var(--navy); }
 
 /* ---------- 2. Schools ---------- */
 .schools { padding: 108px 60px 180px; }

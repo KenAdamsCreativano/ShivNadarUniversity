@@ -36,12 +36,12 @@
 .dock.is-hidden { opacity: 0; transform: translateY(16px); visibility: hidden; pointer-events: none; }
 .dock .btn, .dock .icon-btn { height: 42px; }
 .dock__dl, .dock__bot { width: 40px; flex: none; }
-.dock__dl { background: var(--blue-btn); color: #fff; border: 1px solid #184c8f; }
+.dock__dl { background: var(--blue-btn); color: #fff; border: 1px solid #184c8f; border-radius: 2px; }
 .dock .btn--orange { padding: 0 9px; font-size: 13px; flex: none; }
 .dock__search { flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; height: 42px; padding: 0 10px; border: 1px solid #333; border-radius: 2px; background: #fff; }
 .dock__search input { width: 100%; min-width: 0; border: 0; outline: 0; font-size: 16px; text-overflow: ellipsis; }
 .dock__search input::placeholder { color: #222; opacity: 1; font-size: 13px; }
-.dock__bot { background: var(--ice-line); border: 1px solid var(--blue-btn); color: var(--navy); }
+.dock__bot { background: var(--ice-line); border: 1px solid var(--blue-btn); border-radius: 2px; color: var(--navy); }
 
 /* ---------- 2. Schools: single-column list ---------- */
 .schools { padding: 56px 9px 0; }

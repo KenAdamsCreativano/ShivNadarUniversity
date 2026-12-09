@@ -30,7 +30,7 @@
   --dark: #131313;
   --dark-2: #292929;
   --red: #e53935;
-  --cursor: url("../img/icons/cursor.svg") 13 8, pointer;
+  --cursor: pointer;
   --sans: "Outfit", "Helvetica Neue", Arial, sans-serif;
   --serif: "DM Serif Display", Georgia, "Times New Roman", serif;
 }
@@ -50,6 +50,11 @@ a[href], button, [role=tab], label[for], summary { cursor: var(--cursor); }
 .dock:has(.dock__search:focus-within) > :not(.dock__search) { max-width: 0; margin-right: -5px; padding: 0; border-width: 0; opacity: 0; pointer-events: none; }
 /* Dock sits 20px up, so 80px more leaves 100px below the open search */
 .dock .dock__search:focus-within { translate: 0 -80px; box-shadow: 0 14px 30px rgba(19, 19, 19, .18); }
+/* Home: the hero's Apply Now flies into this slot once the visitor scrolls */
+.dock[data-apply-slot]:not(.has-apply) > .dock__apply { max-width: 0; margin-right: -5px; padding: 0; border-width: 0; opacity: 0; pointer-events: none; }
+.dock > .dock__apply.is-landing { visibility: hidden; }
+.apply-ghost { position: fixed; z-index: 60; margin: 0; pointer-events: none; }
+.hero__aside .btn.is-away { visibility: hidden; }
 @media (prefers-reduced-motion: reduce) { .dock > *, .dock__search { transition: none; } }
 
 /* Schools grid: each school has its own accent (set inline as --accent) for the label, arrow and hover fill */

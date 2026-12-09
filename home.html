@@ -92,7 +92,7 @@
       <h1 class="hero__title" id="hero-title"><span><span class="hw" style="--i:0">Where</span></span><span><span class="hw" style="--i:1">curious</span></span><span><span class="hw" style="--i:2">minds</span> <span class="hw" style="--i:3">find</span></span><span class="ink"><span class="hw" style="--i:4">their</span> <span class="hw" style="--i:5">place.</span></span></h1>
       <div class="hero__aside">
         <p>We believe in the simple virtues of hard work and an open, curious mind.</p>
-        <a href="#apply" class="btn btn--orange">Apply Now</a>
+        <a href="#apply" class="btn btn--orange" data-apply-source>Apply Now</a>
       </div>
     </div>
     <div class="hero__media">
@@ -100,9 +100,9 @@
     </div>
   </div>
 
-  <div class="dock" id="apply" data-dock>
+  <div class="dock" id="apply" data-dock data-apply-slot>
     <a href="#" class="icon-btn dock__dl" aria-label="Download brochure"><svg width="20" height="20"><use href="#i-download"/></svg></a>
-    <a href="#" class="btn btn--orange">Apply Now</a>
+    <a href="#" class="btn btn--orange dock__apply">Apply Now</a>
     <form class="dock__search" role="search" data-search>
       <svg width="16" height="16"><use href="#i-search"/></svg>
       <label class="sr-only" for="dock-q">Search programs</label>
@@ -431,6 +431,59 @@
 <script src="js/carousel.js" defer></script>
 <script src="js/news.js" defer></script>
 <script src="js/search.js" defer></script>
+<script>
+  // Hero Apply Now flies down into its dock slot once the visitor scrolls, and back up at the top.
+  (function () {
+    var dock = document.querySelector("[data-apply-slot]"), src = document.querySelector("[data-apply-source]");
+    if (!dock || !src) return;
+    var slot = dock.querySelector(".dock__apply"), docked = null, ghost = null;
+    var calm = matchMedia("(prefers-reduced-motion: reduce)");
+    function slotRect() {
+      // Measure where the slot will sit with the dock opened, without disturbing the live dock.
+      var probe = dock.cloneNode(true);
+      probe.removeAttribute("id"); probe.classList.add("has-apply"); probe.style.visibility = "hidden"; probe.style.animation = "none";
+      [].forEach.call(probe.querySelectorAll("*"), function (n) { n.style.transition = "none"; n.removeAttribute("id"); });
+      dock.parentNode.appendChild(probe);
+      var r = probe.querySelector(".dock__apply").getBoundingClientRect();
+      probe.remove();
+      return r;
+    }
+    function fly(from, to, done) {
+      if (ghost) ghost.remove();
+      ghost = src.cloneNode(true);
+      ghost.removeAttribute("data-apply-source"); ghost.classList.remove("is-away"); ghost.classList.add("apply-ghost"); ghost.setAttribute("aria-hidden", "true"); ghost.tabIndex = -1;
+      // Carry the hero button's own type and padding so the text size never jumps in flight.
+      var cs = getComputedStyle(src);
+      ghost.style.cssText = "left:" + from.left + "px;top:" + from.top + "px;width:" + from.width + "px;height:" + from.height + "px;font-size:" + cs.fontSize + ";line-height:" + cs.lineHeight + ";padding:" + cs.padding + ";animation:none";
+      document.body.appendChild(ghost);
+      var g = ghost;
+      g.animate([{ transform: "none" }, { transform: "translate(" + (to.left - from.left) + "px," + (to.top - from.top) + "px)" }],
+        { duration: 650, easing: "cubic-bezier(.65,0,.25,1)", fill: "forwards" }).onfinish = function () { g.remove(); if (ghost === g) ghost = null; done(); };
+    }
+    function set(on) {
+      if (on === docked) return;
+      var first = docked === null; docked = on;
+      var srcShown = src.offsetParent !== null;
+      if (!srcShown) { dock.classList.add("has-apply"); return; }   // phones: the hero button is hidden, the dock keeps its own
+      if (first || calm.matches || dock.classList.contains("is-hidden")) {
+        dock.classList.toggle("has-apply", on); src.classList.toggle("is-away", on); return;
+      }
+      if (on) {
+        var from = src.getBoundingClientRect(), to = slotRect();
+        src.classList.add("is-away"); slot.classList.add("is-landing"); dock.classList.add("has-apply");
+        fly(from, to, function () { if (docked) slot.classList.remove("is-landing"); });
+      } else {
+        var start = slot.getBoundingClientRect();
+        slot.classList.add("is-landing"); dock.classList.remove("has-apply");
+        fly(start, src.getBoundingClientRect(), function () { if (!docked) { src.classList.remove("is-away"); slot.classList.remove("is-landing"); } });
+      }
+    }
+    function check() { set(window.scrollY > 60); }
+    check();
+    window.addEventListener("scroll", check, { passive: true });
+    window.addEventListener("resize", function () { if (src.offsetParent === null) dock.classList.add("has-apply"); else dock.classList.toggle("has-apply", !!docked); });
+  })();
+</script>
 <script src="js/dock.js" defer></script>
 </body>
 </html>
