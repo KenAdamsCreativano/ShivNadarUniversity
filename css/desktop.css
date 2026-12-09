@@ -50,11 +50,6 @@
 .school__name i { display: block; }
 .school:hover { background: var(--accent); border-right-color: var(--accent); }
 .school:hover .school__name, .school:hover .school__name i, .school:hover .arrow-ne { color: #fff; }
-.tracks { width: 100%; margin: 35px 0 0; display: grid; grid-template-columns: 1fr 1fr; }
-.track { position: relative; height: 66px; display: grid; place-items: center; font-size: 13.5px; color: #333; border-left: 1px solid var(--ice-line); transition: background-color .25s, color .25s; }
-.track:last-child { border-right: 1px solid var(--ice-line); }
-.track .arrow-ne { position: absolute; top: 8px; right: 8px; width: 24px; height: 24px; }
-.track:hover { background: var(--blue); border-color: var(--blue); color: #fff; }
 
 /* ---------- 3. Map ---------- */
 .campus-map { padding: 20px 0 120px; }
@@ -159,5 +154,7 @@
 .mega__social svg { width: 12px; height: 12px; }
 
 /* Mobile-only pieces of the shared homepage markup */
-.home-rule, .map__hint { display: none; }
+.map__hint { display: none; }
 .map__scroller { display: contents; }
+/* Narrow tablets: the slide text wraps differently, so pillars need 7px more below */
+@media (max-width: 952px) { .pillars { padding-bottom: 207px; } }

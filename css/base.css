@@ -193,25 +193,23 @@ body.no-scroll { overflow: hidden; }
    The border stays for layout but goes transparent; a 1px ::after draws in its place. */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .school, .track, .journey__item, .news__col { view-timeline: --line; }
+    .school, .journey__item, .news__col { view-timeline: --line; }
     .journey__item, .news__col { position: relative; }
     body .school { border-right-color: transparent; }
-    .home-rule { transform-origin: top; animation: lineDraw linear both; animation-timeline: view(); animation-range: entry 50% contain 60px; }
     body.law .journey__item:nth-child(n) { border-left-color: transparent; }
-    body:not(.is-mobile) .track, body:not(.is-mobile) .news__col { border-left-color: transparent; border-right-color: transparent; }
+    body:not(.is-mobile) .news__col { border-left-color: transparent; border-right-color: transparent; }
 
-    body:not(.is-mobile) .school::after, body:not(.is-mobile) .track::after, body:not(.is-mobile) .track:last-child::before,
+    body:not(.is-mobile) .school::after,
     .law:not(.is-mobile) .journey__item + .journey__item::after,
     body:not(.is-mobile) .news__col:not(:last-child):not(.is-empty):not(:has(+ .news__col.is-empty))::after {
       content: ""; position: absolute; top: 0; bottom: 0; left: -1px; width: 1px; background: var(--ice-line); pointer-events: none;
       transform-origin: top; animation: lineDraw linear both; animation-timeline: --line; animation-range: entry 20% contain 80px;
     }
-    .school::after, body:not(.is-mobile) .track:last-child::before, .news__col::after { left: auto; right: -1px; }
+    .school::after, .news__col::after { left: auto; right: -1px; }
     .news__col::after { background: #eee; }
     .school:hover::after { background: var(--accent); }
-    .track:hover::after, .track:hover::before { background: var(--blue); }
 
-    .school > *, .track > *, .journey__item > *, .news__col > * { animation: lineReveal linear both; animation-timeline: --line; animation-range: contain 80px contain 220px; }
+    .school > *, .journey__item > *, .news__col > * { animation: lineReveal linear both; animation-timeline: --line; animation-range: contain 80px contain 220px; }
 
     /* Blocks without lines fade up as they enter */
     .schools__intro, .campus-map, .pillars, .achievers, .news__head { animation: lineReveal linear both; animation-timeline: view(); animation-range: entry 0% entry 240px; }

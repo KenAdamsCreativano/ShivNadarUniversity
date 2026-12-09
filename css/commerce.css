@@ -553,3 +553,13 @@
   .mg-admit__list dt { font-size: 21px; }
   .mg-admit__list dd { font-size: 15px; line-height: 23px; }
 }
+
+/* Tablet section gaps: hold 200px where text wraps change the content edges */
+@media (min-width: 768px) and (max-width: 842px) { .cm-progs { padding-top: 73px; } }
+@media (min-width: 843px) and (max-width: 1023px) { .cm-progs { padding-top: 79px; } .cm-story { padding-top: 218px; } }
+@media (min-width: 768px) and (max-width: 842px) { .cm-story { padding-top: 218px; } }
+@media (min-width: 1024px) and (max-width: 1035px) { .cm-progs { padding-top: 79px; } }
+@media (min-width: 1036px) and (max-width: 1199px) { .cm-progs { padding-top: 87px; } }
+@media (min-width: 1200px) and (max-width: 1439px) { .cm-progs { padding-top: 74px; } .mg-prog { padding-top: calc(201px + 1.25vw); } .mg-admit { margin-top: calc(205px + 4.17vw); } }
+@media (min-width: 768px) and (max-width: 1023px) { .mg-prog { padding-top: 200px; } .mg-admit { margin-top: 219px; } }
+@media (min-width: 1024px) and (max-width: 1199px) { .mg-prog { padding-top: 216px; } .mg-admit { margin-top: 252px; } }

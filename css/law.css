@@ -378,3 +378,7 @@
 .law.is-mobile.eng .journey + .law-rule { height: 51px; }
 .law.is-mobile.sci .sci-path + .law-rule { height: 63px; }
 .law.is-mobile.sci .sci-mentors + .law-rule { height: 62px; }
+@media (min-width: 768px) and (max-width: 778px) { .law:not(.eng, .sci) .academics + .law-rule { height: 145px; } }
+/* Tablets: pull the law header in so its links clear the centred logo */
+@media (min-width: 768px) and (max-width: 1100px) { .law:not(.eng, .sci) .law-header__bar { margin: 0 24px; } .law:not(.eng, .sci) .law-nav { gap: 16px; } }
+@media (min-width: 768px) and (max-width: 1100px) { .law:not(.eng, .sci) .academics__body { width: min(413px, calc(50% - 16px)); } }
