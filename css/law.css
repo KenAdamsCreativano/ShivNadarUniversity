@@ -634,7 +634,8 @@
 .mgt main .mgt-intern .mgt-sub { margin-top: 14px; font-size: 15px; }
 .mgt main .mgt-steps { display: grid; grid-template-columns: repeat(3, 1fr); align-items: end; gap: 36px; max-width: 1352px; margin: 60px auto 0; padding: 0; list-style: none; }
 .mgt main .mgt-step__when { position: relative; z-index: 1; margin: 0 0 -.42em; padding: 0 32px; font-family: var(--serif); font-style: italic; font-size: clamp(34px, 3vw, 44px); line-height: .95; color: var(--mgt-navy); }
-.mgt main .mgt-step__card { display: flex; flex-direction: column; justify-content: flex-end; padding: 40px 32px 34px; background: var(--mgt-blush); }
+.mgt main .mgt-step__card { position: relative; isolation: isolate; display: flex; flex-direction: column; justify-content: flex-end; padding: 40px 32px 34px; }
+.mgt main .mgt-step__card::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--mgt-blush); transform-origin: bottom; }
 .mgt main .mgt-step--1 .mgt-step__card { min-height: 253px; }
 .mgt main .mgt-step--2 .mgt-step__card { min-height: 359px; }
 .mgt main .mgt-step--3 .mgt-step__card { min-height: 464px; }
@@ -710,3 +711,16 @@
 .mgt.is-mobile .mgt-admit__row { grid-template-columns: 1fr; gap: 10px; padding: 22px 0; }
 .mgt.is-mobile .mgt-admit__row dt { font-size: 20px; }
 .mgt.is-mobile .mgt-admit .foundation__art { margin-top: 70px; }
+
+/* Internships: each card grows up like a bar with its title riding the top, then the details fade in */
+@media (prefers-reduced-motion: no-preference) {
+  .mgt main .mgt-steps li { --d: 0s; }
+  .mgt main .mgt-steps li:nth-child(2) { --d: .16s; }
+  .mgt main .mgt-steps li:nth-child(3) { --d: .32s; }
+  .mgt main .mgt-steps.is-armed .mgt-step__card::before { transition: transform 1.15s cubic-bezier(.25, .8, .25, 1) var(--d); }
+  .mgt main .mgt-steps.is-armed .mgt-step__when { transition: transform 1.15s cubic-bezier(.25, .8, .25, 1) var(--d), opacity .45s ease var(--d); }
+  .mgt main .mgt-steps.is-armed .mgt-step__card > * { transition: opacity .6s ease calc(var(--d) + .85s), transform .6s ease calc(var(--d) + .85s); }
+  .mgt main .mgt-steps.is-armed li:not(.is-in) .mgt-step__card::before { transform: scaleY(0); }
+  .mgt main .mgt-steps.is-armed li:not(.is-in) .mgt-step__when { transform: translateY(var(--rise, 300px)); opacity: 0; }
+  .mgt main .mgt-steps.is-armed li:not(.is-in) .mgt-step__card > * { opacity: 0; transform: translateY(14px); }
+}
