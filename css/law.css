@@ -1,0 +1,380 @@
+/* SNU School of Law page. Desktop first; body.is-mobile overrides at the end. */
+
+/* Shared type */
+.law main p { font-size: 16px; line-height: 22px; color: var(--text); }
+.law main p b { color: var(--blue-head); font-weight: 600; }
+.law-title { font-family: var(--serif); font-weight: 400; font-size: 40px; line-height: 1.12; letter-spacing: -.015em; color: var(--blue-head); }
+.law-title i { color: var(--ink); }
+.law-more { display: inline-flex; align-items: center; gap: 8px; margin-top: 22px; color: var(--gold-dark); font-size: 14px; }
+.law-more:hover { text-decoration: underline; }
+.law-rule { display: block; width: 1px; height: 219px; margin: 33px auto 0; background: var(--ice-line); }
+.law main [id] { scroll-margin-top: 64px; }
+
+/* Header */
+.law-header { position: sticky; top: 0; z-index: 30; background: #fff; }
+.law-header__bar { position: relative; display: flex; align-items: center; justify-content: space-between; height: 64px; margin: 0 56px; padding: 0 12px; border-bottom: 1px solid var(--ice-line); }
+.law-brand { font-family: var(--serif); font-size: 18px; color: var(--ink); }
+.law-brand i { display: block; color: var(--blue-head); }
+.law-brand { display: inline-block; line-height: 1; }
+.law-header__logo { position: absolute; left: 50%; top: 50%; font-size: 23px; transform: translate(-50%, -50%); }
+.law-nav { display: flex; gap: 24px; font-size: 12px; color: #303030; }
+.law-nav a:hover { color: var(--blue-btn); }
+
+/* 1. Hero (the dock stays fixed, so the first rule leaves room where the design draws it) */
+/* Hero fills the first screen under the 64px header; content centred, bottom 80px kept clear for the fixed dock */
+.law-hero { display: flex; flex-direction: column; justify-content: center; min-height: calc(100vh - 64px); min-height: calc(100svh - 64px); padding: 20px 0 80px; text-align: center; }
+/* Watercolour paint wrappers: the plain image, plus an SVG overlay used only while the intro plays */
+.law-paint { position: relative; }
+.law-paint__img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: inherit; }
+.law-hero__paint { width: min(calc(100% - 150px), 1290px, max(240px, calc(100svh - 300px)) * 1916 / 621); margin: 0 auto; }
+.law-paint__svg { position: absolute; inset: 0; width: 100%; height: 100%; visibility: hidden; }
+.law .law-hero__intro { max-width: 1040px; margin: 50px auto 0; padding: 0 20px; }
+.law-hero + .law-rule { height: 209px; margin-top: 0; }
+
+/* 2. Journey */
+.journey { padding-top: 27px; }
+.journey__title { margin-bottom: 56px; line-height: 1.2; text-align: center; }
+.journey__title i, .journey__title span { display: block; }
+.journey__title i { color: var(--blue-head); }
+.journey__title span { color: #172c46; }
+.journey__list { display: grid; grid-template-columns: repeat(5, 1fr); max-width: 1244px; margin: 0 auto; }
+.journey__item { display: flex; flex-direction: column; gap: 24px; padding: 0 21px 10px; border-left: 1px solid var(--ice-line); }
+.academics__body p b { display: block; }
+.journey__photo { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 8px; }
+.journey__item:first-child { border-left: 0; }
+.law .journey__item p { min-height: 0; line-height: 23px; }
+
+/* 3. Explore Academics */
+.academics { padding-top: 55px; }
+.academics__inner { position: relative; width: auto; height: 450px; margin: 0 58px 0 46px; border-bottom: 1px solid var(--ice-line); }
+.academics__tower { position: absolute; left: 24px; bottom: 0; width: 628px; height: auto; }
+.academics__trees { position: absolute; right: 0; bottom: 0; width: 269px; height: auto; pointer-events: none; }
+.academics__head { position: absolute; left: 32%; top: 45px; }
+.law .academics__head p { margin-top: 8px; }
+.academics__body { position: absolute; left: 50%; top: 210px; width: 413px; }
+
+/* 4. Faculty */
+.faculty { padding: 97px 0 33px; }
+.faculty__inner { display: grid; grid-template-columns: 369px 1fr; gap: 67px; align-items: center; width: 906px; max-width: calc(100% - 120px); margin: 0 auto 0 max(60px, calc(50% - 465px)); }
+.faculty__person { position: relative; margin: 0 0 30px; }
+.faculty__photo { display: block; width: 369px; height: 369px; object-fit: cover; }
+.faculty__card { position: absolute; left: -20px; bottom: -30px; display: flex; flex-direction: column; min-width: 210px; padding: 14px 18px 12px; border-radius: 6px; background: #daecfb; color: #606060; font-size: 12.5px; }
+.faculty__card strong { font-weight: 500; font-size: 18px; color: var(--ink); }
+.faculty__card span + span { margin-top: 8px; padding-top: 8px; border-top: 1px solid rgba(255,255,255,.8); }
+.law .faculty__copy p { margin-top: 12px; }
+
+/* 5. Campus Life */
+.campus { padding-top: 30px; }
+.campus .law-title { margin-bottom: 12px; }
+/* Marquee: the track holds the photos twice and slides by exactly one set (-50%) per loop.
+   Photo sizes are the 1440 design sizes, scaled with the viewport. */
+.campus__marquee { margin: 0 54px 0 46px; overflow: hidden; }
+.campus__track { display: flex; align-items: flex-start; width: max-content; animation: lawMarquee 45s linear infinite; }
+.campus__marquee:hover .campus__track { animation-play-state: paused; }
+.campus__set { display: contents; }
+.campus__photo { flex: none; height: auto; margin-right: 7px; object-fit: cover; width: calc(100vw * 690 / 1440); aspect-ratio: 690 / 417; }
+.campus__photo--2 { width: calc(100vw * 481 / 1440); aspect-ratio: 481 / 384; }
+.campus__photo--3 { width: calc(100vw * 593 / 1440); aspect-ratio: 593 / 473; }
+@keyframes lawMarquee { to { transform: translateX(-50%); } }
+.campus__foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 40px; margin: 36px 58px 0 46px; padding: 0 14px 12px; border-bottom: 1px solid var(--ice-line); }
+.campus__foot .law-more { flex: none; margin-top: 0; }
+
+/* 6. Foundation */
+.foundation { padding-top: 70px; text-align: center; }
+.foundation__copy { max-width: 500px; margin: 0 auto; padding: 0 12px; }
+.law .foundation__copy p { margin-top: 14px; }
+.foundation__art { display: block; width: 100%; height: auto; margin-top: 38px; }
+
+/* Footer (shared markup): palette overrides for this page */
+.law .footer__top, .law .footer__main, .law .footer__contact, .law .footer__links nav { border-color: rgba(255,255,255,.2); }
+.law .search-pill, .law .search-pill input, .law .search-pill input::placeholder { color: #606060; }
+
+/* ---------- Mobile (measured from the 560px design, 1.493x) ---------- */
+.is-mobile .law-title { font-size: 23px; }
+.law.is-mobile main p { line-height: 21.4px; }
+.law.is-mobile main [id] { scroll-margin-top: 104px; }
+/* Dividers keep the draw effect; each one's height fills the design's gap between sections */
+.is-mobile .law-rule { margin-top: 20px; }
+.is-mobile .law-hero + .law-rule { height: 166px; margin-top: 20px; }
+.is-mobile .journey + .law-rule { height: 59px; }
+.is-mobile .academics + .law-rule { height: 40px; }
+.is-mobile .faculty + .law-rule { height: 83px; }
+.is-mobile .campus + .law-rule { height: 101px; }
+/* Header: brand left, logo right, section links underneath, full-width rule */
+.is-mobile .law-header__bar { flex-wrap: wrap; height: auto; margin: 0; padding: 0 23px; }
+.is-mobile .law-brand { padding: 12px 0; line-height: 1; font-size: 16.5px; }
+.is-mobile .law-header__logo { position: static; font-size: 22px; transform: none; }
+.is-mobile .law-nav { flex-basis: 100%; justify-content: space-between; gap: 0; padding: 8px 0 17px; font-size: 12px; }
+.is-mobile .law-hero { display: block; min-height: 0; padding: 22px 0 0; }
+.is-mobile .law-hero__paint { width: calc(100% - 44px); }
+.is-mobile .law-hero__intro { margin-top: 20px; padding: 0 22px; font-size: 15px; }
+/* Journey: left-aligned title, single-column list */
+.is-mobile .journey { padding-top: 20px; }
+.is-mobile .journey .wrap { padding: 0 10px 0 11px; }
+.is-mobile .journey__title { margin-bottom: 6px; text-align: left; }
+.is-mobile .journey__list { grid-template-columns: 1fr; margin: 0; }
+.is-mobile .journey__item { min-height: 0; flex-direction: row; align-items: center; gap: 16px; padding: 12px 0; border-left: 0; border-bottom: 1px solid var(--ice-line); }
+.is-mobile .journey__photo { flex: none; width: 88px; border-radius: 6px; }
+.is-mobile .journey__item:last-child { border-bottom: 0; }
+.law.is-mobile .journey__item p { min-height: 0; }
+/* Academics: copy indented to the right, tower and trees on the bottom line behind it */
+.is-mobile .academics { padding-top: 20px; }
+.is-mobile .academics__inner { display: block; height: auto; margin: 0; padding: 0 14px 30px 23px; overflow: hidden; }
+.is-mobile .academics__head, .is-mobile .academics__body { position: static; width: auto; }
+.is-mobile .academics__head p { margin-top: 4px; font-size: 14.5px; letter-spacing: -.01em; }
+.is-mobile .academics__body { margin: 18px 0 0 102px; }
+.is-mobile .academics__body .law-more { margin-top: 18px; }
+.is-mobile .academics__tower { position: absolute; left: -72px; bottom: 0; width: 234px; height: auto; margin: 0; }
+.is-mobile .academics__trees { display: block; right: -8px; width: 70px; }
+/* Faculty: title, photo with the card overlapping its bottom-right corner, then copy */
+.is-mobile .faculty { padding: 20px 11px 0; }
+.is-mobile .faculty__inner { display: flex; flex-direction: column; align-items: flex-start; gap: 0; width: auto; max-width: none; margin: 0; }
+.is-mobile .faculty__copy { display: contents; }
+.is-mobile .faculty__copy .law-title { order: -1; }
+.is-mobile .faculty__person { align-self: stretch; margin: 5px 0 34px; padding: 0; }
+.is-mobile .faculty__photo { width: calc(100% - 11px); height: auto; aspect-ratio: 342 / 359; }
+.is-mobile .faculty__card { left: auto; right: -2px; bottom: -19px; min-width: 203px; padding: 13px 18px 10px; font-size: 13.5px; }
+.is-mobile .faculty__card strong { font-size: 19.3px; }
+.is-mobile .faculty__copy .law-more { margin-top: 10px; }
+.is-mobile .campus { padding-top: 20px; }
+.is-mobile .campus .wrap { padding: 0 11px; }
+.is-mobile .campus .law-title { margin-bottom: 13px; }
+.is-mobile .campus__marquee { margin: 0; }
+.is-mobile .campus__track { animation-duration: 22s; }
+.is-mobile .campus__photo { margin-right: 8px; }
+.is-mobile .campus__photo--1, .is-mobile .campus__photo--3 { width: 171px; aspect-ratio: 171 / 200; }
+.is-mobile .campus__photo--2 { width: 196px; aspect-ratio: 196 / 178; }
+.is-mobile .campus__foot { flex-direction: column; align-items: flex-start; gap: 10px; margin: 14px 10px 0; padding: 0; border-bottom: 0; }
+.is-mobile .campus__foot p br { display: none; }
+.is-mobile .foundation { padding-top: 20px; }
+.is-mobile .foundation__copy { padding: 0 27px; }
+.law.is-mobile .foundation__copy p { margin-top: 20px; }
+.is-mobile .foundation__copy .law-more { margin-top: 17px; }
+.is-mobile .foundation__art { height: 111px; margin-top: 28px; object-fit: cover; object-position: center top; }
+
+/* ---------- Scroll motion ----------
+   Each divider draws downward as it scrolls into view; the section after it fades up once the line is drawn.
+   Scroll-driven (no JS); browsers without animation-timeline, or with reduced motion, show everything static. */
+.law { --draw: 180px; }
+.law.is-mobile { --draw: 100px; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .law-rule { transform-origin: top; animation: lawDraw linear both; animation-timeline: view(); animation-range: entry 50% contain var(--draw); }
+    .law-rule + section { animation: lawReveal linear both; animation-timeline: view(); animation-range: entry var(--draw) entry calc(var(--draw) + 200px); }
+  }
+}
+@keyframes lawDraw { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes lawReveal { from { opacity: 0; transform: translateY(48px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .campus__track { animation: none; }
+  .campus__marquee { overflow-x: auto; }
+  .campus__set { display: none; }
+}
+
+/* ---------- Watercolour intro (inline script at the end of the page drives it) ----------
+   is-painting: blank paper while layers load; is-playing: sketch sweeps 0–1.2s, wash blooms 0.8–2.9s. */
+.law-paint.is-painting > .law-paint__img { visibility: hidden; }
+.law-paint.is-playing > .law-paint__svg { visibility: visible; }
+.law-hero__intro { transition: opacity .7s ease, transform .7s ease; }
+.law-hero:has(.is-painting) .law-hero__intro { opacity: 0; transform: translateY(16px); }
+.law-hero:has(.is-playing) .law-hero__intro { opacity: 1; transform: none; transition-delay: 2.6s; }
+.lp-sweep, .lp-bloom { transform-box: fill-box; }
+.lp-sweep { transform-origin: left center; transform: scaleX(0); }
+.lp-sweep--up { transform-origin: center bottom; transform: scaleY(0); }
+.lp-bloom { transform-origin: center; transform: scale(0); }
+.is-playing .lp-sweep { animation: lpSweep 1.2s cubic-bezier(.45,.05,.4,1) forwards; }
+.is-playing .lp-sweep--up { animation-name: lpSweepUp; }
+.is-playing .lp-bloom { animation: lpBloom 1.9s cubic-bezier(.3,.1,.25,1) forwards; }
+.is-playing .lp-bloom--1 { animation-delay: .8s; }
+.is-playing .lp-bloom--2 { animation-delay: 1.05s; }
+.is-playing .lp-bloom--3 { animation-delay: 1.2s; }
+.is-playing .lp-bloom--4 { animation-delay: 1s; }
+.is-playing .lp-lines { animation: lpLinesSettle .6s ease 2.6s forwards; }
+@keyframes lpSweep { to { transform: scaleX(1); } }
+@keyframes lpSweepUp { to { transform: scaleY(1); } }
+@keyframes lpBloom { 0% { transform: scale(0); } 60% { transform: scale(.85); } 100% { transform: scale(1.08); } }
+@keyframes lpLinesSettle { to { opacity: 0; } }
+
+/* ---------- SSN School of Engineering (body.law.eng): the law layout in the engineering palette ---------- */
+.eng { --eng: #e57700; }
+.eng .law-title { font-size: 44px; line-height: 1.18; text-align: center; color: #303030; }
+.eng .law-title i, .eng .law-title span { display: block; }
+.eng .law-title i { color: var(--eng); }
+.eng .law-title span { color: #303030; }
+.eng .law-brand i { color: var(--eng); }
+.eng .law-nav { gap: 32px; font-size: 13px; }
+.eng .law-nav a:hover { color: var(--eng); }
+.eng .law-rule { background: none; }
+.eng .law-hero__paint { width: min(calc(100% - 150px), 1290px, max(240px, calc(100svh - 300px)) * 1916 / 640); }
+.eng .law-hero__intro { max-width: 1100px; }
+/* Programmes: 4 x 2 cells, icon + name; the cell fills orange on hover */
+.eng-progs { padding: 40px 60px 0; }
+.eng-progs__grid { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); row-gap: 36px; }
+.eng-progs__grid::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--ice-line); }
+.eng-prog { display: flex; align-items: center; gap: 18px; min-height: clamp(100px, 7vw, 126px); padding: 16px clamp(18px, 1.6vw, 28px); border-right: 1px solid var(--ice-line); color: #303030; font-size: clamp(15px, 1.15vw, 20px); line-height: 1.35; transition: background-color .25s, color .25s, border-color .25s; }
+.eng-prog svg { flex: none; color: var(--eng); transition: color .25s; }
+.eng-prog:hover, .eng-prog:focus-visible { background: var(--eng); border-right-color: var(--eng); color: #fff; }
+.eng-prog:hover svg, .eng-prog:focus-visible svg { color: #fff; }
+/* Beyond the classroom: four photo cards */
+.eng .journey { padding-top: 60px; }
+.eng:not(.is-mobile) .journey__list { grid-template-columns: repeat(4, 1fr); max-width: 1076px; }
+/* Campus: centred title, full-bleed photo strip */
+.eng .campus { padding-top: 60px; }
+.eng .campus .law-title { margin-bottom: 30px; }
+.eng .campus__marquee { margin: 0; }
+.eng:not(.is-mobile) .campus__photo--1 { width: calc(100vw * 762 / 1608); aspect-ratio: 762 / 462; }
+.eng:not(.is-mobile) .campus__photo--2 { width: calc(100vw * 535 / 1608); aspect-ratio: 535 / 427; }
+.eng:not(.is-mobile) .campus__photo--3 { width: calc(100vw * 470 / 1608); aspect-ratio: 470 / 374; }
+.eng:not(.is-mobile) .campus__foot { margin: 100px 60px 0; }
+.eng .campus__foot p { max-width: 1120px; }
+/* Begin your journey: the fountain art shows its top half, as in the design */
+.eng .foundation { padding-top: 60px; }
+.eng .foundation__copy { max-width: 450px; }
+.eng .foundation__art { object-position: center top; }
+.eng:not(.is-mobile) .foundation__art { height: calc(100vw * 282 / 1612); margin-top: 70px; }
+/* Phones */
+.eng.is-mobile .law-title { font-size: 27px; }
+.eng.is-mobile .law-nav { gap: 0; font-size: 12px; }
+.eng.is-mobile .eng-progs { padding: 20px 11px 0; }
+.eng.is-mobile .eng-progs__grid { grid-template-columns: 1fr; row-gap: 0; }
+.eng.is-mobile .eng-progs__grid::before { display: none; }
+.eng.is-mobile .eng-prog { min-height: 64px; padding: 12px; border-right: 0; border-bottom: 1px solid var(--ice-line); font-size: 16px; }
+.eng.is-mobile .eng-prog svg { width: 24px; height: 24px; }
+.eng.is-mobile .journey__title { text-align: center; }
+.eng.is-mobile .foundation__art { height: 150px; }
+/* Tablets: narrower header margins and nav gaps so the links clear the centred logo */
+@media (min-width: 768px) and (max-width: 1100px) {
+  .eng .law-header__bar { margin: 0 24px; }
+  .eng .law-nav { gap: 16px; font-size: 12px; }
+}
+
+/* ---------- School of Science & Humanities (body.law.sci): the law layout in gold and navy ---------- */
+.sci { --sci: #e5a900; --sci-navy: #172c46; }
+.sci .law-title { font-size: 44px; line-height: 1.18; color: var(--sci-navy); }
+.sci .law-title i { color: var(--sci); }
+.sci .law-brand i { color: var(--sci); }
+.sci .law-nav { gap: 32px; font-size: 13px; }
+.sci .law-nav a:hover { color: var(--sci); }
+.sci .law-more { color: var(--sci); }
+.sci .law-hero__paint { width: min(calc(100% - 150px), 1260px, max(240px, calc(100svh - 300px)) * 2); }
+.sci .law-hero__intro { max-width: 520px; font-size: 17px; line-height: 25px; }
+/* Every degree starts here: subject photos with captions in the scrolling strip */
+.sci-degrees { padding-top: 40px; }
+.sci-degrees .law-title { margin-bottom: 18px; }
+.sci-degrees .law-title span { color: #303030; }
+.sci .sci-degrees .campus__marquee { margin: 0; }
+.sci-subject { flex: none; margin: 0 7px 0 0; text-align: center; }
+.sci-subject img { display: block; width: 100%; height: auto; object-fit: cover; border-radius: 0 0 8px 8px; }
+.sci-subject figcaption { margin-top: 18px; font-size: 20px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: #0b1f3a; }
+.sci-subject--physics { width: calc(100vw * 682 / 1440); }
+.sci-subject--physics img { aspect-ratio: 682 / 414; }
+.sci-subject--chemistry { width: calc(100vw * 479 / 1440); }
+.sci-subject--chemistry img { aspect-ratio: 479 / 382; border-radius: 8px; }
+.sci-subject--maths { width: calc(100vw * 400 / 1440); }
+.sci-subject--maths img { aspect-ratio: 400 / 414; border-radius: 8px; }
+.sci .sci-degrees .campus__foot { margin: 60px 60px 0; }
+/* Economics meets data: tower bottom-left, heading, numbered list right of a divider */
+.sci-econ { padding-top: 24px; }
+.sci-econ__inner { position: relative; display: grid; grid-template-columns: 1fr 1fr; min-height: 690px; margin: 0 60px; border-bottom: 1px solid var(--ice-line); }
+.sci-econ__tower { position: absolute; left: -60px; bottom: 0; width: 340px; height: auto; }
+.sci-econ__head { position: relative; padding: 185px 40px 0 calc(13% + 20px); }
+.sci .sci-econ__head p { margin-top: 10px; max-width: 380px; }
+.sci-dl { margin-top: 56px; }
+.sci-econ__list { align-self: start; margin: 0 0 40px; padding: 170px 0 0 52px; border-left: 1px solid var(--ice-line); list-style: none; height: calc(100% - 40px); }
+.sci-econ__list li { display: grid; grid-template-columns: 48px 1fr; max-width: 540px; padding: 18px 0; border-bottom: 1px solid var(--ice-line); }
+.sci-econ__list li:last-child { border-bottom: 0; }
+.sci-num { font-family: var(--serif); font-style: italic; font-size: 27px; line-height: 1; color: var(--sci); }
+.sci-econ__list h3 { font-size: 17px; font-weight: 500; color: #0b1f3a; }
+.sci .sci-econ__list p { margin-top: 6px; color: #33465e; }
+/* From your first class to a doctorate: staggered steps joined by dashed curves */
+.sci-path { padding: 120px 60px 110px; border-bottom: 1px solid var(--ice-line); margin: 0 60px; padding-left: 0; padding-right: 0; }
+.sci-path .law-title { text-align: center; }
+.sci-path__list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 clamp(48px, 7vw, 100px); max-width: 1290px; margin: 56px auto 0; list-style: none; }
+.sci-step:nth-child(odd) { margin-top: 74px; }
+.sci-step__media { position: relative; }
+.sci-step__media img { display: block; width: 100%; height: auto; aspect-ratio: 266 / 192; object-fit: cover; border-radius: 8px; }
+.sci-step__link { position: absolute; left: 100%; width: clamp(48px, 7vw, 100px); height: 74px; color: #f4b400; }
+.sci-step__link--up { bottom: 50%; }
+.sci-step__link--down { top: 50%; }
+.sci-step h3 { margin-top: 20px; font-size: 19px; font-weight: 500; color: #0b1f3a; }
+.sci .sci-step p { margin-top: 10px; color: #33465e; font-size: 15px; }
+.sci-path + .law-rule { margin-top: 0; }
+/* Learn from researchers: title, three photos fading at the outer edges, copy */
+.sci-mentors { display: grid; grid-template-columns: 250px 1fr 310px; gap: 40px; align-items: start; padding: 30px 60px 0; }
+.sci-mentors .law-title i, .sci-mentors .law-title span { display: block; }
+.sci-mentors__photos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.sci-mentors__photos img { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 8px; }
+.sci-mentors__photos img:first-child { -webkit-mask-image: linear-gradient(90deg, transparent, #000 45%); mask-image: linear-gradient(90deg, transparent, #000 45%); }
+.sci-mentors__photos img:last-child { -webkit-mask-image: linear-gradient(270deg, transparent, #000 45%); mask-image: linear-gradient(270deg, transparent, #000 45%); }
+.sci .sci-mentors__copy p { font-size: 15px; }
+.sci .sci-mentors__copy p + p { margin-top: 22px; }
+.sci-mentors__cta { font-weight: 600; color: #454b51; }
+.sci-mentors__cta:hover { color: var(--sci); }
+/* Admissions: one-line title, fountain cropped to its top half */
+.sci .foundation { padding-top: 60px; }
+.sci .foundation__copy { max-width: none; }
+.sci .foundation__copy p { max-width: 520px; margin-left: auto; margin-right: auto; }
+.sci .foundation__art { object-position: center top; }
+.sci:not(.is-mobile) .foundation__art { height: calc(100vw * 364 / 1974); margin-top: 110px; }
+/* Tablets: tighter header and narrower side columns */
+@media (min-width: 768px) and (max-width: 1100px) {
+  .sci .law-header__bar { margin: 0 24px; }
+  .sci .law-nav { gap: 16px; font-size: 12px; }
+  .sci .law-brand { font-size: 15px; }
+  .sci .law-title { font-size: 36px; }
+  .sci-econ__list { padding-left: 28px; }
+  .sci-econ__head { padding-left: 24px; }
+  .sci-mentors { grid-template-columns: 1fr 1fr; }
+  .sci-mentors__photos { grid-column: 1 / -1; grid-row: 2; }
+}
+/* Phones */
+.sci.is-mobile .law-title { font-size: 27px; }
+.sci.is-mobile .law-nav { gap: 0; font-size: 12px; }
+.sci.is-mobile .law-hero__intro { font-size: 15px; line-height: 22px; }
+.sci.is-mobile .sci-degrees { padding-top: 40px; }
+.sci.is-mobile .sci-subject { margin-right: 8px; }
+.sci.is-mobile .sci-subject--physics { width: 240px; }
+.sci.is-mobile .sci-subject--chemistry { width: 190px; }
+.sci.is-mobile .sci-subject--maths { width: 160px; }
+.sci.is-mobile .sci-subject figcaption { margin-top: 10px; font-size: 14px; }
+.sci.is-mobile .sci-econ { padding-top: 50px; }
+.sci.is-mobile .sci-econ__inner { display: block; min-height: 0; margin: 0 11px; padding-bottom: 260px; }
+.sci.is-mobile .sci-econ__head { padding: 0; }
+.sci.is-mobile .sci-dl { margin-top: 18px; }
+.sci.is-mobile .sci-econ__list { height: auto; margin: 24px 0 0; padding: 0; border-left: 0; }
+.sci.is-mobile .sci-econ__list li { grid-template-columns: 40px 1fr; }
+.sci.is-mobile .sci-econ__tower { left: -30px; width: 210px; }
+.sci.is-mobile .sci-path { margin: 0 11px; padding: 70px 0 50px; }
+.sci.is-mobile .sci-path__list { grid-template-columns: 1fr; gap: 22px; margin-top: 26px; }
+.sci.is-mobile .sci-step { display: grid; grid-template-columns: 120px 1fr; column-gap: 16px; margin-top: 0; }
+.sci.is-mobile .sci-step__media { grid-row: span 2; }
+.sci.is-mobile .sci-step__link { display: none; }
+.sci.is-mobile .sci-step h3 { margin-top: 0; font-size: 17px; }
+.sci.is-mobile .sci-step p { margin-top: 4px; }
+.sci.is-mobile .sci-mentors { display: block; padding: 20px 11px 0; }
+.sci.is-mobile .sci-mentors__photos { margin: 18px 0; }
+.sci.is-mobile .foundation__art { height: 150px; }
+
+/* ---------- Section rhythm: 200px between sections on desktop, 100px on phones (the gap after the hero is left as designed) ----------
+   Sections between dividers lose their own top/bottom padding; each divider's margin and height make up the gap. */
+.law main > section:not(.law-hero):has(+ .law-rule) { padding-bottom: 0; }
+.law .law-rule:not(.law-hero + .law-rule) + section { padding-top: 0; }
+.law .law-rule:not(.law-hero + .law-rule) { height: 140px; margin: 30px auto; }
+.law.is-mobile .law-rule:not(.law-hero + .law-rule) { height: 60px; margin: 20px auto; }
+.sci .sci-econ { padding-top: 200px; }
+.sci .sci-path { padding-top: 204px; }
+.sci.is-mobile .sci-econ { padding-top: 103px; }
+.sci.is-mobile .sci-path { padding-top: 103px; }
+/* Per-gap divider heights: absorb the space each section keeps inside its own box */
+.law:not(.eng, .sci) .journey + .law-rule { height: 100px; }
+.law:not(.eng, .sci) :is(.faculty, .campus) + .law-rule { height: 145px; }
+.law.eng :is(.eng-progs, .campus) + .law-rule { height: 144px; }
+.law.eng .journey + .law-rule { height: 144px; }
+.law.sci .sci-path + .law-rule { height: 144px; }
+.law.sci .sci-mentors + .law-rule { height: 143px; }
+.law.is-mobile:not(.eng, .sci) .journey + .law-rule { height: 51px; }
+.law.is-mobile:not(.eng, .sci) :is(.academics, .faculty, .campus) + .law-rule { height: 63px; }
+.law.is-mobile.eng :is(.eng-progs, .campus) + .law-rule { height: 63px; }
+.law.is-mobile.eng .journey + .law-rule { height: 51px; }
+.law.is-mobile.sci .sci-path + .law-rule { height: 63px; }
+.law.is-mobile.sci .sci-mentors + .law-rule { height: 62px; }
