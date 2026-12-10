@@ -51,8 +51,8 @@
 .school .arrow-ne { position: absolute; top: calc(50% - 12px); right: 14px; width: 24px; height: 24px; }
 .school__name { font-family: var(--serif); font-weight: 400; font-size: 20px; line-height: 1.1; }
 .school__name i { display: block; }
-.school:first-child, .school:active { background: var(--accent); border-bottom-color: var(--accent); }
-:is(.school:first-child, .school:active) :is(.school__name, .school__name i, .arrow-ne) { color: #fff; }
+.school:active { background: var(--accent); border-bottom-color: var(--accent); }
+.school:active :is(.school__name, .school__name i, .arrow-ne) { color: #fff; }
 
 /* ---------- 3. Map: horizontally scrollable ---------- */
 .campus-map { padding: 100px 0 100px; }

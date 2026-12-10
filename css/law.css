@@ -47,7 +47,7 @@
 /* 3. Explore Academics */
 .academics { padding-top: 55px; }
 .academics__inner { position: relative; width: auto; height: 450px; margin: 0 58px 0 46px; border-bottom: 1px solid var(--ice-line); }
-.academics__tower { position: absolute; left: 24px; bottom: 0; width: 628px; height: auto; }
+.academics__tower { position: absolute; left: 84px; bottom: 36px; width: clamp(200px, 26.8vw, 386px); height: auto; }
 .academics__trees { position: absolute; right: 0; bottom: 0; width: 269px; height: auto; pointer-events: none; }
 .academics__head { position: absolute; left: 32%; top: 45px; }
 .law .academics__head p { margin-top: 8px; }
@@ -105,8 +105,9 @@
 .is-mobile .law-brand { padding: 12px 0; line-height: 1; font-size: 16.5px; }
 .is-mobile .law-header__logo { position: static; font-size: 22px; transform: none; }
 .is-mobile .law-nav { flex-basis: 100%; justify-content: space-between; gap: 0; padding: 8px 0 17px; font-size: 12px; }
-.is-mobile .law-hero { display: block; min-height: 0; padding: 22px 0 0; }
-.is-mobile .law-hero__paint { width: calc(100% - 44px); }
+/* Phones: hero centred in the first screen; image goes edge to edge, sides trimmed so it reads larger */
+.is-mobile .law-hero { min-height: calc(100svh - 98px); padding: 16px 0 96px; }
+.is-mobile .law-hero__paint { width: 100%; aspect-ratio: 1.8; overflow: hidden; }
 .is-mobile .law-hero__intro { margin-top: 20px; padding: 0 22px; font-size: 15px; }
 /* Journey: left-aligned title, single-column list */
 .is-mobile .journey { padding-top: 20px; }
@@ -124,7 +125,7 @@
 .is-mobile .academics__head p { margin-top: 4px; font-size: 14.5px; letter-spacing: -.01em; }
 .is-mobile .academics__body { margin: 18px 0 0 102px; }
 .is-mobile .academics__body .law-more { margin-top: 18px; }
-.is-mobile .academics__tower { position: absolute; left: -72px; bottom: 0; width: 234px; height: auto; margin: 0; }
+.is-mobile .academics__tower { position: absolute; left: -36px; bottom: 0; width: 136px; height: auto; margin: 0; }
 .is-mobile .academics__trees { display: block; right: -8px; width: 70px; }
 /* Faculty: title, photo with the card overlapping its bottom-right corner, then copy */
 .is-mobile .faculty { padding: 20px 11px 0; }
@@ -205,7 +206,7 @@
 .eng .law-nav { gap: 32px; font-size: 13px; }
 .eng .law-nav a:hover { color: var(--eng); }
 .eng .law-rule { background: none; }
-.eng .law-hero__paint { width: min(calc(100% - 150px), 1290px, max(240px, calc(100svh - 300px)) * 1916 / 640); }
+.eng:not(.is-mobile) .law-hero__paint { width: min(calc(100% - 150px), 1290px, max(240px, calc(100svh - 300px)) * 1500 / 527); }
 .eng .law-hero__intro { max-width: 900px; font-size: 18px; line-height: 25px; text-wrap: pretty; }
 /* Programmes: 4 x 2 cells, icon + name; the cell fills orange on hover */
 .eng-progs { padding: 40px 60px 0; }
@@ -259,7 +260,7 @@
 .sci .law-nav { gap: 32px; font-size: 13px; }
 .sci .law-nav a:hover { color: var(--sci); }
 .sci .law-more { color: var(--sci); }
-.sci .law-hero__paint { width: min(calc(100% - 150px), 1260px, max(240px, calc(100svh - 300px)) * 2); }
+.sci:not(.is-mobile) .law-hero__paint { width: min(calc(100% - 150px), 1260px, max(240px, calc(100svh - 300px)) * 1500 / 522); }
 .sci .law-hero__intro { max-width: 520px; font-size: 17px; line-height: 25px; }
 /* Every degree starts here: subject photos with captions in the scrolling strip */
 .sci-degrees { padding-top: 40px; }
@@ -279,8 +280,8 @@
 /* Economics meets data: tower bottom-left, heading, numbered list right of a divider */
 .sci-econ { padding-top: 24px; }
 .sci-econ__inner { position: relative; display: grid; grid-template-columns: 1fr 1fr; min-height: 690px; margin: 0 60px; border-bottom: 1px solid var(--ice-line); }
-.sci-econ__tower { position: absolute; left: -60px; bottom: 0; width: 340px; height: auto; }
-.sci-econ__head { position: relative; padding: 185px 40px 0 calc(13% + 20px); }
+.sci-econ__tower { position: absolute; left: 8px; bottom: 14px; width: clamp(100px, 10.75vw, 155px); height: auto; }
+.sci-econ__head { position: relative; padding: 185px 8px 0 calc(clamp(100px, 10.75vw, 155px) + 80px); }
 .sci .sci-econ__head p { margin-top: 10px; max-width: 380px; }
 .sci-dl { margin-top: 56px; }
 .sci-econ__list { align-self: start; margin: 0 0 40px; padding: 170px 0 0 52px; border-left: 1px solid var(--ice-line); list-style: none; height: calc(100% - 40px); }
@@ -327,7 +328,7 @@
   .sci .law-brand { font-size: 15px; }
   .sci .law-title { font-size: 36px; }
   .sci-econ__list { padding-left: 28px; }
-  .sci-econ__head { padding-left: 24px; }
+  .sci-econ__head { padding-left: 130px; }
   .sci-mentors { grid-template-columns: 1fr 1fr; }
   .sci-mentors__photos { grid-column: 1 / -1; grid-row: 2; }
 }
@@ -347,7 +348,7 @@
 .sci.is-mobile .sci-dl { margin-top: 18px; }
 .sci.is-mobile .sci-econ__list { height: auto; margin: 24px 0 0; padding: 0; border-left: 0; }
 .sci.is-mobile .sci-econ__list li { grid-template-columns: 40px 1fr; }
-.sci.is-mobile .sci-econ__tower { left: -30px; width: 210px; }
+.sci.is-mobile .sci-econ__tower { left: 10px; width: 80px; }
 .sci.is-mobile .sci-path { margin: 0 11px; padding: 70px 0 50px; }
 .sci.is-mobile .sci-path__list { grid-template-columns: 1fr; gap: 22px; margin-top: 26px; }
 .sci.is-mobile .sci-step { display: grid; grid-template-columns: 120px 1fr; column-gap: 16px; margin-top: 0; }
@@ -448,9 +449,7 @@
 .law .campus__photo, .faculty__photo { border-radius: 10px; }
 /* Eng/sci fountains are cut just below the basin rim, like the law page */
 :is(.eng, .sci) .foundation__art { overflow: hidden; }
-.law.eng .foundation__art.law-paint { height: calc(100vw * 468 / 2000); }
-.law.sci .foundation__art.law-paint { height: calc(100vw * 368 / 2000); }
-.law.eng.is-mobile .foundation__art.law-paint { height: 110px; }
+.law.eng.is-mobile .foundation__art.law-paint { height: 76px; }
 .law.eng.is-mobile .law-hero__intro { font-size: 17px; line-height: 24px; }
 .law.sci.is-mobile .foundation__art.law-paint { height: 84px; }
 
@@ -463,7 +462,7 @@
 .com .law-nav { gap: 30px; font-size: 13px; }
 .com .law-nav a:hover { color: var(--com); }
 .com .law-more { color: #ff8a00; }
-.com:not(.is-mobile) .law-hero__paint { width: min(calc(100% - 150px), 1200px, max(240px, calc(100svh - 300px)) * 1916 / 685); }
+.com:not(.is-mobile) .law-hero__paint { width: min(calc(100% - 150px), 1200px, max(240px, calc(100svh - 300px)) * 1500 / 536); }
 .com .law-hero__intro { max-width: 700px; }
 .com main > section:not(.law-hero, .com-stats) { padding-top: 200px; }
 
@@ -493,6 +492,7 @@
 .com .academics__head { left: 30.5%; top: 42px; }
 .com .academics__head p { margin-top: 10px; line-height: 22px; }
 .com .academics__body { top: 175px; width: min(560px, calc(50% - 40px)); }
+@media (min-width: 1101px) { .com:not(.is-mobile) .academics__tower { left: clamp(24px, 6.7%, 90px); bottom: 58px; width: min(331px, calc(30.5% - 76px)); } }
 
 /* Two programmes: one bordered card, two columns */
 .com-paths { padding-inline: 60px; text-align: center; }
@@ -591,7 +591,7 @@
 .mgt .law-brand i { color: var(--mgt); }
 .mgt .law-nav { gap: 30px; font-size: 13px; }
 .mgt .law-nav a:hover { color: var(--mgt); }
-.mgt:not(.is-mobile) .law-hero__paint { width: min(calc(100% - 150px), 1120px, max(240px, calc(100svh - 300px)) * 1600 / 581); }
+.mgt:not(.is-mobile) .law-hero__paint { width: min(calc(100% - 150px), 1120px, max(240px, calc(100svh - 300px)) * 1600 / 585); }
 .mgt .law-hero__intro { max-width: 420px; }
 .mgt main > section:not(.law-hero) { padding: 200px 60px 0; }
 .mgt main > section.mgt-story { padding-top: 83px; }
@@ -618,7 +618,7 @@
 
 /* Programme: tower beside four cells */
 .mgt main > section.mgt-prog { display: grid; grid-template-columns: clamp(300px, 30vw, 470px) minmax(0, 890px); justify-content: center; align-items: end; gap: 30px; padding-left: 30px; }
-.mgt main .mgt-prog__tower { width: 100%; aspect-ratio: 456 / 547; }
+.mgt main .mgt-prog__tower { width: min(100%, 310px); justify-self: start; margin: 0 0 14px max(0px, calc(50% - 136px)); aspect-ratio: 456 / 807; }
 .mgt main .mgt-prog__main { padding-top: 0; }
 .mgt main .mgt-cells { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 42px; border-block: 1px solid var(--mgt-line); }
 .mgt main .mgt-cell { min-height: 324px; padding: 26px clamp(14px, 1.5vw, 22px) 30px; border-left: 1px solid var(--mgt-line); }
@@ -657,7 +657,7 @@
 .mgt main .mgt-admit__row dd { margin: 0; font-size: 14px; line-height: 21px; color: var(--mgt-ink); }
 .mgt main > section.mgt-admit { padding-left: 0; padding-right: 0; }
 .mgt main .mgt-admit__inner { padding: 0 60px; }
-.mgt .mgt-admit .foundation__art { margin-top: 160px; aspect-ratio: 1440 / 267; }
+.mgt .mgt-admit .foundation__art { margin-top: 160px; aspect-ratio: 1440 / 271; }
 
 /* Tablet */
 @media (min-width: 768px) and (max-width: 1199px) {
@@ -699,7 +699,7 @@
 .mgt.is-mobile .mgt-stats b { font-size: 60px; }
 .mgt.is-mobile .mgt-stats span { font-size: 14px; }
 .mgt.is-mobile main > section.mgt-prog { display: block; }
-.mgt.is-mobile .mgt-prog__tower { width: 180px; margin: 0 auto 30px; }
+.mgt.is-mobile .mgt-prog__tower { width: 130px; margin: 0 auto 30px; }
 .mgt.is-mobile .mgt-cells { grid-template-columns: 1fr; margin-top: 28px; }
 .mgt.is-mobile .mgt-cell { min-height: 0; padding: 22px 0; border-left: 0; border-top: 1px solid var(--mgt-line); }
 .mgt.is-mobile .mgt-cell:first-child { border-top: 0; }
@@ -740,3 +740,28 @@
 .is-mobile .faculty__frame { width: calc(100% - 11px); }
 .is-mobile .faculty__frame .faculty__photo { width: 100%; }
 @media (prefers-reduced-motion: reduce) { .campus__frame > img { transition: none; } }
+
+/* Bottom art: the footer cuts each scene at the design's crop line */
+.law:not(.is-mobile) .foundation__art.law-paint { height: auto; overflow: hidden; object-position: center top; }
+.law:not(.is-mobile, .eng, .sci, .com, .mgt) .foundation__art.law-paint { aspect-ratio: 1920 / 361; }
+.law.eng:not(.is-mobile) .foundation__art.law-paint { aspect-ratio: 1920 / 164; }
+.law.sci:not(.is-mobile) .foundation__art.law-paint { aspect-ratio: 1920 / 427; }
+.law.com:not(.is-mobile) .foundation__art.law-paint { aspect-ratio: 1920 / 318; }
+.law.mgt:not(.is-mobile) .foundation__art.law-paint { aspect-ratio: 1440 / 203; }
+/* Phones: stretch art past the box so the footer cuts at the same line */
+.law .foundation__art { --crop: calc(424 / 361); }
+.law.eng .foundation__art { --crop: calc(291 / 164); }
+.law.sci .foundation__art { --crop: calc(497 / 427); }
+.law.com .foundation__art { --crop: calc(327 / 318); }
+.law.mgt .foundation__art { --crop: calc(271 / 203); }
+.law.is-mobile .foundation__art.law-paint { overflow: hidden; }
+.law.is-mobile .foundation__art.law-paint > :is(.law-paint__img, .law-paint__svg) { height: calc(100% * var(--crop)); }
+
+/* Tablet: five journey cards wrap to rows of three */
+@media (min-width: 768px) and (max-width: 900px) {
+  .journey__list { grid-template-columns: repeat(3, 1fr); row-gap: 36px; }
+  .journey__item:nth-child(3n + 1) { border-left: 0; }
+  .law.eng .journey__list { grid-template-columns: repeat(2, 1fr); }
+  .law.eng .journey__item { border-left: 1px solid var(--ice-line); }
+  .law.eng .journey__item:nth-child(2n + 1) { border-left: 0; }
+}
