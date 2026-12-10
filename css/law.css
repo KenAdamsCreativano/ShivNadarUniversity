@@ -7,7 +7,8 @@
 .law-title i { color: var(--ink); }
 .law-more { display: inline-flex; align-items: center; gap: 8px; margin-top: 22px; color: var(--gold-dark); font-size: 14px; }
 .law-more:hover { text-decoration: underline; }
-.law-rule { display: block; width: 1px; height: 219px; margin: 33px auto 0; background: var(--ice-line); }
+/* Section spacer: the vertical line is no longer drawn, only the gap is kept */
+.law-rule { display: block; width: 1px; height: 219px; margin: 33px auto 0; background: none; }
 .law main [id] { scroll-margin-top: 64px; }
 
 /* Header */
@@ -16,6 +17,26 @@
 .law-brand { font-family: var(--serif); font-size: 18px; color: var(--ink); }
 .law-brand i { display: block; color: var(--blue-head); }
 .law-brand { display: inline-block; line-height: 1; }
+/* School switcher: the school name opens a list of all schools (styled like the home page list) */
+.school-switch__btn { display: inline-flex; align-items: center; gap: 12px; padding: 0; border: 0; background: none; font: inherit; font-family: var(--serif); text-align: left; cursor: pointer; }
+.school-switch__label { display: block; }
+.school-switch__chev-wrap { display: grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 50%; background: #f1f2f4; transition: background-color .2s ease; }
+.school-switch__btn:hover .school-switch__chev-wrap, .school-switch.is-open .school-switch__chev-wrap { background: #e6e8eb; }
+.school-switch__chev { width: 16px; height: 16px; color: var(--ink); transition: transform .25s ease; }
+.school-switch.is-open .school-switch__chev { transform: rotate(180deg); }
+.school-switch__menu { position: absolute; top: calc(100% + 8px); left: 0; z-index: 40; width: 380px; padding: 6px 16px; background: #fff; border-radius: 10px; box-shadow: 0 18px 44px rgba(23, 44, 70, .14), 0 2px 6px rgba(23, 44, 70, .06); }
+.school-switch.is-open .school-switch__menu { animation: switchIn .2s ease both; }
+@keyframes switchIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+.school-switch__item { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 79px; padding: 12px 6px 12px 6px; border-bottom: 1px solid var(--ice-line); transition: background-color .2s ease; }
+.school-switch__item:last-child { border-bottom: 0; }
+.school-switch__item:hover, .school-switch__item:focus-visible { background: #f7f9fc; }
+.school-switch__name { font-family: var(--serif); font-size: 22px; line-height: 1.1; color: var(--word, var(--ink)); }
+.school-switch__name i { display: block; font-size: .8em; color: var(--accent); }
+.school-switch__item .arrow-ne { flex: none; width: 22px; height: 22px; color: var(--accent); transition: transform .25s ease; }
+.school-switch__item:hover .arrow-ne { transform: translate(2px, -2px); }
+.school-switch__item[aria-current] { cursor: default; }
+.is-mobile .school-switch__menu { top: 100%; left: 0; right: 0; width: auto; padding: 0 23px; border-radius: 0 0 10px 10px; }
+.is-mobile .school-switch__name { font-size: 20px; }
 .law-header__logo { position: absolute; left: 50%; top: 50%; font-size: 23px; transform: translate(-50%, -50%); }
 .law-nav { display: flex; gap: 24px; font-size: 12px; color: #303030; }
 .law-nav a:hover { color: var(--blue-btn); }
@@ -160,11 +181,9 @@
 .law.is-mobile { --draw: 100px; }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .law-rule { transform-origin: top; animation: lawDraw linear both; animation-timeline: view(); animation-range: entry 50% contain var(--draw); }
     .law-rule + section { animation: lawReveal linear both; animation-timeline: view(); animation-range: entry var(--draw) entry calc(var(--draw) + 200px); }
   }
 }
-@keyframes lawDraw { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 @keyframes lawReveal { from { opacity: 0; transform: translateY(48px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) {
   .campus__track { animation: none; }
@@ -205,11 +224,12 @@
 .eng .law-brand i { color: var(--eng); }
 .eng .law-nav { gap: 32px; font-size: 13px; }
 .eng .law-nav a:hover { color: var(--eng); }
-.eng .law-rule { background: none; }
 .eng:not(.is-mobile) .law-hero__paint { width: min(calc(100% - 150px), 1290px, max(240px, calc(100svh - 300px)) * 1500 / 527); }
 .eng .law-hero__intro { max-width: 900px; font-size: 18px; line-height: 25px; text-wrap: pretty; }
 /* Programmes: 4 x 2 cells, icon + name; the cell fills orange on hover */
 .eng-progs { padding: 40px 60px 0; }
+.eng .eng-progs__title { margin-bottom: 48px; }
+.eng .eng-progs__title :is(i, span) { display: inline; }
 .eng-progs__grid { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); row-gap: 36px; }
 .eng-progs__grid::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--ice-line); }
 .eng-prog { display: flex; align-items: center; gap: 18px; min-height: clamp(100px, 7vw, 126px); padding: 16px clamp(18px, 1.6vw, 28px); border-right: 1px solid var(--ice-line); color: #303030; font-size: clamp(15px, 1.15vw, 20px); line-height: 1.35; transition: background-color .25s, color .25s, border-color .25s; }
@@ -217,8 +237,6 @@
 .eng-prog:hover, .eng-prog:focus-visible { background: var(--eng); border-right-color: var(--eng); color: #fff; }
 .eng-prog:hover svg, .eng-prog:focus-visible svg { color: #fff; }
 /* As in the design, the first programme is filled until another is hovered */
-.eng-progs__grid:not(:hover) .eng-prog:first-child { background: var(--eng); border-right-color: var(--eng); color: #fff; }
-.eng-progs__grid:not(:hover) .eng-prog:first-child svg { color: #fff; }
 /* Beyond the classroom: four photo cards */
 .eng .journey { padding-top: 60px; }
 .eng:not(.is-mobile) .journey__list { grid-template-columns: repeat(4, 1fr); max-width: 1076px; }
@@ -241,6 +259,7 @@
 .eng.is-mobile .law-nav { gap: 0; font-size: 12px; }
 .eng.is-mobile .eng-progs { padding: 20px 11px 0; }
 .eng.is-mobile .eng-progs__grid { grid-template-columns: 1fr; row-gap: 0; }
+.eng.is-mobile .eng-progs__title { margin-bottom: 20px; }
 .eng.is-mobile .eng-progs__grid::before { display: none; }
 .eng.is-mobile .eng-prog { min-height: 64px; padding: 12px; border-right: 0; border-bottom: 1px solid var(--ice-line); font-size: 16px; }
 .eng.is-mobile .eng-prog svg { width: 24px; height: 24px; }
@@ -264,12 +283,11 @@
 .sci .law-hero__intro { max-width: 520px; font-size: 17px; line-height: 25px; }
 /* Every degree starts here: subject photos with captions in the scrolling strip */
 .sci-degrees { padding-top: 40px; }
-.sci-degrees .law-title { margin-bottom: 18px; }
+.sci-degrees .law-title { margin-bottom: 18px; text-align: center; }
 .sci-degrees .law-title span { color: #303030; }
 .sci .sci-degrees .campus__marquee { margin: 0; }
 .sci-subject { flex: none; margin: 0 7px 0 0; text-align: center; }
 .sci-subject img { display: block; width: 100%; height: auto; object-fit: cover; border-radius: 10px; }
-.sci-subject figcaption { margin-top: 18px; font-size: 20px; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: #0b1f3a; }
 .sci-subject--physics { width: calc(100vw * 682 / 1440); }
 .sci-subject--physics img { aspect-ratio: 682 / 414; }
 .sci-subject--chemistry { width: calc(100vw * 479 / 1440); }
@@ -334,6 +352,7 @@
 }
 /* Phones */
 .sci.is-mobile .law-title { font-size: 27px; }
+.sci.is-mobile .foundation .law-title span { white-space: nowrap; }
 .sci.is-mobile .law-nav { gap: 0; font-size: 12px; }
 .sci.is-mobile .law-hero__intro { font-size: 15px; line-height: 22px; }
 .sci.is-mobile .sci-degrees { padding-top: 40px; }
@@ -341,7 +360,6 @@
 .sci.is-mobile .sci-subject--physics { width: 240px; }
 .sci.is-mobile .sci-subject--chemistry { width: 190px; }
 .sci.is-mobile .sci-subject--maths { width: 160px; }
-.sci.is-mobile .sci-subject figcaption { margin-top: 10px; font-size: 14px; }
 .sci.is-mobile .sci-econ { padding-top: 50px; }
 .sci.is-mobile .sci-econ__inner { display: block; min-height: 0; margin: 0 11px; padding-bottom: 260px; }
 .sci.is-mobile .sci-econ__head { padding: 0; }
@@ -414,7 +432,7 @@
 
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .journey__item, .eng-prog, .sci-econ__list li, .sci-step, .sci-mentors__photos, .sci-mentors__copy p, .sci-econ__head > :not(.law-title), .sci-subject figcaption {
+    .journey__item, .eng-prog, .sci-econ__list li, .sci-step, .sci-mentors__photos, .sci-mentors__copy p, .sci-econ__head > :not(.law-title) {
       animation: lawRise linear both; animation-timeline: view();
       animation-range: entry calc(5% + var(--i, 0) * 7%) entry calc(70% + var(--i, 0) * 7%);
     }
@@ -429,12 +447,10 @@
     /* Photos and illustrations drift gently as the page scrolls */
     .faculty__photo, .faculty__frame, .sci-econ__tower, .academics__tower { animation: lawDrift linear both; animation-timeline: view(); animation-range: cover; }
     .faculty__frame .faculty__photo { animation: none; }
-    .sci-econ__list { animation: lawLine linear both; animation-timeline: view(); animation-range: entry 0% entry 80%; }
   }
 }
 @keyframes lawRise { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
 @keyframes lawDrift { from { translate: 0 18px; } to { translate: 0 -18px; } }
-@keyframes lawLine { from { border-left-color: transparent; } to { border-left-color: var(--ice-line); } }
 @media (prefers-reduced-motion: reduce) {
   .sci-step__link use { animation: none; }
   .journey__photo, .sci-step__media img, .sci-mentors__photos img, .campus__photo, .sci-subject img, .faculty__photo, .eng-prog svg, .sci-num, .law-more svg { transition: none; }
@@ -477,7 +493,8 @@
 
 /* Programme cards: the first is filled until another is hovered */
 .com-progs { padding-inline: 42px; }
-.com-progs__grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; max-width: 1356px; margin: 0 auto; }
+.com-progs__title { margin-bottom: 48px; text-align: center; }
+.com-progs__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; max-width: 1060px; margin: 0 auto; }
 .com-prog { position: relative; display: flex; flex-direction: column; align-items: center; min-height: 343px; padding: 52px 20px 42px; border: 1px solid var(--com-line); border-radius: 10px; text-align: center; color: var(--com-navy); transition: background-color .3s, border-color .3s, color .3s; }
 .com-prog h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(30px, 2.8vw, 40px); line-height: 1.12; }
 .com-prog h3 span { display: block; margin-top: 4px; font-family: var(--sans, inherit); font-size: 19px; line-height: 1.3; }
@@ -562,6 +579,7 @@
 .com.is-mobile .com-stats span { font-size: 14px; line-height: 19px; }
 .com.is-mobile .com-progs { padding-inline: 11px; }
 .com.is-mobile .com-progs__grid { grid-template-columns: 1fr; gap: 12px; }
+.com.is-mobile .com-progs__title { margin-bottom: 20px; }
 .com.is-mobile .com-prog { min-height: 0; padding: 36px 22px 28px; }
 .com.is-mobile .com-prog h3 { font-size: 30px; }
 .com.is-mobile .com-prog h3 span { font-size: 16px; }

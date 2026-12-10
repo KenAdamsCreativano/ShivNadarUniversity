@@ -36,12 +36,23 @@
   <symbol id="i-search" viewBox="0 0 14 14" fill="none"><path d="M12.25 12.25L9.71833 9.71833M11.0833 6.41667C11.0833 8.994 8.994 11.0833 6.41667 11.0833C3.83934 11.0833 1.75 8.994 1.75 6.41667C1.75 3.83934 3.83934 1.75 6.41667 1.75C8.994 1.75 11.0833 3.83934 11.0833 6.41667Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#454B51"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path fill="currentColor" d="M17.8 3h3l-6.6 7.6L22 21h-6.1l-4.8-6.2L5.6 21h-3l7.1-8.1L2.2 3h6.2l4.3 5.7zm-1 16.2h1.7L7.3 4.7H5.5z"/></symbol>
   <symbol id="i-yt" viewBox="0 0 24 24"><path fill="currentColor" d="M21.6 7.2a2.5 2.5 0 00-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 002.4 7.2 26 26 0 002 12a26 26 0 00.4 4.8 2.5 2.5 0 001.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 001.8-1.8A26 26 0 0022 12a26 26 0 00-.4-4.8zM10 15V9l5.2 3z"/></symbol>
+  <symbol id="i-chev-d" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-arrow-ne" viewBox="0 0 24 24" fill="none"><path d="M17 17V7H7M17 7L7 17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></symbol>
 </svg>
 
 <!-- ========== Header ========== -->
 <header class="law-header">
   <div class="law-header__bar">
-    <a href="#top" class="law-brand"><i>School of</i> Law</a>
+    <div class="school-switch" data-school-switch>
+      <button type="button" class="law-brand school-switch__btn" aria-expanded="false" aria-controls="school-menu" aria-label="School of Law, switch school"><span class="school-switch__label"><i>School of</i> Law</span><span class="school-switch__chev-wrap" aria-hidden="true"><svg class="school-switch__chev" aria-hidden="true"><use href="#i-chev-d"/></svg></span></button>
+      <nav class="school-switch__menu" id="school-menu" aria-label="Schools" hidden>
+      <a href="engineering.html" class="school-switch__item" style="--accent: #d77d2d"><span class="school-switch__name"><i>SSN School of</i>Engineering</span><svg class="arrow-ne" aria-hidden="true"><use href="#i-arrow-ne"/></svg></a>
+      <a href="science.html" class="school-switch__item" style="--accent: #eab73e"><span class="school-switch__name"><i>School of</i>Science &amp; Humanities</span><svg class="arrow-ne" aria-hidden="true"><use href="#i-arrow-ne"/></svg></a>
+      <a href="commerce.html" class="school-switch__item" style="--accent: #6522a3; --word: #1c2b44"><span class="school-switch__name"><i>School of</i>Commerce</span><svg class="arrow-ne" aria-hidden="true"><use href="#i-arrow-ne"/></svg></a>
+      <a href="management.html" class="school-switch__item" style="--accent: #d62e1f; --word: #1c2b44"><span class="school-switch__name"><i>School of</i>Management</span><svg class="arrow-ne" aria-hidden="true"><use href="#i-arrow-ne"/></svg></a>
+      <a href="law.html" class="school-switch__item" style="--accent: #3160a4" aria-current="page"><span class="school-switch__name"><i>School of</i>Law</span><svg class="arrow-ne" aria-hidden="true"><use href="#i-arrow-ne"/></svg></a>
+      </nav>
+    </div>
     <a href="home.html" class="logo law-header__logo" aria-label="Shiv Nadar University Chennai home"><img src="img/logo.png" width="590" height="165" alt="Shiv Nadar University Chennai"></a>
     <nav class="law-nav" aria-label="School of Law"><a href="#academics">Programmes</a><a href="#faculty">Faculty</a><a href="#campus">Campus</a><a href="#foundation">Foundation</a></nav>
   </div>
@@ -321,5 +332,6 @@
 </script>
 <script src="js/search.js" defer></script>
 <script src="js/dock.js" defer></script>
+<script src="js/school-switch.js" defer></script>
 </body>
 </html>

@@ -265,7 +265,7 @@ body.no-scroll { overflow: hidden; }
     .school > *, .journey__item > *, .news__col > * { animation: lineReveal linear both; animation-timeline: --line; animation-range: contain 80px contain 220px; }
 
     /* Blocks without lines fade up as they enter */
-    .schools__intro, .campus-map, .pillars, .achievers, .news__head { animation: lineReveal linear both; animation-timeline: view(); animation-range: entry 0% entry 240px; }
+    .campus-map, .pillars, .achievers, .news__head { animation: lineReveal linear both; animation-timeline: view(); animation-range: entry 0% entry 240px; }
   }
 }
 @keyframes lineDraw { from { transform: scaleY(0); } to { transform: scaleY(1); } }
@@ -291,3 +291,48 @@ body.no-scroll { overflow: hidden; }
 /* Photos use a 10px corner radius site-wide */
 .pillar img, .news-card > img { border-radius: 10px; }
 /* Clock Tower chip in the filters row opens its 3D view */
+
+/* ---------- First section after the hero: a gentle fade-up as it scrolls in ---------- */
+/* ---------- Divider lines draw across (or down) as they scroll into view ---------- */
+@property --ln { syntax: "<percentage>"; inherits: false; initial-value: 100%; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hero + section, .law-hero + section, .law-hero + .law-rule + section {
+      animation: afterHero linear both; animation-timeline: view(); animation-range: entry 0px entry 360px;
+    }
+
+    /* Each line paints its border through a gradient that grows with --ln; --lc is the line's colour */
+    body :where(.academics__inner, .campus__foot, .news-card, body.is-mobile .school, .is-mobile .journey__item, .faculty__card span + span,
+        .sci-econ__inner, .sci-econ__list li, section.sci-path, .com-path > *, .mgt-cells, .mgt-admit__list, .mgt-admit__row,
+        .is-mobile .mgt-stats > li, .is-mobile .mgt-cell, .is-mobile .com-path + .com-path) {
+      border-image: linear-gradient(to right, var(--lc, var(--ice-line)) var(--ln), transparent var(--ln)) 1;
+      animation: lineGrow linear both; animation-timeline: view();
+      animation-range: entry-crossing 60px entry-crossing 320px;
+    }
+    body :where(.com-stats__list > li, body:not(.is-mobile) .mgt-stats > li, body:not(.is-mobile) .mgt-cell, .is-mobile .mgt-time > li, body:not(.is-mobile) .com-path + .com-path, .sci-econ__list) {
+      border-image: linear-gradient(to bottom, var(--lc, var(--ice-line)) var(--ln), transparent var(--ln)) 1;
+      animation: lineGrow linear both; animation-timeline: view(); animation-range: entry 0% entry 100%;
+    }
+    /* Bottom lines start once the element's lower edge is on screen */
+    body :where(.academics__inner, .campus__foot, .news-card, body.is-mobile .school, .sci-econ__inner, section.sci-path, .mgt-admit__list) {
+      animation-range: entry-crossing calc(100% + 40px) entry-crossing calc(100% + 300px);
+    }
+    /* These already rise in (law.css), so they run both animations */
+    body.is-mobile .journey__item, body .sci-econ__list li {
+      animation: lawRise linear both, lineGrow linear both; animation-timeline: view(), view();
+      animation-range: entry calc(5% + var(--i, 0) * 7%) entry calc(70% + var(--i, 0) * 7%), entry-crossing calc(100% + 40px) entry-crossing calc(100% + 300px);
+    }
+    body .news__col > .news-card {
+      animation: lineReveal linear both, lineGrow linear both; animation-timeline: --line, view();
+      animation-range: contain 80px contain 220px, entry-crossing calc(100% + 40px) entry-crossing calc(100% + 300px);
+    }
+    .news-card { --lc: #eee; }
+    .faculty__card span + span { --lc: rgba(255, 255, 255, .8); }
+    :is(.com-stats__list > li, .com-path, .com-path > *) { --lc: var(--com-line); }
+    :is(.mgt-stats > li, .mgt-cells, .mgt-cell, .mgt-time > li) { --lc: var(--mgt-line); }
+    :is(.mgt-admit__list, .mgt-admit__row) { --lc: #fae5e5; }
+    body.is-mobile .school:active { border-image: none; }
+  }
+}
+@keyframes afterHero { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes lineGrow { from { --ln: 0%; } to { --ln: 100%; } }
