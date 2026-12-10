@@ -297,12 +297,13 @@
 .sci .sci-degrees .campus__foot { margin: 60px 60px 0; }
 /* Economics meets data: tower bottom-left, heading, numbered list right of a divider */
 .sci-econ { padding-top: 24px; }
-.sci-econ__inner { position: relative; display: grid; grid-template-columns: 1fr 1fr; min-height: 690px; margin: 0 60px; border-bottom: 1px solid var(--ice-line); }
-.sci-econ__tower { position: absolute; left: 8px; bottom: 14px; width: clamp(100px, 10.75vw, 155px); height: auto; }
-.sci-econ__head { position: relative; padding: 185px 8px 0 calc(clamp(100px, 10.75vw, 155px) + 80px); }
+.sci-econ__inner { position: relative; display: grid; grid-template-columns: 1fr 1fr; min-height: 0; margin: 0 60px; border-bottom: 1px solid var(--ice-line); }
+.sci-econ__tower { position: absolute; left: 4px; bottom: 45px; width: clamp(200px, 24vw, 400px); height: auto; }
+.sci-econ__head { position: relative; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 40px 8px 40px calc(clamp(100px, 10.75vw, 155px) + 80px); }
 .sci .sci-econ__head p { margin-top: 10px; max-width: 380px; }
 .sci-dl { margin-top: 56px; }
-.sci-econ__list { align-self: start; margin: 0 0 40px; padding: 170px 0 0 52px; border-left: 1px solid var(--ice-line); list-style: none; height: calc(100% - 40px); }
+/* Both columns sit centred between the section edges; the divider is inset equally top and bottom */
+.sci-econ__list { display: flex; flex-direction: column; justify-content: center; margin: 40px 0; padding: 30px 0 30px 52px; border-left: 1px solid var(--ice-line); list-style: none; }
 .sci-econ__list li { display: grid; grid-template-columns: 48px 1fr; max-width: 540px; padding: 18px 0; border-bottom: 1px solid var(--ice-line); }
 .sci-econ__list li:last-child { border-bottom: 0; }
 .sci-num { font-family: var(--serif); font-style: italic; font-size: 27px; line-height: 1; color: var(--sci); }
@@ -366,7 +367,7 @@
 .sci.is-mobile .sci-dl { margin-top: 18px; }
 .sci.is-mobile .sci-econ__list { height: auto; margin: 24px 0 0; padding: 0; border-left: 0; }
 .sci.is-mobile .sci-econ__list li { grid-template-columns: 40px 1fr; }
-.sci.is-mobile .sci-econ__tower { left: 10px; width: 80px; }
+.sci.is-mobile .sci-econ__tower { left: 0; bottom: 14px; width: 240px; }
 .sci.is-mobile .sci-path { margin: 0 11px; padding: 70px 0 50px; }
 .sci.is-mobile .sci-path__list { grid-template-columns: 1fr; gap: 22px; margin-top: 26px; }
 .sci.is-mobile .sci-step { display: grid; grid-template-columns: 120px 1fr; column-gap: 16px; margin-top: 0; }
