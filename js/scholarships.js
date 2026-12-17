@@ -159,7 +159,12 @@
   function fit() { flipper.style.height = (state.flipped ? back : front).offsetHeight + "px"; }
   addEventListener("resize", fit);
 
-  function renderAll() { renderCards(); renderSports(); renderSwitch(); renderPass(); updateBar(); }
+  function renderAll() {
+    renderCards(); renderSports(); renderSwitch(); renderPass(); updateBar();
+    // Phones: tells the CSS which card the pass should follow
+    var at = CARDS.findIndex(function (c) { return c.id === state.selected[0]; });
+    $(".sch-grid").style.setProperty("--at", at < 0 ? CARDS.length : at);
+  }
 
   // Interactions
   $("[data-stage]").addEventListener("click", function () {
@@ -182,7 +187,10 @@
   function pick(id) {
     if (state.active === id) return;
     state.selected = [id]; state.active = id; state.flipped = false; renderAll();
-    var again = cardsEl.querySelector('[data-card="' + id + '"]'); if (again) again.focus();
+    var again = cardsEl.querySelector('[data-card="' + id + '"]'), phone = document.body.classList.contains("is-mobile");
+    if (again) again.focus({ preventScroll: phone });
+    // Phones: the pass moved, so keep the picked card in view
+    if (again && phone) again.scrollIntoView({ block: "nearest" });
   }
   $("[data-sports]").addEventListener("click", function (e) {
     var s = e.target.closest("[data-sport]"), a = e.target.closest("[data-arena-id]"), t = e.target.closest("[data-f2-tier]");
@@ -249,6 +257,8 @@
   // A link like scholarships.html#sports opens the finder on that track
   var hashId = location.hash.slice(1);
   if (CARDS.some(function (c) { return c.id === hashId; })) { state.selected = [hashId]; state.active = hashId; }
+  // Phones open on the first card, Walk in - Walk out
+  else if (matchMedia("(max-width: 767px)").matches) { state.selected = ["walkin"]; state.active = "walkin"; }
   renderAll();
   if (CARDS.some(function (c) { return c.id === hashId; })) $("#finder").scrollIntoView();
   if (document.fonts) document.fonts.ready.then(fit);

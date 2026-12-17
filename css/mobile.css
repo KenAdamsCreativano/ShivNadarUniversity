@@ -217,6 +217,12 @@
 .sch-seg { display: grid; grid-template-columns: 1fr 1fr; border-radius: 10px; }
 .sch-seg button { border-radius: 8px; padding: 9px 6px; }
 .sch-right { order: 2; position: static; margin-top: 32px; }
+/* Pass and sports picker sit right under the picked card (--at set by scholarships.js) */
+.sch-left, .sch-cards { display: contents; }
+.sch-card { margin-top: 5px; scroll-margin-top: 84px; }
+.sch-card:nth-child(1) { order: 10; } .sch-card:nth-child(2) { order: 20; } .sch-card:nth-child(3) { order: 30; } .sch-card:nth-child(4) { order: 40; }
+.sch-grid .sch-sports { order: calc(var(--at, 4) * 10 + 11); margin-top: 8px; }
+.sch-grid .sch-right { order: calc(var(--at, 4) * 10 + 12); margin: 8px 0 14px; }
 .sch-pass__head { padding: 20px 18px; }
 .sch-pass__head h3 { font-size: 23px; }
 .sch-pass__body { padding: 20px 18px; }
