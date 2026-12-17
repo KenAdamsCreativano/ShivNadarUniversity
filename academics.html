@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Academics | SNU Chennai</title>
+<meta name="description" content="Five schools, one interdisciplinary campus: explore undergraduate, postgraduate and doctoral programs at SNU Chennai.">
+<link rel="preload" href="fonts/dmserif-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/cl/fountain.webp" as="image">
+<link rel="stylesheet" href="css/base.css">
+<!-- One page for every screen: desktop and mobile layouts switch at 768px -->
+<link rel="stylesheet" href="css/desktop.css" media="(min-width: 768px)">
+<link rel="stylesheet" href="css/mobile.css" media="(max-width: 767px)">
+</head>
+<body class="cl-page ac-page">
+<script>
+  // body.is-mobile mirrors the mobile breakpoint; styles and scripts key off it.
+  (function () {
+    var mq = matchMedia("(max-width: 767px)");
+    function sync() { document.body.classList.toggle("is-mobile", mq.matches); }
+    sync();
+    mq.addEventListener("change", sync);
+  })();
+</script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-chev-l" viewBox="0 0 14 14" fill="none"><path d="M8.75 10.5L5.25 7L8.75 3.5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="black" stroke-opacity="0.3"/></symbol>
+  <symbol id="i-chev-r" viewBox="0 0 14 14" fill="none"><path d="M5.25 10.5L8.75 7L5.25 3.5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="black"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 14 14" fill="none"><path d="M2.33325 2.91675H11.6666M2.33325 7.00008H11.6666M2.33325 11.0834H11.6666" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/></symbol>
+  <symbol id="i-arrow-r" viewBox="0 0 24 24"><path d="M5 12h14m-6-6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-chev-d" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-car-prev" viewBox="0 0 24 32" fill="none"><path d="M14 10L8 16L14 22" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></symbol>
+  <symbol id="i-car-next" viewBox="0 0 24 32" fill="none"><path d="M10 10L16 16L10 22" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></symbol>
+  <symbol id="i-north" viewBox="0 0 14 14" fill="none"><path d="M3.5 11.6668V2.47933C3.50001 2.4483 3.50992 2.41808 3.52828 2.39307C3.54665 2.36806 3.57251 2.34956 3.60211 2.34026C3.63171 2.33096 3.66351 2.33134 3.69288 2.34134C3.72225 2.35135 3.74766 2.37047 3.76542 2.39591L10.2346 11.6044C10.2524 11.6299 10.2778 11.649 10.3073 11.659C10.3367 11.669 10.3685 11.6694 10.3982 11.66C10.4278 11.6506 10.4537 11.632 10.472 11.6069C10.4903 11.5818 10.5001 11.5515 10.5 11.5204V2.3335" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 14 14" fill="none"><path d="M2.91675 6.99984H11.0834M7.00008 2.9165V11.0832" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 14 14" fill="none"><path d="M2.91675 7H11.0834" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-download" viewBox="0 0 20 20" fill="none"><path d="M10.0001 14.1667V2.5M15.0001 9.16667L10.0001 14.1667L5.00008 9.16667M15.8334 17.5H4.16675" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/></symbol>
+  <symbol id="i-search" viewBox="0 0 14 14" fill="none"><path d="M12.25 12.25L9.71833 9.71833M11.0833 6.41667C11.0833 8.994 8.994 11.0833 6.41667 11.0833C3.83934 11.0833 1.75 8.994 1.75 6.41667C1.75 3.83934 3.83934 1.75 6.41667 1.75C8.994 1.75 11.0833 3.83934 11.0833 6.41667Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#454B51"/></symbol>
+  <symbol id="i-bot" viewBox="0 0 20 20" fill="none"><path d="M14.5328 4.00512H14.0331V2.91323C14.7215 2.66996 15.1347 1.96577 15.0111 1.24602C14.8875 0.526084 14.2635 0 13.5332 0C12.8028 0 12.1788 0.526084 12.0552 1.24602C11.9317 1.96577 12.3448 2.66996 13.0332 2.91323V4.00512H7.03509V2.91323C7.72372 2.66996 8.13668 1.96577 8.0133 1.24602C7.88975 0.526084 7.26573 0 6.53536 0C5.805 0 5.1808 0.526084 5.05742 1.24602C4.93387 1.96577 5.34682 2.66996 6.03546 2.91323V4.00512H5.53555C4.15591 4.00658 3.03784 5.12465 3.03638 6.50429V15.0016C3.03784 16.3814 4.15591 17.4995 5.53555 17.501H7.03509V19.5002C7.03527 19.682 7.13393 19.8493 7.29282 19.9374C7.45171 20.0254 7.64592 20.0203 7.79987 19.924L11.6772 17.501H14.5328C15.9126 17.4997 17.0309 16.3814 17.0321 15.0016V6.50429C17.0309 5.12465 15.9126 4.0064 14.5328 4.00512ZM7.535 7.0042C8.36274 7.00511 9.03362 7.67599 9.03454 8.50374C9.03454 8.77978 8.81085 9.00346 8.53463 9.00346C8.25859 9.00346 8.0349 8.77978 8.0349 8.50374C8.0349 8.2277 7.81103 8.00383 7.535 8.00383C7.25896 8.00383 7.03509 8.2277 7.03509 8.50374C7.03509 8.77978 6.8114 9.00346 6.53536 9.00346C6.25933 9.00346 6.03546 8.77978 6.03546 8.50374C6.03637 7.67599 6.70725 7.00511 7.535 7.0042ZM13.7567 13.1995C12.5934 13.7481 11.3203 14.0247 10.0342 14.0078C8.74806 14.0247 7.47514 13.7483 6.31168 13.1995C6.06474 13.0761 5.9648 12.7757 6.08817 12.5288C6.21173 12.2819 6.51193 12.1817 6.75887 12.3053C8.62597 13.2385 11.4429 13.2385 13.3097 12.3053C13.5566 12.1817 13.8568 12.2819 13.9803 12.5288C14.1037 12.7757 14.0036 13.0761 13.7567 13.1995ZM13.5332 9.00346C13.4006 9.00365 13.2734 8.95093 13.1797 8.85721C13.086 8.76348 13.0332 8.63627 13.0332 8.50374C13.0332 8.2277 12.8096 8.00383 12.5335 8.00383C12.2575 8.00383 12.0336 8.2277 12.0336 8.50374C12.0336 8.77978 11.8099 9.00346 11.5337 9.00346C11.2577 9.00346 11.034 8.77978 11.034 8.50374C11.034 7.67544 11.7052 7.0042 12.5335 7.0042C13.3616 7.0042 14.0331 7.67544 14.0331 8.50374C14.0331 8.63627 13.9805 8.76348 13.8866 8.85721C13.7929 8.95093 13.6657 9.00365 13.5332 9.00346Z" fill="#172C46"/> <path d="M18.5316 8.00391H18.0317V13.0024H18.5316C19.3594 13.0015 20.0303 12.3306 20.0312 11.5029V9.50345C20.0303 8.6757 19.3594 8.00482 18.5316 8.00391Z" fill="#172C46"/> <path d="M0.0373535 9.50345V11.5029C0.0382688 12.3306 0.709144 13.0015 1.53689 13.0024H2.0368V8.00391H1.53689C0.709144 8.00482 0.0382688 8.6757 0.0373535 9.50345Z" fill="#172C46"/></symbol>
+  <symbol id="i-arrow-ne" viewBox="0 0 24 24" fill="none"><path d="M17 17V7H7M17 7L7 17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></symbol>
+  <symbol id="i-arrow-circle" viewBox="0 0 15 15" fill="none"><path d="M7.5 4.7L10.3 7.5L7.5 10.3M10.3 7.5H4.7M14.5 7.5C14.5 11.366 11.366 14.5 7.5 14.5C3.63401 14.5 0.5 11.366 0.5 7.5C0.5 3.63401 3.63401 0.5 7.5 0.5C11.366 0.5 14.5 3.63401 14.5 7.5Z" stroke-linecap="round" stroke-linejoin="round" stroke="#FF8A00"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 12 12" fill="none"><path d="M5 7.33V8.5C5 8.63261 4.94732 8.75979 4.85355 8.85355C4.75979 8.94732 4.63261 9 4.5 9C4.23478 9 3.98043 9.10536 3.79289 9.29289C3.60536 9.48043 3.5 9.73478 3.5 10V11M7 7.33V8.5C7 8.63261 7.05268 8.75979 7.14645 8.85355C7.24022 8.94732 7.36739 9 7.5 9C7.76522 9 8.01957 9.10536 8.20711 9.29289C8.39464 9.48043 8.5 9.73478 8.5 10V11M8.958 5H9.75C10.0815 5 10.3995 4.8683 10.6339 4.63388C10.8683 4.39946 11 4.08152 11 3.75V2.5C11 2.36739 10.9473 2.24022 10.8536 2.14645C10.7598 2.05268 10.6326 2 10.5 2H9M2 11H10M3.042 5H2.25C1.91848 5 1.60054 4.8683 1.36612 4.63388C1.1317 4.39946 1 4.08152 1 3.75V2.5C1 2.36739 1.05268 2.24022 1.14645 2.14645C1.24021 2.05268 1.36739 2 1.5 2H3M3 4.5C3 5.29565 3.31607 6.05871 3.87868 6.62132C4.44129 7.18393 5.20435 7.5 6 7.5C6.79565 7.5 7.55871 7.18393 8.12132 6.62132C8.68393 6.05871 9 5.29565 9 4.5V1.5C9 1.36739 8.94732 1.24021 8.85355 1.14645C8.75979 1.05268 8.63261 1 8.5 1H3.5C3.36739 1 3.24022 1.05268 3.14645 1.14645C3.05268 1.24021 3 1.36739 3 1.5V4.5Z" stroke-linecap="round" stroke-linejoin="round" stroke="#235FAD"/></symbol>
+  <symbol id="i-people" viewBox="0 0 12 12" fill="none"><path d="M8.5 10.5V10C8.5 9.73478 8.39464 9.48043 8.20711 9.29289C8.01957 9.10535 7.76522 9 7.5 9H4.5C4.23478 9 3.98043 9.10535 3.79289 9.29289C3.60536 9.48043 3.5 9.73478 3.5 10V10.5M9.5 5H10C10.2652 5 10.5196 5.10536 10.7071 5.29289C10.8946 5.48043 11 5.73478 11 6V6.5M2.5 5H2C1.73478 5 1.48043 5.10536 1.29289 5.29289C1.10536 5.48043 1 5.73478 1 6V6.5M7.5 5.5C7.5 6.32843 6.82843 7 6 7C5.17157 7 4.5 6.32843 4.5 5.5C4.5 4.67157 5.17157 4 6 4C6.82843 4 7.5 4.67157 7.5 5.5ZM10 2C10 2.55228 9.55229 3 9 3C8.44772 3 8 2.55228 8 2C8 1.44772 8.44772 1 9 1C9.55229 1 10 1.44772 10 2ZM4 2C4 2.55228 3.55229 3 3 3C2.44772 3 2 2.55228 2 2C2 1.44772 2.44772 1 3 1C3.55229 1 4 1.44772 4 2Z" stroke-linecap="round" stroke-linejoin="round" stroke="#235FAD"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 12 12" fill="none"><path d="M6 1.5V10.5M9.5 4L11 8C10.5673 8.32456 10.0409 8.5 9.5 8.5C8.95907 8.5 8.43274 8.32456 8 8L9.5 4ZM9.5 4V3.5M1.5 3.5H2C3.3952 3.5 4.76894 3.15656 6 2.5C7.23106 3.15656 8.6048 3.5 10 3.5H10.5M2.5 4L4 8C3.56726 8.32456 3.04093 8.5 2.5 8.5C1.95907 8.5 1.43274 8.32456 1 8L2.5 4ZM2.5 4V3.5M3.5 10.5H8.5" stroke-linecap="round" stroke-linejoin="round" stroke="#235FAD"/></symbol>
+  <symbol id="i-briefcase" viewBox="0 0 12 12" fill="none"><path d="M6 5.5H6.005M8 2.5V1.5C8 1.23478 7.89464 0.98043 7.70711 0.792893C7.51957 0.605357 7.26522 0.5 7 0.5H5C4.73478 0.5 4.48043 0.605357 4.29289 0.792893C4.10536 0.98043 4 1.23478 4 1.5V2.5M11 6C9.5164 6.97949 7.77777 7.50165 6 7.50165C4.22223 7.50165 2.4836 6.97949 1 6M2 2.5H10C10.5523 2.5 11 2.94772 11 3.5V8.5C11 9.05228 10.5523 9.5 10 9.5H2C1.44772 9.5 1 9.05228 1 8.5V3.5C1 2.94772 1.44772 2.5 2 2.5Z" stroke-linecap="round" stroke-linejoin="round" stroke="#235FAD"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3h3.5l1.8 4.6-2.4 1.6a11 11 0 006 6l1.6-2.4L20 14.6V18a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 6l8.5 7 8.5-7" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-fb" viewBox="0 0 24 24"><path fill="currentColor" d="M13.5 21v-7.5H16l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4A20 20 0 0014.3 4C12 4 10.5 5.4 10.5 8v2.5H8v3h2.5V21z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="4"/></g><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-yt" viewBox="0 0 24 24"><path fill="currentColor" d="M21.6 7.2a2.5 2.5 0 00-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 002.4 7.2 26 26 0 002 12a26 26 0 00.4 4.8 2.5 2.5 0 001.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 001.8-1.8A26 26 0 0022 12a26 26 0 00-.4-4.8zM10 15V9l5.2 3z"/></symbol>
+  <symbol id="i-in" viewBox="0 0 24 24"><path fill="currentColor" d="M4 3h16a1 1 0 011 1v16a1 1 0 01-1 1H4a1 1 0 01-1-1V4a1 1 0 011-1zm2.5 7v8h2.6v-8zm1.3-4a1.5 1.5 0 100 3 1.5 1.5 0 000-3zM11 10v8h2.6v-4.2c0-1.1.4-1.9 1.5-1.9s1.4.9 1.4 2V18h2.6v-4.7c0-2.4-1.3-3.5-3-3.5-1.4 0-2 .7-2.5 1.3V10z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path fill="currentColor" d="M17.8 3h3l-6.6 7.6L22 21h-6.1l-4.8-6.2L5.6 21h-3l7.1-8.1L2.2 3h6.2l4.3 5.7zm-1 16.2h1.7L7.3 4.7H5.5z"/></symbol>
+  <symbol id="i-person-ellipse" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5.83V10.06M10 5.83C8.28 5.83 6.67 9.17 6.67 9.17M10 5.83C11.72 5.83 13.33 9.17 13.33 9.17M10 10.06C10.83 11.4 11.36 12.88 11.59 14.43L11.67 15M10 10.06C9.18 11.4 8.64 12.88 8.41 14.43L8.33 15M5.36 12.23C3.13 12.83 1.67 13.85 1.67 15C1.67 16.84 5.4 18.33 10 18.33C14.6 18.33 18.33 16.84 18.33 15C18.33 13.85 16.87 12.83 14.64 12.23"/><circle cx="10" cy="2.5" r=".83" fill="currentColor"/></symbol>
+  <symbol id="i-play" viewBox="0 0 14 14" fill="none"><path d="M2.92 2.92C2.92 2.02 3.89 1.46 4.67 1.91L11.67 5.99C12.44 6.44 12.44 7.56 11.67 8.01L4.67 12.09C3.89 12.54 2.92 11.98 2.92 11.08Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  <symbol id="i-move-right" viewBox="0 0 14 14" fill="none"><path d="M10.5 9.33L12.83 7L10.5 4.67M12.83 7H1.17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-next-stop" viewBox="0 0 9 12" fill="none"><path d="M1 6H8M5 9L8 6L5 3" stroke="#142A4D" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-arrow-from-line" viewBox="0 0 14 14" fill="none"><path d="M1.75 2.92V11.08M12.25 7H4.08M8.75 3.5L12.25 7L8.75 10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+
+<header class="site-header">
+  <div class="wrap">
+    <div class="site-header__bar">
+      <div class="ticker" data-ticker>
+        <button class="ticker__arrow" data-ticker-prev aria-label="Previous announcement"><svg width="14" height="14"><use href="#i-chev-l"/></svg></button>
+        <img class="ticker__badge" src="img/new-badge.gif" width="480" height="480" alt="New">
+        <div>
+          <div class="ticker__viewport" aria-live="polite">
+            <a href="home.html#programs" class="ticker__slide is-active">Effective AY 2027-28, SNU Chennai is offering a <b>4-Year course in B.S. (Hons) Economics and Data Science</b></a>
+            <a href="home.html#programs" class="ticker__slide">Admissions open for AY 2027-28 across all Schools. <b>Apply now for undergraduate programs</b></a>
+            <a href="map-3d.html" class="ticker__slide">Plan your visit to SNU Chennai. <b>Book a guided campus tour</b></a>
+          </div>
+          <div class="ticker__dots" data-ticker-dots></div>
+        </div>
+        <button class="ticker__arrow ticker__arrow--next" data-ticker-next aria-label="Next announcement"><svg width="14" height="14"><use href="#i-chev-r"/></svg></button>
+      </div>
+
+      <a href="home.html" class="logo" aria-label="Shiv Nadar University Chennai home">
+        <img src="img/logo.png" width="590" height="165" alt="Shiv Nadar University Chennai">
+      </a>
+
+      <nav class="site-header__nav" aria-label="Utility">
+        <a href="campus-life.html">Campus Life</a>
+        <a href="scholarships.html">Scholarship</a>
+        <a href="#foot-q" class="sch-hsearch" data-focus-search aria-label="Search the site"><svg width="14" height="14"><use href="#i-search"/></svg></a>
+        <button class="btn btn--blue menu-btn" data-menu-open aria-controls="site-menu" aria-expanded="false"><svg width="14" height="14"><use href="#i-menu"/></svg>Menu</button>
+      </nav>
+    </div>
+  </div>
+</header>
+
+
+
+<main class="cl ac" id="top">
+<!-- ========== 1. Intro ========== -->
+<section class="cl-hero ac-hero" aria-labelledby="ac-title">
+  <div class="cl-hero__copy">
+    <nav class="sch-crumbs" aria-label="Breadcrumb"><a href="home.html">Home</a> / <a href="academics.html" aria-current="page">Academics</a></nav>
+    <h1 id="ac-title">Five schools.<br> One curious,<br> interdisciplinary campus.</h1>
+    <p>Explore undergraduate, postgraduate, and doctoral pathways engineered for research, industry practice, and intellectual breadth on our 230-acre Chennai campus.</p>
+    <div class="cl-hero__cta">
+      <span class="btn cl-btn cl-btn--line">Watch 2 min campus walk<svg width="14" height="14" aria-hidden="true"><use href="#i-play"/></svg></span>
+    </div>
+  </div>
+  <img class="cl-hero__img" src="img/cl/fountain.webp" width="877" height="584" alt="The fountain under the bougainvillea pergola on campus" fetchpriority="high">
+</section>
+
+<!-- ========== 2. Programs: filter by school, or search ========== -->
+<section class="ac-programs" id="programs" aria-labelledby="ac-programs-title">
+  <h2 id="ac-programs-title" class="ac-h2">Exploring Future Ready Programs at <span class="ac-h2__school">SNU School of</span>
+    <span class="ac-pick" data-menu-wrap>
+      <button type="button" class="ac-pick__btn" aria-haspopup="true" aria-expanded="false" aria-controls="ac-school-menu" data-menu-btn><span class="sr-only">Choose a school: </span><span class="ac-pick__text" data-pick-text>Select School</span><svg width="22" height="22" aria-hidden="true"><use href="#i-chev-d"/></svg></button>
+      <ul class="ac-menu" id="ac-school-menu" role="menu" aria-label="Schools" hidden data-menu>
+        <li role="none"><button type="button" role="menuitemradio" aria-checked="false" class="ac-menu__item" data-menu-school="eng" style="--accent: #d77d2d;"><span class="ac-menu__name"><i>SSN School of</i>Engineering</span><svg class="ac-menu__chev" aria-hidden="true"><use href="#i-chev-d"/></svg></button></li>
+        <li role="none"><button type="button" role="menuitemradio" aria-checked="false" class="ac-menu__item" data-menu-school="mgt" style="--accent: #d62e1f; --word: #1c2b44;"><span class="ac-menu__name"><i>School of</i>Management</span><svg class="ac-menu__chev" aria-hidden="true"><use href="#i-chev-d"/></svg></button></li>
+        <li role="none"><button type="button" role="menuitemradio" aria-checked="false" class="ac-menu__item" data-menu-school="com" style="--accent: #6522a3; --word: #1c2b44;"><span class="ac-menu__name"><i>School of</i>Commerce</span><svg class="ac-menu__chev" aria-hidden="true"><use href="#i-chev-d"/></svg></button></li>
+        <li role="none"><button type="button" role="menuitemradio" aria-checked="false" class="ac-menu__item" data-menu-school="sci" style="--accent: #eab73e;"><span class="ac-menu__name"><i>School of</i>Science &amp; Humanities</span><svg class="ac-menu__chev" aria-hidden="true"><use href="#i-chev-d"/></svg></button></li>
+        <li role="none"><button type="button" role="menuitemradio" aria-checked="false" class="ac-menu__item" data-menu-school="law" style="--accent: #3160a4;"><span class="ac-menu__name"><i>School of</i>Law</span><svg class="ac-menu__chev" aria-hidden="true"><use href="#i-chev-d"/></svg></button></li>
+      </ul>
+    </span>
+  </h2>
+  <div class="ac-tools">
+    <div class="ac-pills" role="group" aria-label="Filter by school" data-pills>
+      <button type="button" aria-pressed="true" data-school="all">All</button>
+      <button type="button" aria-pressed="false" data-school="eng">SSN School of Engineering</button>
+      <button type="button" aria-pressed="false" data-school="mgt">School of Management</button>
+      <button type="button" aria-pressed="false" data-school="com">School of Commerce</button>
+      <button type="button" aria-pressed="false" data-school="sci">School of Science &amp; Humanities</button>
+      <button type="button" aria-pressed="false" data-school="law">Shiv Nadar School of Law</button>
+    </div>
+    <label class="ac-search"><svg width="14" height="14" aria-hidden="true"><use href="#i-search"/></svg><span class="sr-only">Search programs</span><input type="search" placeholder="Search" data-program-search autocomplete="off"></label>
+  </div>
+  <p class="sr-only" aria-live="polite" data-count></p>
+  <div class="ac-grid" data-cards>
+    <article class="ac-card" data-school="eng" data-keys="B.Tech. in Electronics &amp; Communication Engineering; B.Tech. in ECE (VLSI Design and Technology); M.Tech. in VLSI Design; M.Tech. in Wireless Communication Technology; Ph.D. in Nanoelectronics, RF &amp; Signal Processing">
+      <div class="ac-card__media">
+        <img src="img/ac/ece.webp" width="428" height="251" alt="A circuit board with microchips" loading="lazy">
+        <span class="ac-card__tag" style="--tag: #E57700">SSN School of Engineering</span>
+        <h3>Dept. of Electronics &amp;<br> Communication Engineering</h3>
+        <p>Semiconductor, chip design, and wireless systems backed by MeitY’s ChipIN EDA Centre.</p>
+      </div>
+      <div class="ac-card__foot">
+        <span>Class 12 PCM (75%+)</span>
+        <span class="ac-card__off" aria-disabled="true">Explore Programs<span class="sr-only">: Dept. of Electronics &amp; Communication Engineering (page coming soon)</span> <svg width="16" height="16" aria-hidden="true"><use href="#i-arrow-r"/></svg></span>
+      </div>
+    </article>
+    <article class="ac-card" data-school="mgt" data-keys="Full-Time Residential MBA (Dual Specialization); Ph.D. in Management Studies">
+      <div class="ac-card__media">
+        <img src="img/ac/mba.webp" width="428" height="251" alt="Students working together on laptops" loading="lazy">
+        <span class="ac-card__tag" style="--tag: #C80000">School of Management</span>
+        <h3>Master of Business Administration (MBA)</h3>
+        <p>Practitioner-co-taught residential MBA offering dual specializations and under-12-month fee payback ROI.</p>
+      </div>
+      <div class="ac-card__foot">
+        <span>Any UG Degree (60%+)</span>
+        <span class="ac-card__off" aria-disabled="true">Explore Programs<span class="sr-only">: Master of Business Administration (MBA) (page coming soon)</span> <svg width="16" height="16" aria-hidden="true"><use href="#i-arrow-r"/></svg></span>
+      </div>
+    </article>
+    <article class="ac-card" data-school="eng" data-keys="B.Tech. in Artificial Intelligence and Data Science; B.Tech. in Computer Science and Engineering; B.Tech. in CSE (Internet of Things); B.Tech. in CSE (Cyber Security); M.Tech. in Artificial Intelligence and Data Science; M.Tech. in Computer Science and Engineering; Ph.D. in Computer Science and Engineering">
+      <div class="ac-card__media">
+        <img src="img/ac/cse.webp" width="428" height="251" alt="Students coding at their laptops" loading="lazy">
+        <span class="ac-card__tag" style="--tag: #E57700">SSN School of Engineering</span>
+        <h3>Dept. of Computer Science &amp; Engineering</h3>
+        <p>Houses all 7 computing tracks: B.Tech CSE Core, AI &amp; Data Science, Cyber Security, IoT, 2 M.Techs &amp; Ph.D.</p>
+      </div>
+      <div class="ac-card__foot">
+        <span>Class 12 PCM (75%+)</span>
+        <a href="cse.html">Explore Programs<span class="sr-only">: Dept. of Computer Science &amp; Engineering</span> <svg width="16" height="16" aria-hidden="true"><use href="#i-arrow-r"/></svg></a>
+      </div>
+    </article>
+    <article class="ac-card" data-school="com" data-keys="B.Com (Professional Accounting) — 143 Credits">
+      <div class="ac-card__media">
+        <img src="img/ac/bcom.webp" width="428" height="251" alt="A student working through accounts with a pencil" loading="lazy">
+        <span class="ac-card__tag" style="--tag: #6E1BA9">School of Commerce</span>
+        <h3>B.Com (Professional Accounting)</h3>
+        <p>143-credit degree benchmarked directly to<br> ICAI’s CA Intermediate and CA Final curriculum.</p>
+      </div>
+      <div class="ac-card__foot">
+        <span>Open to All 12th Streams</span>
+        <span class="ac-card__off" aria-disabled="true">Explore Programs<span class="sr-only">: B.Com (Professional Accounting) (page coming soon)</span> <svg width="16" height="16" aria-hidden="true"><use href="#i-arrow-r"/></svg></span>
+      </div>
+    </article>
+    <article class="ac-card" data-school="sci" data-keys="B.S. (Hons) in Economics and Data Science (AY 2027–28); Ph.D. — Economics, English, Maths, Physics &amp; Chemistry">
+      <div class="ac-card__media">
+        <img src="img/ac/economics.webp" width="428" height="251" alt="Data charts on a screen" loading="lazy">
+        <span class="ac-card__tag" style="--tag: #D39C00">School of Science &amp; Humanities</span>
+        <h3>Dept. of Economics</h3>
+        <p>New 4-year interdisciplinary degree uniting macroeconomic policy with modern machine learning and econometrics.</p>
+      </div>
+      <div class="ac-card__foot">
+        <span>Open to All 12th Streams</span>
+        <span class="ac-card__off" aria-disabled="true">Explore Programs<span class="sr-only">: B.S. (Hons) Economics &amp; Data Science (page coming soon)</span> <svg width="16" height="16" aria-hidden="true"><use href="#i-arrow-r"/></svg></span>
+      </div>
+    </article>
+    <article class="ac-card" data-school="law" data-keys="5-Year Integrated B.A., LL.B.">
+      <div class="ac-card__media">
+        <img src="img/ac/law.webp" width="428" height="251" alt="A statue of Lady Justice holding scales" loading="lazy">
+        <span class="ac-card__tag" style="--tag: #005EAA">Shiv Nadar School of Law</span>
+        <h3>B.A., LL.B.</h3>
+        <p>Liberal arts and rigorous legal doctrine taught by Oxford, Harvard, Yale, and NUS-educated faculty.</p>
+      </div>
+      <div class="ac-card__foot">
+        <span>Open to All 12th Streams</span>
+        <span class="ac-card__off" aria-disabled="true">Explore Programs<span class="sr-only">: 5-Year Integrated B.A., LL.B. (page coming soon)</span> <svg width="16" height="16" aria-hidden="true"><use href="#i-arrow-r"/></svg></span>
+      </div>
+    </article>
+    <article class="ac-card" data-school="eng" data-keys="B.Tech. in Information Technology; M.Tech. in Information Technology; Ph.D. in Data Science, Cloud &amp; Cyber Forensics">
+      <div class="ac-card__media">
+        <img class="is-bright" src="img/cl/club-coding.webp" width="324" height="290" alt="Students working in a computer lab" loading="lazy">
+        <span class="ac-card__tag" style="--tag: #E57700">SSN School of Engineering</span>
+        <h3>Dept. of Information Technology</h3>
+        <p>Industry-aligned software engineering, machine learning, big data analytics, semantic web, and cloud systems.</p>
+      </div>
+      <div class="ac-card__foot">
+        <span>Class 12 PCM (75%+)</span>
+        <span class="ac-card__off" aria-disabled="true">Explore Programs<span class="sr-only">: Dept. of Information Technology (page coming soon)</span> <svg width="16" height="16" aria-hidden="true"><use href="#i-arrow-r"/></svg></span>
+      </div>
+    </article>
+    <article class="ac-card" data-school="eng" data-keys="B.Tech. in Electrical &amp; Electronics Engineering; M.Tech. in Power Electronics &amp; Drives; Ph.D. in Renewable Grids, EV Drives &amp; High Voltage">
+      <div class="ac-card__media">
+        <img class="is-bright" src="img/sci/subject-physics.webp" width="1024" height="622" alt="Students at lab benches" loading="lazy">
+        <span class="ac-card__tag" style="--tag: #E57700">SSN School of Engineering</span>
+        <h3>Dept. of Electrical &amp; Electronics Engineering</h3>
+        <p>Clean energy, electric mobility, automotive systems, industrial automation, and smart grid tracks.</p>
+      </div>
+      <div class="ac-card__foot">
+        <span>Class 12 PCM (75%+)</span>
+        <span class="ac-card__off" aria-disabled="true">Explore Programs<span class="sr-only">: Dept. of Electrical &amp; Electronics Engineering (page coming soon)</span> <svg width="16" height="16" aria-hidden="true"><use href="#i-arrow-r"/></svg></span>
+      </div>
+    </article>
+    <article class="ac-card" data-school="eng" data-keys="B.Tech. in Mechanical Engineering; M.Tech. in Manufacturing Engineering &amp; Automation; M.Tech. in Energy Systems Engineering; Ph.D. in Robotics, Composites &amp; Thermal Energy">
+      <div class="ac-card__media">
+        <img class="is-bright" src="img/cl/club-robotics.webp" width="324" height="290" alt="A student assembling a robotic hand" loading="lazy">
+        <span class="ac-card__tag" style="--tag: #E57700">SSN School of Engineering</span>
+        <h3>Dept. of Mechanical Engineering</h3>
+        <p>Modern mechanical design fused with robotics, digital twins, additive manufacturing, and thermal energy.</p>
+      </div>
+      <div class="ac-card__foot">
+        <span>Class 12 PCM (75%+)</span>
+        <span class="ac-card__off" aria-disabled="true">Explore Programs<span class="sr-only">: Dept. of Mechanical Engineering (page coming soon)</span> <svg width="16" height="16" aria-hidden="true"><use href="#i-arrow-r"/></svg></span>
+      </div>
+    </article>
+    <article class="ac-card" data-school="eng" data-keys="B.Tech. in Biomedical Engineering; M.Tech. in Medical Electronics; Ph.D. in Biosignals, Medical Imaging &amp; Bionics">
+      <div class="ac-card__media">
+        <img class="is-bright" src="img/eng/beyond-research.webp" width="448" height="448" alt="Microscope objective lenses" loading="lazy">
+        <span class="ac-card__tag" style="--tag: #E57700">SSN School of Engineering</span>
+        <h3>Dept. of Biomedical Engineering</h3>
+        <p>Where medical electronics, AI diagnostics, surgical robotics, and neurotechnology meet clinical care.</p>
+      </div>
+      <div class="ac-card__foot">
+        <span>Class 12 PCM (75%+)</span>
+        <span class="ac-card__off" aria-disabled="true">Explore Programs<span class="sr-only">: Dept. of Biomedical Engineering (page coming soon)</span> <svg width="16" height="16" aria-hidden="true"><use href="#i-arrow-r"/></svg></span>
+      </div>
+    </article>
+    <article class="ac-card" data-school="eng" data-keys="B.Tech. in Chemical Engineering; M.Tech. in Environmental Science &amp; Technology; Ph.D. in Clean Process Tech, Catalysis &amp; Sustainability">
+      <div class="ac-card__media">
+        <img class="is-bright" src="img/sci/subject-chemistry.webp" width="720" height="574" alt="Students in a classroom" loading="lazy">
+        <span class="ac-card__tag" style="--tag: #E57700">SSN School of Engineering</span>
+        <h3>Dept. of Chemical Engineering</h3>
+        <p>Computational process simulation, EPC plant design, Industry 4.0, and green sustainability tech.</p>
+      </div>
+      <div class="ac-card__foot">
+        <span>Class 12 PCM (75%+)</span>
+        <span class="ac-card__off" aria-disabled="true">Explore Programs<span class="sr-only">: Dept. of Chemical Engineering (page coming soon)</span> <svg width="16" height="16" aria-hidden="true"><use href="#i-arrow-r"/></svg></span>
+      </div>
+    </article>
+    <article class="ac-card" data-school="eng" data-keys="B.Tech. in Civil Engineering; Ph.D. in Structural, Geotechnical &amp; Water Engineering">
+      <div class="ac-card__media">
+        <img class="is-bright" src="img/eng/campus-arch.webp" width="477" height="477" alt="A stone archway on campus" loading="lazy">
+        <span class="ac-card__tag" style="--tag: #E57700">SSN School of Engineering</span>
+        <h3>Dept. of Civil &amp; Infrastructure Engineering</h3>
+        <p>Structural, geotechnical, environmental, water resources, and materials engineering with BIM &amp; STAAD.Pro.</p>
+      </div>
+      <div class="ac-card__foot">
+        <span>Class 12 PCM (75%+)</span>
+        <span class="ac-card__off" aria-disabled="true">Explore Programs<span class="sr-only">: Dept. of Civil &amp; Infrastructure Engineering (page coming soon)</span> <svg width="16" height="16" aria-hidden="true"><use href="#i-arrow-r"/></svg></span>
+      </div>
+    </article>
+    <article class="ac-card" data-school="com" data-keys="Bachelor of Commerce (B.Com); Honours Pathway (Optional Research Track); Ph.D. in Commerce &amp; Finance">
+      <div class="ac-card__media">
+        <img class="is-bright" src="img/com/campus-visit.webp" width="622" height="382" alt="Commerce students on an industry visit" loading="lazy">
+        <span class="ac-card__tag" style="--tag: #6E1BA9">School of Commerce</span>
+        <h3>Bachelor of Commerce (B.Com)</h3>
+        <p>Contemporary commerce degree blending corporate finance, business analytics, and capital markets.</p>
+      </div>
+      <div class="ac-card__foot">
+        <span>Open to All 12th Streams</span>
+        <span class="ac-card__off" aria-disabled="true">Explore Programs<span class="sr-only">: Bachelor of Commerce (B.Com) (page coming soon)</span> <svg width="16" height="16" aria-hidden="true"><use href="#i-arrow-r"/></svg></span>
+      </div>
+    </article>
+  </div>
+  <div class="ac-empty" data-empty hidden>
+    <p>No programs match your search yet.</p>
+    <button type="button" class="btn cl-btn cl-btn--line" data-reset>Show all programs</button>
+  </div>
+</section>
+
+<!-- ========== 3. Next steps ========== -->
+<section class="cl-end ac-end" aria-labelledby="ac-end-title">
+  <div class="cl-end__copy">
+    <h2 id="ac-end-title">Chosen a program?<br> See scholarships &amp; daily life.</h2>
+    <p>Compare degrees, specializations, faculty mentorship, and research centres across Engineering, Commerce, Economics &amp; Data Science, and Law.</p>
+    <div class="ac-end__cta">
+      <a class="btn btn--orange cl-btn"><svg width="16" height="16" aria-hidden="true"><use href="#i-download"/></svg>Download 2027–28 Academic Brochure</a>
+      <a class="btn cl-btn cl-btn--line"><svg width="16" height="16" aria-hidden="true"><use href="#i-person-ellipse"/></svg>Virtual Campus</a>
+    </div>
+  </div>
+</section>
+</main>
+
+
+
+<div class="dock" id="apply" data-dock>
+  <a class="icon-btn dock__dl" aria-label="Download brochure"><svg width="20" height="20"><use href="#i-download"/></svg></a>
+  <a href="https://www.snuchennai.edu.in/admissions/" class="btn btn--orange" target="_blank" rel="noopener">Apply Now</a>
+  <button class="icon-btn dock__bot" aria-label="Chat with our assistant"><svg width="20" height="20"><use href="#i-bot"/></svg></button>
+</div>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <a href="home.html" class="logo logo--white" aria-label="Shiv Nadar University Chennai home"><img src="img/logo-white.png" width="590" height="165" alt="Shiv Nadar University Chennai"></a>
+      <div class="footer__tools">
+        <div class="footer__social">
+          <a href="#" aria-label="Facebook"><svg><use href="#i-fb"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a>
+          <a href="#" aria-label="YouTube"><svg><use href="#i-yt"/></svg></a>
+          <a href="#" aria-label="LinkedIn"><svg><use href="#i-in"/></svg></a>
+          <a href="#" aria-label="X"><svg><use href="#i-x"/></svg></a>
+        </div>
+        <form class="search-pill" role="search" data-search>
+          <svg width="14" height="14"><use href="#i-search"/></svg>
+          <label class="sr-only" for="foot-q">Search programs</label>
+          <input id="foot-q" type="search" name="q" placeholder="Search “Programs”" autocomplete="off">
+        </form>
+      </div>
+    </div>
+
+    <div class="footer__main">
+      <address class="footer__contact" style="font-style:normal">
+        <div><svg class="footer__icon" width="22" height="22"><use href="#i-pin"/></svg>Shiv Nadar University Chennai, Rajiv Gandhi<br>Salai (OMR), Kalavakkam - 603 110,<br>Chengalpattu (Dt), Tamil Nadu, India.</div>
+        <div><svg class="footer__icon" width="22" height="22"><use href="#i-phone"/></svg><a href="tel:04435119300">044 - 3511 9300</a> <span class="sep">|</span> <a href="tel:04427461700">044 - 2746 1700</a> <span class="sep">|</span> <a href="tel:9043567057">9043567057</a> <span class="sep">|</span> <a href="tel:18002081199">1800 208 1199</a></div>
+        <div><svg class="footer__icon" width="22" height="22"><use href="#i-mail"/></svg><a href="mailto:info@snuchennai.edu.in">info@snuchennai.edu.in</a><br><a href="mailto:admissions@snuchennai.edu.in">admissions@snuchennai.edu.in</a></div>
+      </address>
+
+      <div class="footer__links">
+        <nav aria-label="Explore">
+          <h4>EXPLORE</h4>
+          <ul>
+            <li><a href="#">Home</a></li><li><a href="#">About Us</a></li><li><a href="#">Admissions</a></li><li><a href="#">Academics</a></li><li><a href="#">Placements</a></li><li><a href="#">Campus Life</a></li><li><a href="#">Student Counselling</a></li><li><a href="#">Faculty</a></li><li><a href="#">News</a></li><li><a href="#">UGC's Handbook on Cyber Hygiene</a></li><li><a href="#">Events</a></li><li><a href="#">Careers</a></li><li><a href="#">MoUs</a></li><li><a href="#">Alumni</a></li><li><a href="#">Infohub - Faculty and Staff</a></li><li><a href="#">Contact Us</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Quick links">
+          <h4>QUICK LINKS</h4>
+          <ul>
+            <li><a href="#">Programs Offered</a></li><li><a href="#">Academic Calendar</a></li><li><a href="#">Brochure</a></li><li><a href="#">Annual Reports</a></li><li><a href="#">Annual Accounts</a></li><li><a href="#">Newsletter</a></li><li><a href="#">Circulars and Notices</a></li><li><a href="#">Press Release</a></li><li><a href="#">SNU Chennai Campus Tour</a></li><li><a href="#">Student's Code of conduct</a></li><li><a href="#">FAQs</a></li><li><a href="#">Bus Routes</a></li><li><a href="#">Library OPAC</a></li><li><a href="#">EduQuest</a></li><li><a href="#">Sexual Harassment of Women at Workplace Act, 2013</a></li><li><a href="#">Chat with Students</a></li><li><a href="#">UGC e-Samadhan</a></li><li><a href="#">Holiday List 2026-2027</a></li><li><a href="#">Scintilla - Student Magazine</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Disclosures">
+          <h4>DISCLOSURES</h4>
+          <ul>
+            <li><a href="#">UGC Public Advisory</a></li><li><a href="#">IQAC</a></li><li><a href="#">Information Submitted to UGC</a></li><li><a href="#">UGC Public Self-Disclosure</a></li><li><a href="#">Disclaimer</a></li><li><a href="#">Anti-Ragging Committee &amp; Squad</a></li><li><a href="#">Anti-Drug Committee</a></li><li><a href="#">Internal Complaints Committee &amp; Policy</a></li><li><a href="#">Students Grievance Redressal Committee</a></li><li><a href="#">Grievance Redressal Committee for Faculty &amp; Staff</a></li><li><a href="#">SC/ST/OBC Committee &amp; Complaints Portal</a></li><li><a href="#">Equal Opportunity Cell</a></li><li><a href="#">Entrepreneurship Cell</a></li><li><a href="#">IPR Committee</a></li><li><a href="#">Proctorial Board</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <p>© 2026 Shiv Nadar University Chennai. All Rights Reserved.</p>
+      <nav class="footer__legal" aria-label="Legal"><a href="#">Terms &amp; Conditions</a><a href="#">Privacy Policy</a><a href="#">Disclaimer</a><a href="#">Sitemap</a></nav>
+    </div>
+  </div>
+</footer>
+
+<!-- Full-screen menu -->
+<div class="mega" id="site-menu" data-mega aria-hidden="true" role="dialog" aria-modal="true" aria-label="Main menu" inert>
+  <div class="mega__top">
+    <a href="home.html" class="logo logo--white" aria-label="Shiv Nadar University Chennai home"><img src="img/logo-white.png" width="590" height="165" alt="Shiv Nadar University Chennai"></a>
+    <button type="button" class="mega__close" data-menu-close aria-label="Close menu"><svg width="26" height="26"><use href="#i-close"/></svg></button>
+  </div>
+  <div class="mega__body">
+    <div class="mega__panels">
+      <section class="mega__panel" id="mp-about" aria-label="About" hidden><a class="mega__explore"><span><strong>Explore About</strong><small>Who we are and what we stand for</small></span><span class="mega__go"><svg width="18" height="18"><use href="#i-arrow-r"/></svg></span></a><ul class="mega__links"><li><a href="#">Overview<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Vision &amp; Mission<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Leadership<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Shiv Nadar Foundation<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Governance<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Accreditations &amp; Rankings<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li></ul></section>
+      <section class="mega__panel" id="mp-academics" aria-label="Academics"><a href="academics.html" class="mega__explore"><span><strong>Explore Academics</strong><small>Discover what and where to study</small></span><span class="mega__go"><svg width="18" height="18"><use href="#i-arrow-r"/></svg></span></a><div class="mega__acc"><button type="button" class="mega__acc-btn" aria-expanded="true" aria-controls="ma-ssn" data-mega-acc>SSN School of Engineering<svg width="14" height="14"><use href="#i-chev-d"/></svg></button><ul class="mega__links mega__links--sub" id="ma-ssn"><li><a href="engineering.html">Overview<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Biomedical Engineering<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Chemical Engineering<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Civil and Infrastructure Engineering<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="cse.html">Computer Science and Engineering<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Electrical and Electronics Engineering<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Electronics and Communication Engineering<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Information Technology<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Mechanical Engineering<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li></ul></div><div class="mega__acc"><button type="button" class="mega__acc-btn" aria-expanded="false" aria-controls="ma-law" data-mega-acc>Shiv Nadar School of Law<svg width="14" height="14"><use href="#i-chev-d"/></svg></button><ul class="mega__links mega__links--sub" id="ma-law" hidden><li><a href="law.html">Overview<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Programs<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Faculty<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Research<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Contact<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li></ul></div><div class="mega__acc"><button type="button" class="mega__acc-btn" aria-expanded="false" aria-controls="ma-mgmt" data-mega-acc>School of Management<svg width="14" height="14"><use href="#i-chev-d"/></svg></button><ul class="mega__links mega__links--sub" id="ma-mgmt" hidden><li><a href="management.html">Overview<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Programs<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Faculty<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Research<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Contact<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li></ul></div><div class="mega__acc"><button type="button" class="mega__acc-btn" aria-expanded="false" aria-controls="ma-com" data-mega-acc>School of Commerce<svg width="14" height="14"><use href="#i-chev-d"/></svg></button><ul class="mega__links mega__links--sub" id="ma-com" hidden><li><a href="commerce.html">Overview<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Programs<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Faculty<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Research<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Contact<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li></ul></div><div class="mega__acc"><button type="button" class="mega__acc-btn" aria-expanded="false" aria-controls="ma-sh" data-mega-acc>School of Science &amp; Humanities<svg width="14" height="14"><use href="#i-chev-d"/></svg></button><ul class="mega__links mega__links--sub" id="ma-sh" hidden><li><a href="science.html">Overview<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Programs<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Faculty<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Research<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Contact<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li></ul></div></section>
+      <section class="mega__panel" id="mp-admissions" aria-label="Admissions" hidden><a class="mega__explore"><span><strong>Explore Admissions</strong><small>How to apply, eligibility and fees</small></span><span class="mega__go"><svg width="18" height="18"><use href="#i-arrow-r"/></svg></span></a><ul class="mega__links"><li><a href="#">Undergraduate Admissions<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Postgraduate Admissions<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Eligibility<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Fee Structure<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Scholarships<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Admissions FAQs<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Contact Admissions<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li></ul></section>
+      <section class="mega__panel" id="mp-research" aria-label="Research" hidden><a class="mega__explore"><span><strong>Explore Research</strong><small>Centres, projects and publications</small></span><span class="mega__go"><svg width="18" height="18"><use href="#i-arrow-r"/></svg></span></a><ul class="mega__links"><li><a href="#">Research Overview<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Centres of Excellence<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Funded Projects<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Publications<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">IPR Committee<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li></ul></section>
+      <section class="mega__panel" id="mp-campus" aria-label="Campus Life" hidden><a class="mega__explore"><span><strong>Explore Campus Life</strong><small>Life beyond the classroom</small></span><span class="mega__go"><svg width="18" height="18"><use href="#i-arrow-r"/></svg></span></a><ul class="mega__links"><li><a href="#">Campus Tour<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Hostels<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Sports<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Clubs &amp; Societies<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Student Counselling<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Bus Routes<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li></ul></section>
+      <section class="mega__panel" id="mp-careers" aria-label="Careers" hidden><a class="mega__explore"><span><strong>Explore Careers</strong><small>Placements and opportunities</small></span><span class="mega__go"><svg width="18" height="18"><use href="#i-arrow-r"/></svg></span></a><ul class="mega__links"><li><a href="#">Placements<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Our Recruiters<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Careers at SNU Chennai<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Infohub - Faculty and Staff<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li></ul></section>
+    </div>
+    <nav class="mega__nav" aria-label="Main">
+      <button type="button" class="mega__item" data-mega-target="mp-about" aria-controls="mp-about" aria-expanded="false">About</button>
+      <button type="button" class="mega__item is-active" data-mega-target="mp-academics" aria-controls="mp-academics" aria-expanded="true">Academics</button>
+      <button type="button" class="mega__item" data-mega-target="mp-admissions" aria-controls="mp-admissions" aria-expanded="false">Admissions</button>
+      <button type="button" class="mega__item" data-mega-target="mp-research" aria-controls="mp-research" aria-expanded="false">Research</button>
+      <button type="button" class="mega__item" data-mega-target="mp-campus" aria-controls="mp-campus" aria-expanded="false">Campus Life</button>
+      <button type="button" class="mega__item" data-mega-target="mp-careers" aria-controls="mp-careers" aria-expanded="false">Careers</button>
+    </nav>
+  </div>
+  <div class="mega__foot">
+    <p><a href="mailto:info@snuchennai.edu.in">info@snuchennai.edu.in</a><br><a href="mailto:admissions@snuchennai.edu.in">admissions@snuchennai.edu.in</a></p>
+    <div class="mega__social">
+      <a href="#" aria-label="Facebook"><svg><use href="#i-fb"/></svg></a>
+      <a href="#" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a>
+      <a href="#" aria-label="YouTube"><svg><use href="#i-yt"/></svg></a>
+      <a href="#" aria-label="LinkedIn"><svg><use href="#i-in"/></svg></a>
+      <a href="#" aria-label="X"><svg><use href="#i-x"/></svg></a>
+    </div>
+  </div>
+</div>
+
+<script src="js/ticker.js" defer></script>
+<script src="js/menu.js" defer></script>
+<script src="js/search.js" defer></script>
+<script src="js/dock.js" defer></script>
+<script>
+(function () {
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var still = matchMedia("(prefers-reduced-motion: reduce)");
+
+  // Header search icon jumps to the footer search
+  $$("[data-focus-search]").forEach(function (a) {
+    a.addEventListener("click", function (e) { var q = $("#foot-q"); if (!q) return; e.preventDefault(); q.focus({ preventScroll: true }); q.scrollIntoView({ block: "center", behavior: still.matches ? "auto" : "smooth" }); });
+  });
+
+  // Programs: the school pills and the heading's school picker stay in sync; search narrows either
+  var pickText = $("[data-pick-text]"), pills = $$("[data-pills] button"), search = $("[data-program-search]");
+  var menuWrap = $("[data-menu-wrap]"), menuBtn = $("[data-menu-btn]"), menu = $("[data-menu]"), items = $$("[data-menu-school]");
+  var cards = $$("[data-cards] .ac-card"), empty = $("[data-empty]"), count = $("[data-count]"), school = "all";
+  function apply() {
+    var q = search.value.trim().toLowerCase(), shown = 0;
+    cards.forEach(function (c) {
+      var on = (school === "all" || c.dataset.school === school) && (!q || (c.textContent + " " + c.dataset.keys).toLowerCase().indexOf(q) > -1);
+      c.hidden = !on; if (on) shown++;
+    });
+    empty.hidden = shown > 0;
+    count.textContent = shown + (shown === 1 ? " program" : " programs") + " shown";
+  }
+  function setSchool(k) {
+    school = k;
+    var item = $('[data-menu-school="' + k + '"]');
+    pickText.textContent = item ? $(".ac-menu__name", item).lastChild.textContent : "Select School";
+    menuWrap.classList.toggle("is-set", k !== "all");
+    menuWrap.style.setProperty("--pick", item ? item.style.getPropertyValue("--accent") : "");   // heading takes the school's list colour
+    items.forEach(function (b) { b.setAttribute("aria-checked", String(b === item)); });
+    pills.forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.school === k)); });
+    apply();
+  }
+  pills.forEach(function (b) { b.addEventListener("click", function () { setSchool(b.dataset.school); }); });
+  // School picker in the heading: the same list design as the school switcher
+  function openMenu(on, focusFirst) {
+    menu.hidden = !on; menuWrap.classList.toggle("is-open", on); menuBtn.setAttribute("aria-expanded", String(on));
+    if (on && focusFirst) (items.filter(function (b) { return b.getAttribute("aria-checked") === "true"; })[0] || items[0]).focus();
+  }
+  menuBtn.addEventListener("click", function () { openMenu(menu.hidden, false); });
+  menuBtn.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowDown") { e.preventDefault(); openMenu(true, true); }
+    else if (e.key === "Escape" && !menu.hidden) openMenu(false);
+  });
+  items.forEach(function (b, i) {
+    b.addEventListener("click", function () { setSchool(b.dataset.menuSchool); openMenu(false); menuBtn.focus(); });
+    b.addEventListener("keydown", function (e) {
+      var d = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+      if (d) { e.preventDefault(); items[(i + d + items.length) % items.length].focus(); }
+      else if (e.key === "Escape") { openMenu(false); menuBtn.focus(); }
+      else if (e.key === "Tab") openMenu(false);
+    });
+  });
+  document.addEventListener("click", function (e) { if (!menu.hidden && !menuWrap.contains(e.target)) openMenu(false); });
+  search.addEventListener("input", apply);
+  $("[data-reset]").addEventListener("click", function () { search.value = ""; setSchool("all"); search.focus(); });
+})();
+</script>
+</body>
+</html>

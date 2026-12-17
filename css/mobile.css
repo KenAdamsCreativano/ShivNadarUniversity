@@ -18,18 +18,16 @@
 .ticker__dots { justify-content: flex-start; }
 
 /* ---------- Hero ---------- */
-.hero { width: 100%; padding: 0 0 237px; }
-.hero__grid { display: flex; flex-direction: column; }
-.hero__copy { display: block; padding: 22px 10px 0; }
-.hero__title { font-family: var(--serif); font-weight: 400; font-size: clamp(52px, 15.5vw, 72px); line-height: .95; letter-spacing: -.02em; color: var(--blue-head); }
-.hero__title span { display: block; }
-.hero__title .ink { color: var(--ink); }
-.hero__aside { margin-top: 18px; display: flex; justify-content: flex-end; }
-.hero__aside p { max-width: 176px; font-size: 13px; line-height: 17px; color: #333; text-align: right; }
-.hero__aside .btn { display: none; }
-.hero__media { order: -1; height: 342px; }
-.hero .hero__video { height: 100%; aspect-ratio: auto; }
-.hero__media img { width: 100%; height: auto; }
+.hero { width: 100%; padding: 104px 16px 40px; }
+.hero__title { font-family: var(--serif); font-weight: 400; font-size: clamp(32px, 10.1vw, 48px); line-height: .93; letter-spacing: -.03em; color: var(--blue-head); }
+.hero__line { display: block; }
+.hero__title .ink { font-style: italic; color: var(--ink); }
+.hero__aside { position: relative; z-index: 1; margin-top: 10px; }
+.hero__aside p { max-width: 172px; font-size: 13.5px; line-height: 1.28; color: var(--text); margin-bottom: 24px; }
+.hero__aside .btn { height: 39px; padding: 0 10px; font-size: 12.5px; }
+.hero__media { position: relative; margin: -43px -16px 0; }
+.hero__img { display: block; width: 100%; height: 515px; object-fit: cover; object-position: 84% 0; }
+.hero__badge { position: absolute; top: 35px; left: calc(50% - 4px); width: 88px; height: auto; }
 
 /* Quick-action dock pinned to the bottom of the screen */
 .dock { position: fixed; left: 26px; right: 26px; bottom: calc(20px + env(safe-area-inset-bottom)); z-index: 40; display: flex; gap: 5px; transition: opacity .3s ease, transform .3s ease, visibility .3s; }
@@ -45,6 +43,19 @@
 
 /* ---------- 2. Schools: single-column list ---------- */
 .schools { padding: 56px 9px 0; }
+.life { padding: 100px 16px 0; }
+.merit { grid-template-columns: 1fr; gap: 8px; padding: 14px 9px 9px; background: #e6edf7; border: 0; }
+.merit__copy { padding: 0 0 9px; background: none; }
+.merit__copy b { font-size: 28px; line-height: 1.07; }
+.merit__copy i { display: block; }
+.merit__opts span { min-height: 40px; font-size: 15px; border: 0; }
+.merit__go { min-height: 41px; font-size: 14px; }
+.life__grid { grid-template-columns: 1fr; gap: 56px; margin-top: 100px; }
+.life__title { font-size: 27px; }
+.life__card img { height: 190px; }
+.life__list li { font-size: 13.5px; } .life__list b { font-size: 15px; }
+.life__btn { height: 40px; padding: 0 14px; font-size: 14px; }
+
 .schools__intro { max-width: 280px; margin: 0 auto 22px; text-align: center; font-size: 16px; line-height: 20.7px; color: #333; }
 .schools__grid { display: grid; grid-template-columns: 1fr; }
 .school { position: relative; min-height: 79px; padding: 0 52px 0 11px; display: flex; flex-direction: column; justify-content: center; border-bottom: 1px solid var(--ice-line); background: #fff; }
@@ -102,6 +113,13 @@
 
 /* ---------- 6. News ---------- */
 .news { padding: 0 0 56px; }
+.ready { padding: 44px 16px 100px; }
+.ready__title { font-size: 32px; }
+.ready__grid { grid-template-columns: 1fr; gap: 10px; }
+.ready__card { padding: 14px; }
+.ready__icon { width: 52px; height: 52px; }
+.ready__card p { font-size: 14px; }
+.ready__btn { height: 40px; padding: 0 14px; font-size: 14px; }
 .news .wrap { padding: 0 11px; }
 .news__head { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; margin-bottom: 24px; }
 .news__filters { display: flex; gap: 5px; overflow-x: auto; max-width: 100%; scrollbar-width: none; }
@@ -170,3 +188,159 @@
   .slide { flex-direction: column; align-items: flex-start; }
   .students { width: auto; justify-content: flex-start; }
 }
+
+/* ========== Scholarships page (phones): one column, the pass follows the cards ========== */
+.sch { margin-top: 0; background-image: url(../img/sch/hero-tower.webp); background-size: 225% auto; background-position: 6% 0; min-height: calc(225vw * 1817 / 1440); }
+.sch-hero { min-height: max(100svh, 560px); padding: 130px 16px; }
+.sch-hero h1, .sch-crumbs { text-shadow: 0 0 14px rgba(236,241,255,.95), 0 0 4px rgba(236,241,255,.9); }
+.sch-hero h1 { margin-top: 22px; font-size: 29px; line-height: 1.08; }
+.sch-story { bottom: 80px; }
+.sch-story__k { font-size: 13px; }
+.sch-finder { padding: 150px 0 80px; }
+.sch-grid { display: flex; flex-direction: column; align-items: stretch; margin: 0 16px; }
+.sch-madlib { margin-bottom: 16px; color: #fff; }
+.sch-stage { background: #fff; color: var(--sch-blue); }
+.sch-stage:hover { background: var(--ice); }
+.sch-madlib { font-size: 22px; line-height: 1.5; margin-bottom: 16px; padding-left: 0; }
+.sch-stage { font-size: 19px; height: 30px; }
+.sch-card { grid-template-columns: 20px minmax(0, 1fr) auto; column-gap: 12px; padding: 16px 12px 14px; }
+.sch-card__t { font-size: 19px; }
+.sch-card__q { max-width: none; }
+.sch-card { grid-template-areas: "radio k icon" "radio t icon" ". q q" ". pill pill" ". n n"; }
+.sch-card__pill { justify-self: start; margin-top: 10px; }
+.sch-sports { order: 1; margin-top: 6px; padding: 16px 14px; }
+.sch-pills { flex-wrap: nowrap; overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -14px; padding: 0 14px 4px; scrollbar-width: none; }
+.sch-pills::-webkit-scrollbar { display: none; }
+.sch-pill { flex: none; scroll-snap-align: start; padding: 9px 14px; }
+.sch-nodes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.sch-f2 { flex-direction: column; align-items: stretch; }
+.sch-seg { display: grid; grid-template-columns: 1fr 1fr; border-radius: 10px; }
+.sch-seg button { border-radius: 8px; padding: 9px 6px; }
+.sch-right { order: 2; position: static; margin-top: 32px; }
+.sch-pass__head { padding: 20px 18px; }
+.sch-pass__head h3 { font-size: 23px; }
+.sch-pass__body { padding: 20px 18px; }
+.sch-meters li { font-size: 10.5px; gap: 3px; }
+.sch-facts div { grid-template-columns: 1fr; gap: 1px; }
+.sch-actions { grid-template-columns: 1fr; }
+.sch-page .dock .btn--orange { flex: 1; }
+.sch-hsearch { width: 34px; height: 34px; }
+/* Live match bar: shows above the dock while the pass is below the screen */
+.sch-matchbar { position: fixed; left: 26px; right: 26px; bottom: calc(72px + env(safe-area-inset-bottom)); z-index: 39; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; border-radius: 2px; background: var(--sch-ink); color: #fff; font-size: 12.5px; box-shadow: 0 10px 26px rgba(6,44,93,.3); transition: opacity .3s, transform .3s, visibility .3s; }
+.sch-matchbar.is-off { opacity: 0; transform: translateY(10px); visibility: hidden; }
+.sch-matchbar span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sch-matchbar b { color: #9fe0b2; font-weight: 600; }
+.sch-matchbar strong { flex: none; color: var(--orange-bright); font-weight: 600; }
+.sch-toast { bottom: 132px; }
+
+/* ========== Campus Life page (phones) ========== */
+.cl-page { --cl-x: 16px; }
+.cl-sec { padding-top: 100px; scroll-margin-top: 100px; }
+.cl-wrap, .cl-buses { padding-left: 16px; padding-right: 16px; }
+.cl-h2 { font-size: 32px; }
+.cl-hero { grid-template-columns: minmax(0, 1fr); row-gap: 28px; min-height: calc(100svh - 40px); padding: 98px 16px 40px; }
+.cl-hero h1 { font-size: 36px; }
+.cl-hero__cta .cl-btn { flex: 1 1 auto; }
+.cl-bar { top: 58px; display: block; height: auto; padding: 0; }
+.cl-bar .sch-crumbs { display: none; }
+.cl-bar__tabs { overflow-x: auto; scrollbar-width: none; padding: 6px 12px; }
+.cl-bar__tabs::-webkit-scrollbar { display: none; }
+.cl-map { padding: 40px 0 0; }
+.cl-map__card { aspect-ratio: auto; height: 460px; border-radius: 0; }
+.cl-view { width: 100vw; max-width: 100vw; height: 100%; max-height: 100%; margin: 0; border-radius: 0; }
+.cl-view iframe { border-radius: 0; }
+.cl-view__seg { right: 12px; bottom: 62px; } /* sits above the room's tour buttons */
+.cl-view__close { top: 12px; left: 12px; right: auto; bottom: auto; z-index: 2; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; background: rgba(0,0,0,.45); }
+.cl-marquee img { height: 280px; }
+.cl-marquee__track { animation-duration: 48s; }
+.cl-sports__text { flex-direction: column; gap: 28px; padding: 32px 16px 0; }
+.cl-legacy { flex-basis: auto; }
+.cl-split { grid-template-columns: minmax(0, 1fr); row-gap: 28px; }
+.cl-care__panel { grid-column: 1; grid-row: auto; aspect-ratio: 4 / 3; }
+.cl-care__panel--info { aspect-ratio: auto; display: block; padding: 28px 0 92px; }
+.cl-info { padding: 0 20px; }
+.cl-info h3 { font-size: 24px; }
+.cl-360 { height: 44px; padding: 0 14px; font-size: 12px; }
+.cl-list { margin: 20px 0 24px; }
+.cl-clubs__grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 8px; margin: 0 -16px; padding: 0 16px; scrollbar-width: none; }
+.cl-clubs__grid::-webkit-scrollbar { display: none; }
+.cl-club { flex: none; width: 78vw; scroll-snap-align: center; }
+.cl-clubs__empty { flex: 1; }
+.cl-buses__img { aspect-ratio: 16 / 9; }
+.cl-buses__grid { grid-template-columns: minmax(0, 1fr); row-gap: 36px; padding: 28px 0 0; }
+.cl-buses .cl-btn { margin-top: 24px; }
+.cl-route__find { flex-wrap: wrap; }
+.cl-route__find input { flex-basis: 100%; }
+.cl-route__areas { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+.cl-route__areas::-webkit-scrollbar { display: none; }
+.cl-route__areas button { flex: none; }
+.cl-route__head { flex-wrap: wrap; padding: 13px 0 0; }
+.cl-route__head h3 { order: 3; flex-basis: 100%; font-size: 20px; }
+.cl-route__stops { padding: 0; }
+.cl-route__stops span { white-space: normal; height: auto; min-height: 25px; padding: 3px 10px; }
+.cl-route__stops svg { margin: 0 8px; }
+.cl-end { min-height: 800px; margin-top: 100px; padding: 40px 16px 0; background-size: 260% auto; background-position: 8% 0; }
+.cl-end h2 { font-size: 30px; text-shadow: 0 0 14px rgba(236,241,255,.95); }
+.cl-routes { width: 100vw; max-width: 100vw; height: 100%; max-height: 100%; margin: 0; border-radius: 0; }
+.cl-routes__head { padding: 18px 16px 0; }
+.cl-routes__head h2 { font-size: 21px; padding-right: 36px; }
+.cl-routes__close { top: 12px; right: 10px; }
+.cl-routes__find { flex-direction: column; gap: 8px; margin-top: 16px; }
+.cl-routes__count { height: auto; padding: 0; border: 0; font-size: 12px; }
+.cl-routes__list { padding: 0 16px 24px; }
+.cl-route__meta, .cl-route__more { padding: 0; margin-left: 0; margin-right: 0; }
+
+/* Academics, phone */
+.ac-page .cl-hero { grid-template-columns: minmax(0, 1fr); min-height: 100svh; padding-bottom: 40px; }
+.ac-hero h1 { font-size: 34px; }
+.ac-hero .cl-hero__copy { padding-bottom: 0; }
+.ac-programs { padding: 100px 16px 0; scroll-margin-top: 58px; }
+.ac-h2 { font-size: 30px; }
+.ac-pick { margin-left: 0; }
+.ac-menu { width: calc(100vw - 32px); padding: 0 14px; }
+.ac-menu__name { font-size: 20px; }
+.dp-h2 .ac-pick { position: static; }   /* list spans the heading, not the mid-line picker */
+.dp-h2 .ac-menu { right: 0; width: auto; }
+.ac-tools { flex-direction: column; align-items: stretch; gap: 14px; margin-top: 18px; }
+.ac-pills { flex-wrap: nowrap; overflow-x: auto; margin: 0 -16px; padding: 0 16px; scrollbar-width: none; }
+.ac-pills::-webkit-scrollbar { display: none; }
+.ac-pills button { flex: none; }
+.ac-search { flex: none; height: 40px; }
+.ac-search input { font-size: 16px; }
+.ac-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.ac-card__media { height: 230px; }
+.ac-end__cta .cl-btn { flex: 1 1 auto; }
+.cl-end { background-size: 100% 140px, 260% auto; background-position: 0 0, 8% 0; }
+
+/* Department page, phone */
+.dp-hero p { max-width: none; }
+.dp-sec { padding: 100px 16px 0; scroll-margin-top: 58px; }
+.dp-h2 { font-size: 30px; }
+#programmes .dp-h2 { padding-left: 0; }
+.dp-list { margin-top: 20px; }
+.dp-row__head { flex-wrap: wrap; align-items: flex-start; gap: 8px 12px; padding: 16px 0; }
+.dp-badge { margin-top: 1px; }
+.dp-row__text { flex-basis: calc(100% - 52px); }
+.dp-chip { margin-left: 52px; }
+.dp-more { margin-left: auto; min-height: 26px; }
+.dp-table { margin-top: 20px; }
+.dp-table table { min-width: 620px; font-size: 13px; }
+.dp-table .dp-note { font-size: 12.5px; }
+.dp-table.dw-fee table { font-size: 12.5px; }
+.dw-fee th, .dw-fee td { padding: 8px 8px; }
+.dw-fee thead th { font-size: 11.5px; }
+.dw-fee col:nth-child(2) { width: 35%; }
+.dw-fee col:nth-child(3) { width: 27%; }
+.dw-fee .dp-sub { font-size: 11px; }
+.ac-page .dp-table .dp-note { font-size: 14.5px; }
+.ac-page .dw-fee .dp-sub { font-size: 13px; }
+/* Leave a strip of dimmed page to tap, since the drawer has no close button */
+.dw { width: calc(100vw - 40px); }
+.dw__head { height: 170px; padding: 0 16px 18px; }
+.dw__head h2 { font-size: 24px; }
+.dw__close { top: 12px; right: 12px; }
+.dw__tabs { grid-template-columns: 1.4fr 1fr 1fr; margin: 16px 16px 0; }
+.dw__tabs button { padding: 0 2px; font-size: 12px; white-space: nowrap; }
+.dw__body { padding: 16px; }
+.dw__foot { padding: 12px 16px calc(16px + env(safe-area-inset-bottom)); border-top: 1px solid #e8eff8; }
+.dw__btn { flex: 1; }

@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campus Life | SNU Chennai</title>
+<meta name="description" content="Hostels, sports, clubs, health care and AC buses across Chennai: see what life is like on the SNU Chennai campus.">
+<link rel="preload" href="fonts/dmserif-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/cl/fountain.webp" as="image">
+<link rel="stylesheet" href="css/base.css">
+<!-- One page for every screen: desktop and mobile layouts switch at 768px -->
+<link rel="stylesheet" href="css/desktop.css" media="(min-width: 768px)">
+<link rel="stylesheet" href="css/mobile.css" media="(max-width: 767px)">
+</head>
+<body class="cl-page">
+<script>
+  // body.is-mobile mirrors the mobile breakpoint; styles and scripts key off it.
+  (function () {
+    var mq = matchMedia("(max-width: 767px)");
+    function sync() { document.body.classList.toggle("is-mobile", mq.matches); }
+    sync();
+    mq.addEventListener("change", sync);
+  })();
+</script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-chev-l" viewBox="0 0 14 14" fill="none"><path d="M8.75 10.5L5.25 7L8.75 3.5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="black" stroke-opacity="0.3"/></symbol>
+  <symbol id="i-chev-r" viewBox="0 0 14 14" fill="none"><path d="M5.25 10.5L8.75 7L5.25 3.5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="black"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 14 14" fill="none"><path d="M2.33325 2.91675H11.6666M2.33325 7.00008H11.6666M2.33325 11.0834H11.6666" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/></symbol>
+  <symbol id="i-arrow-r" viewBox="0 0 24 24"><path d="M5 12h14m-6-6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-chev-d" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-car-prev" viewBox="0 0 24 32" fill="none"><path d="M14 10L8 16L14 22" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></symbol>
+  <symbol id="i-car-next" viewBox="0 0 24 32" fill="none"><path d="M10 10L16 16L10 22" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></symbol>
+  <symbol id="i-north" viewBox="0 0 14 14" fill="none"><path d="M3.5 11.6668V2.47933C3.50001 2.4483 3.50992 2.41808 3.52828 2.39307C3.54665 2.36806 3.57251 2.34956 3.60211 2.34026C3.63171 2.33096 3.66351 2.33134 3.69288 2.34134C3.72225 2.35135 3.74766 2.37047 3.76542 2.39591L10.2346 11.6044C10.2524 11.6299 10.2778 11.649 10.3073 11.659C10.3367 11.669 10.3685 11.6694 10.3982 11.66C10.4278 11.6506 10.4537 11.632 10.472 11.6069C10.4903 11.5818 10.5001 11.5515 10.5 11.5204V2.3335" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 14 14" fill="none"><path d="M2.91675 6.99984H11.0834M7.00008 2.9165V11.0832" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 14 14" fill="none"><path d="M2.91675 7H11.0834" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-download" viewBox="0 0 20 20" fill="none"><path d="M10.0001 14.1667V2.5M15.0001 9.16667L10.0001 14.1667L5.00008 9.16667M15.8334 17.5H4.16675" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/></symbol>
+  <symbol id="i-search" viewBox="0 0 14 14" fill="none"><path d="M12.25 12.25L9.71833 9.71833M11.0833 6.41667C11.0833 8.994 8.994 11.0833 6.41667 11.0833C3.83934 11.0833 1.75 8.994 1.75 6.41667C1.75 3.83934 3.83934 1.75 6.41667 1.75C8.994 1.75 11.0833 3.83934 11.0833 6.41667Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#454B51"/></symbol>
+  <symbol id="i-bot" viewBox="0 0 20 20" fill="none"><path d="M14.5328 4.00512H14.0331V2.91323C14.7215 2.66996 15.1347 1.96577 15.0111 1.24602C14.8875 0.526084 14.2635 0 13.5332 0C12.8028 0 12.1788 0.526084 12.0552 1.24602C11.9317 1.96577 12.3448 2.66996 13.0332 2.91323V4.00512H7.03509V2.91323C7.72372 2.66996 8.13668 1.96577 8.0133 1.24602C7.88975 0.526084 7.26573 0 6.53536 0C5.805 0 5.1808 0.526084 5.05742 1.24602C4.93387 1.96577 5.34682 2.66996 6.03546 2.91323V4.00512H5.53555C4.15591 4.00658 3.03784 5.12465 3.03638 6.50429V15.0016C3.03784 16.3814 4.15591 17.4995 5.53555 17.501H7.03509V19.5002C7.03527 19.682 7.13393 19.8493 7.29282 19.9374C7.45171 20.0254 7.64592 20.0203 7.79987 19.924L11.6772 17.501H14.5328C15.9126 17.4997 17.0309 16.3814 17.0321 15.0016V6.50429C17.0309 5.12465 15.9126 4.0064 14.5328 4.00512ZM7.535 7.0042C8.36274 7.00511 9.03362 7.67599 9.03454 8.50374C9.03454 8.77978 8.81085 9.00346 8.53463 9.00346C8.25859 9.00346 8.0349 8.77978 8.0349 8.50374C8.0349 8.2277 7.81103 8.00383 7.535 8.00383C7.25896 8.00383 7.03509 8.2277 7.03509 8.50374C7.03509 8.77978 6.8114 9.00346 6.53536 9.00346C6.25933 9.00346 6.03546 8.77978 6.03546 8.50374C6.03637 7.67599 6.70725 7.00511 7.535 7.0042ZM13.7567 13.1995C12.5934 13.7481 11.3203 14.0247 10.0342 14.0078C8.74806 14.0247 7.47514 13.7483 6.31168 13.1995C6.06474 13.0761 5.9648 12.7757 6.08817 12.5288C6.21173 12.2819 6.51193 12.1817 6.75887 12.3053C8.62597 13.2385 11.4429 13.2385 13.3097 12.3053C13.5566 12.1817 13.8568 12.2819 13.9803 12.5288C14.1037 12.7757 14.0036 13.0761 13.7567 13.1995ZM13.5332 9.00346C13.4006 9.00365 13.2734 8.95093 13.1797 8.85721C13.086 8.76348 13.0332 8.63627 13.0332 8.50374C13.0332 8.2277 12.8096 8.00383 12.5335 8.00383C12.2575 8.00383 12.0336 8.2277 12.0336 8.50374C12.0336 8.77978 11.8099 9.00346 11.5337 9.00346C11.2577 9.00346 11.034 8.77978 11.034 8.50374C11.034 7.67544 11.7052 7.0042 12.5335 7.0042C13.3616 7.0042 14.0331 7.67544 14.0331 8.50374C14.0331 8.63627 13.9805 8.76348 13.8866 8.85721C13.7929 8.95093 13.6657 9.00365 13.5332 9.00346Z" fill="#172C46"/> <path d="M18.5316 8.00391H18.0317V13.0024H18.5316C19.3594 13.0015 20.0303 12.3306 20.0312 11.5029V9.50345C20.0303 8.6757 19.3594 8.00482 18.5316 8.00391Z" fill="#172C46"/> <path d="M0.0373535 9.50345V11.5029C0.0382688 12.3306 0.709144 13.0015 1.53689 13.0024H2.0368V8.00391H1.53689C0.709144 8.00482 0.0382688 8.6757 0.0373535 9.50345Z" fill="#172C46"/></symbol>
+  <symbol id="i-arrow-ne" viewBox="0 0 24 24" fill="none"><path d="M17 17V7H7M17 7L7 17" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></symbol>
+  <symbol id="i-arrow-circle" viewBox="0 0 15 15" fill="none"><path d="M7.5 4.7L10.3 7.5L7.5 10.3M10.3 7.5H4.7M14.5 7.5C14.5 11.366 11.366 14.5 7.5 14.5C3.63401 14.5 0.5 11.366 0.5 7.5C0.5 3.63401 3.63401 0.5 7.5 0.5C11.366 0.5 14.5 3.63401 14.5 7.5Z" stroke-linecap="round" stroke-linejoin="round" stroke="#FF8A00"/></symbol>
+  <symbol id="i-trophy" viewBox="0 0 12 12" fill="none"><path d="M5 7.33V8.5C5 8.63261 4.94732 8.75979 4.85355 8.85355C4.75979 8.94732 4.63261 9 4.5 9C4.23478 9 3.98043 9.10536 3.79289 9.29289C3.60536 9.48043 3.5 9.73478 3.5 10V11M7 7.33V8.5C7 8.63261 7.05268 8.75979 7.14645 8.85355C7.24022 8.94732 7.36739 9 7.5 9C7.76522 9 8.01957 9.10536 8.20711 9.29289C8.39464 9.48043 8.5 9.73478 8.5 10V11M8.958 5H9.75C10.0815 5 10.3995 4.8683 10.6339 4.63388C10.8683 4.39946 11 4.08152 11 3.75V2.5C11 2.36739 10.9473 2.24022 10.8536 2.14645C10.7598 2.05268 10.6326 2 10.5 2H9M2 11H10M3.042 5H2.25C1.91848 5 1.60054 4.8683 1.36612 4.63388C1.1317 4.39946 1 4.08152 1 3.75V2.5C1 2.36739 1.05268 2.24022 1.14645 2.14645C1.24021 2.05268 1.36739 2 1.5 2H3M3 4.5C3 5.29565 3.31607 6.05871 3.87868 6.62132C4.44129 7.18393 5.20435 7.5 6 7.5C6.79565 7.5 7.55871 7.18393 8.12132 6.62132C8.68393 6.05871 9 5.29565 9 4.5V1.5C9 1.36739 8.94732 1.24021 8.85355 1.14645C8.75979 1.05268 8.63261 1 8.5 1H3.5C3.36739 1 3.24022 1.05268 3.14645 1.14645C3.05268 1.24021 3 1.36739 3 1.5V4.5Z" stroke-linecap="round" stroke-linejoin="round" stroke="#235FAD"/></symbol>
+  <symbol id="i-people" viewBox="0 0 12 12" fill="none"><path d="M8.5 10.5V10C8.5 9.73478 8.39464 9.48043 8.20711 9.29289C8.01957 9.10535 7.76522 9 7.5 9H4.5C4.23478 9 3.98043 9.10535 3.79289 9.29289C3.60536 9.48043 3.5 9.73478 3.5 10V10.5M9.5 5H10C10.2652 5 10.5196 5.10536 10.7071 5.29289C10.8946 5.48043 11 5.73478 11 6V6.5M2.5 5H2C1.73478 5 1.48043 5.10536 1.29289 5.29289C1.10536 5.48043 1 5.73478 1 6V6.5M7.5 5.5C7.5 6.32843 6.82843 7 6 7C5.17157 7 4.5 6.32843 4.5 5.5C4.5 4.67157 5.17157 4 6 4C6.82843 4 7.5 4.67157 7.5 5.5ZM10 2C10 2.55228 9.55229 3 9 3C8.44772 3 8 2.55228 8 2C8 1.44772 8.44772 1 9 1C9.55229 1 10 1.44772 10 2ZM4 2C4 2.55228 3.55229 3 3 3C2.44772 3 2 2.55228 2 2C2 1.44772 2.44772 1 3 1C3.55229 1 4 1.44772 4 2Z" stroke-linecap="round" stroke-linejoin="round" stroke="#235FAD"/></symbol>
+  <symbol id="i-scale" viewBox="0 0 12 12" fill="none"><path d="M6 1.5V10.5M9.5 4L11 8C10.5673 8.32456 10.0409 8.5 9.5 8.5C8.95907 8.5 8.43274 8.32456 8 8L9.5 4ZM9.5 4V3.5M1.5 3.5H2C3.3952 3.5 4.76894 3.15656 6 2.5C7.23106 3.15656 8.6048 3.5 10 3.5H10.5M2.5 4L4 8C3.56726 8.32456 3.04093 8.5 2.5 8.5C1.95907 8.5 1.43274 8.32456 1 8L2.5 4ZM2.5 4V3.5M3.5 10.5H8.5" stroke-linecap="round" stroke-linejoin="round" stroke="#235FAD"/></symbol>
+  <symbol id="i-briefcase" viewBox="0 0 12 12" fill="none"><path d="M6 5.5H6.005M8 2.5V1.5C8 1.23478 7.89464 0.98043 7.70711 0.792893C7.51957 0.605357 7.26522 0.5 7 0.5H5C4.73478 0.5 4.48043 0.605357 4.29289 0.792893C4.10536 0.98043 4 1.23478 4 1.5V2.5M11 6C9.5164 6.97949 7.77777 7.50165 6 7.50165C4.22223 7.50165 2.4836 6.97949 1 6M2 2.5H10C10.5523 2.5 11 2.94772 11 3.5V8.5C11 9.05228 10.5523 9.5 10 9.5H2C1.44772 9.5 1 9.05228 1 8.5V3.5C1 2.94772 1.44772 2.5 2 2.5Z" stroke-linecap="round" stroke-linejoin="round" stroke="#235FAD"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="10" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3h3.5l1.8 4.6-2.4 1.6a11 11 0 006 6l1.6-2.4L20 14.6V18a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3.5 6l8.5 7 8.5-7" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-fb" viewBox="0 0 24 24"><path fill="currentColor" d="M13.5 21v-7.5H16l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4A20 20 0 0014.3 4C12 4 10.5 5.4 10.5 8v2.5H8v3h2.5V21z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><circle cx="12" cy="12" r="4"/></g><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></symbol>
+  <symbol id="i-yt" viewBox="0 0 24 24"><path fill="currentColor" d="M21.6 7.2a2.5 2.5 0 00-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 002.4 7.2 26 26 0 002 12a26 26 0 00.4 4.8 2.5 2.5 0 001.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 001.8-1.8A26 26 0 0022 12a26 26 0 00-.4-4.8zM10 15V9l5.2 3z"/></symbol>
+  <symbol id="i-in" viewBox="0 0 24 24"><path fill="currentColor" d="M4 3h16a1 1 0 011 1v16a1 1 0 01-1 1H4a1 1 0 01-1-1V4a1 1 0 011-1zm2.5 7v8h2.6v-8zm1.3-4a1.5 1.5 0 100 3 1.5 1.5 0 000-3zM11 10v8h2.6v-4.2c0-1.1.4-1.9 1.5-1.9s1.4.9 1.4 2V18h2.6v-4.7c0-2.4-1.3-3.5-3-3.5-1.4 0-2 .7-2.5 1.3V10z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path fill="currentColor" d="M17.8 3h3l-6.6 7.6L22 21h-6.1l-4.8-6.2L5.6 21h-3l7.1-8.1L2.2 3h6.2l4.3 5.7zm-1 16.2h1.7L7.3 4.7H5.5z"/></symbol>
+  <symbol id="i-person-ellipse" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5.83V10.06M10 5.83C8.28 5.83 6.67 9.17 6.67 9.17M10 5.83C11.72 5.83 13.33 9.17 13.33 9.17M10 10.06C10.83 11.4 11.36 12.88 11.59 14.43L11.67 15M10 10.06C9.18 11.4 8.64 12.88 8.41 14.43L8.33 15M5.36 12.23C3.13 12.83 1.67 13.85 1.67 15C1.67 16.84 5.4 18.33 10 18.33C14.6 18.33 18.33 16.84 18.33 15C18.33 13.85 16.87 12.83 14.64 12.23"/><circle cx="10" cy="2.5" r=".83" fill="currentColor"/></symbol>
+  <symbol id="i-play" viewBox="0 0 14 14" fill="none"><path d="M2.92 2.92C2.92 2.02 3.89 1.46 4.67 1.91L11.67 5.99C12.44 6.44 12.44 7.56 11.67 8.01L4.67 12.09C3.89 12.54 2.92 11.98 2.92 11.08Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  <symbol id="i-move-right" viewBox="0 0 14 14" fill="none"><path d="M10.5 9.33L12.83 7L10.5 4.67M12.83 7H1.17" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-next-stop" viewBox="0 0 9 12" fill="none"><path d="M1 6H8M5 9L8 6L5 3" stroke="#142A4D" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-arrow-from-line" viewBox="0 0 14 14" fill="none"><path d="M1.75 2.92V11.08M12.25 7H4.08M8.75 3.5L12.25 7L8.75 10.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+
+<header class="site-header">
+  <div class="wrap">
+    <div class="site-header__bar">
+      <div class="ticker" data-ticker>
+        <button class="ticker__arrow" data-ticker-prev aria-label="Previous announcement"><svg width="14" height="14"><use href="#i-chev-l"/></svg></button>
+        <img class="ticker__badge" src="img/new-badge.gif" width="480" height="480" alt="New">
+        <div>
+          <div class="ticker__viewport" aria-live="polite">
+            <a href="home.html#programs" class="ticker__slide is-active">Effective AY 2027-28, SNU Chennai is offering a <b>4-Year course in B.S. (Hons) Economics and Data Science</b></a>
+            <a href="home.html#programs" class="ticker__slide">Admissions open for AY 2027-28 across all Schools. <b>Apply now for undergraduate programs</b></a>
+            <a href="map-3d.html" class="ticker__slide">Plan your visit to SNU Chennai. <b>Book a guided campus tour</b></a>
+          </div>
+          <div class="ticker__dots" data-ticker-dots></div>
+        </div>
+        <button class="ticker__arrow ticker__arrow--next" data-ticker-next aria-label="Next announcement"><svg width="14" height="14"><use href="#i-chev-r"/></svg></button>
+      </div>
+
+      <a href="home.html" class="logo" aria-label="Shiv Nadar University Chennai home">
+        <img src="img/logo.png" width="590" height="165" alt="Shiv Nadar University Chennai">
+      </a>
+
+      <nav class="site-header__nav" aria-label="Utility">
+        <a href="campus-life.html" aria-current="page">Campus Life</a>
+        <a href="scholarships.html">Scholarship</a>
+        <a href="#foot-q" class="sch-hsearch" data-focus-search aria-label="Search the site"><svg width="14" height="14"><use href="#i-search"/></svg></a>
+        <button class="btn btn--blue menu-btn" data-menu-open aria-controls="site-menu" aria-expanded="false"><svg width="14" height="14"><use href="#i-menu"/></svg>Menu</button>
+      </nav>
+    </div>
+  </div>
+</header>
+
+
+<main class="cl" id="top">
+<!-- ========== 1. Intro ========== -->
+<section class="cl-hero" aria-labelledby="cl-title">
+  <div class="cl-hero__copy">
+    <nav class="sch-crumbs" aria-label="Breadcrumb"><a href="home.html">Home</a> / <a href="campus-life.html" aria-current="page">Campus Life</a></nav>
+    <h1 id="cl-title">Explore life at SNU, beyond the classrooms.</h1>
+    <p>Discover comfortable hostel spaces, exciting sports facilities, healthcare support, vibrant student clubs, and everything that makes campus life a complete experience.</p>
+    <div class="cl-hero__cta">
+      <span class="btn btn--orange cl-btn"><svg width="16" height="16" aria-hidden="true"><use href="#i-person-ellipse"/></svg>Virtual Campus</span>
+      <span class="btn cl-btn cl-btn--line"><svg width="14" height="14" aria-hidden="true"><use href="#i-play"/></svg>Watch 2 min campus walk</span>
+    </div>
+  </div>
+  <img class="cl-hero__img" src="img/cl/fountain.webp" width="877" height="584" alt="The fountain under the bougainvillea pergola on campus" fetchpriority="high">
+</section>
+
+<!-- Section bar: sticks under the header and tracks the section in view -->
+<div class="cl-bar" data-clbar>
+  <nav class="sch-crumbs" aria-label="Breadcrumb"><a href="home.html">Home</a> / <a href="#top" aria-current="page">Campus Life</a></nav>
+  <nav class="cl-bar__tabs" aria-label="On this page">
+    <span class="cl-bar__pill" aria-hidden="true"></span>
+    <a href="#virtual-campus" class="is-active" aria-current="true">Virtual Campus</a>
+    <a href="#sports">Sports</a>
+    <a href="#hostel">Hostel &amp; Care</a>
+    <a href="#clubs">Clubs &amp; NSS</a>
+    <a href="#buses">AC Buses</a>
+  </nav>
+</div>
+
+<!-- ========== 2. Virtual campus map ========== -->
+<section class="cl-sec cl-map" id="virtual-campus" aria-label="Virtual campus map">
+  <div class="cl-map__card">
+    <iframe src="map-3d.html?embed=map" title="Interactive 3D campus map" loading="lazy" allow="fullscreen"></iframe>
+  </div>
+</section>
+
+<!-- ========== 3. Sports ========== -->
+<section class="cl-sec cl-sports" id="sports" aria-labelledby="cl-sports-title">
+  <div class="cl-marquee" role="region" aria-label="Sports facilities photos">
+    <div class="cl-marquee__track">
+      <div class="cl-marquee__set">
+      <img src="img/cl/sport-volleyball.webp" width="850" height="494" alt="Students playing volleyball on the outdoor court" loading="lazy">
+      <img src="img/cl/sport-basketball.webp" width="850" height="494" alt="A basketball game in the indoor arena" loading="lazy">
+      <img src="img/cl/sport-tabletennis.webp" width="850" height="494" alt="A student playing table tennis in the indoor hall" loading="lazy">
+      </div>
+      <div class="cl-marquee__set" aria-hidden="true">
+      <img src="img/cl/sport-volleyball.webp" width="850" height="494" alt="" loading="lazy">
+      <img src="img/cl/sport-basketball.webp" width="850" height="494" alt="" loading="lazy">
+      <img src="img/cl/sport-tabletennis.webp" width="850" height="494" alt="" loading="lazy">
+      </div>
+      <div class="cl-marquee__set" aria-hidden="true">
+      <img src="img/cl/sport-volleyball.webp" width="850" height="494" alt="" loading="lazy">
+      <img src="img/cl/sport-basketball.webp" width="850" height="494" alt="" loading="lazy">
+      <img src="img/cl/sport-tabletennis.webp" width="850" height="494" alt="" loading="lazy">
+      </div>
+    </div>
+  </div>
+  <div class="cl-sports__text">
+    <div>
+      <h2 id="cl-sports-title" class="cl-h2">Championship Grounds &amp; Daily Play</h2>
+      <p class="cl-lead">International-grade indoor and outdoor facilities where varsity athletes train alongside first-time players every evening.</p>
+      <a href="scholarships.html#sports" class="cl-golink">View Sports Scholarship <svg width="16" height="16" aria-hidden="true"><use href="#i-arrow-r"/></svg></a>
+    </div>
+    <aside class="cl-legacy">
+      <h3>A Legacy of Champions</h3>
+      <p>Our shared campus ecosystem has nurtured Arjuna Awardees <b>R. Ashwin</b> and <b>Anaka Alankamony</b>, backed by dedicated full-time coaches.</p>
+    </aside>
+  </div>
+</section>
+
+<!-- ========== 4. Hostel & care ========== -->
+<section class="cl-sec cl-wrap cl-split cl-care" id="hostel" aria-labelledby="cl-care-title">
+  <div class="cl-side">
+    <h2 id="cl-care-title" class="cl-h2">Home Away <br>From Home</h2>
+    <p class="cl-lead">Safe, comfortable living spaces, nourishing meals, and round-the-clock medical support designed so students thrive and parents rest easy.</p>
+    <div class="cl-list" role="tablist" aria-label="Living on campus" data-care-tabs>
+      <button type="button" role="tab" id="ct-hostel" aria-controls="cp-hostel" aria-selected="true">Hostel <svg width="14" height="14"><use href="#i-move-right"/></svg></button>
+      <button type="button" role="tab" id="ct-food" aria-controls="cp-food" aria-selected="false" tabindex="-1">Food court &amp; Dining <svg width="14" height="14"><use href="#i-move-right"/></svg></button>
+      <button type="button" role="tab" id="ct-health" aria-controls="cp-health" aria-selected="false" tabindex="-1">Health &amp; Accessibility <svg width="14" height="14"><use href="#i-move-right"/></svg></button>
+    </div>
+    <button type="button" class="btn btn--orange cl-btn" data-fee-open="hostel" aria-haspopup="dialog">Hostel fee structure</button>
+  </div>
+
+  <div class="cl-care__panel" id="cp-hostel" role="tabpanel" aria-labelledby="ct-hostel">
+    <img src="img/cl/hostel-3d.webp" width="1200" height="653" alt="3D model of a boys hostel room: two beds, study desks and wardrobes" loading="lazy" data-hostel-img>
+    <div class="cl-seg" role="group" aria-label="Choose a hostel" data-hostel>
+      <button type="button" aria-pressed="true" data-hostel-pick="boys">Boys Hostel</button>
+      <button type="button" aria-pressed="false" data-hostel-pick="girls">Girls Hostel</button>
+    </div>
+    <a href="map-3d.html#hostel-room-3d" class="cl-360" data-view-open="room"><svg width="20" height="20"><use href="#i-person-ellipse"/></svg><span data-hostel-label>360° view of hostel</span></a>
+  </div>
+  <div class="cl-care__panel" id="cp-food" role="tabpanel" aria-labelledby="ct-food" hidden>
+    <img src="img/cl/canteen-3d.webp" width="1100" height="598" alt="3D model of the campus canteen, with long tables under a high steel roof" loading="lazy">
+    <a href="map-3d.html#canteen-360-viewer" class="cl-360" data-view-open="canteen"><svg width="20" height="20"><use href="#i-person-ellipse"/></svg>360° view of the canteen</a>
+  </div>
+  <div class="cl-care__panel" id="cp-health" role="tabpanel" aria-labelledby="ct-health" hidden>
+    <div class="cl-slides" data-slides aria-roledescription="carousel" aria-label="Health and accessibility photos">
+      <img src="img/cl/health-treadmill.webp" width="720" height="481" alt="Students running on treadmills in the campus gym" loading="lazy" class="is-on">
+      <img src="img/cl/health-gym-team.webp" width="976" height="651" alt="Students and staff together in the fitness centre" loading="lazy">
+      <img src="img/cl/health-gym-pullup.webp" width="976" height="651" alt="A student training on a pull-up machine" loading="lazy">
+      <img src="img/cl/health-ramp.webp" width="976" height="568" alt="A ramp with steel handrails at a building entrance" loading="lazy">
+      <img src="img/cl/health-restroom.webp" width="976" height="568" alt="An accessible restroom marked with a wheelchair sign" loading="lazy">
+      <div class="cl-slides__dots" data-slides-dots><button type="button" aria-label="Photo 1 of 5" aria-current="true"></button><button type="button" aria-label="Photo 2 of 5"></button><button type="button" aria-label="Photo 3 of 5"></button><button type="button" aria-label="Photo 4 of 5"></button><button type="button" aria-label="Photo 5 of 5"></button></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 5. Clubs ========== -->
+<section class="cl-sec cl-wrap cl-split cl-clubs" id="clubs" aria-labelledby="cl-clubs-title">
+  <div class="cl-side">
+    <h2 id="cl-clubs-title" class="cl-h2">Clubs &amp; <br>Student Societies</h2>
+    <p class="cl-lead">Explore 20+ student-run communities—from robotics and music to entrepreneurship and NSS. Filter by passion and click any story to see how students spend their evenings.</p>
+    <div class="cl-list" role="group" aria-label="Filter clubs" data-club-filters>
+      <button type="button" aria-pressed="true" data-club-filter="all">All Highlights <svg width="14" height="14"><use href="#i-move-right"/></svg></button>
+      <button type="button" aria-pressed="false" data-club-filter="tech">Tech &amp; AI <svg width="14" height="14"><use href="#i-move-right"/></svg></button>
+      <button type="button" aria-pressed="false" data-club-filter="arts">Arts &amp; Music <svg width="14" height="14"><use href="#i-move-right"/></svg></button>
+      <button type="button" aria-pressed="false" data-club-filter="ent">Entrepreneurship <svg width="14" height="14"><use href="#i-move-right"/></svg></button>
+      <button type="button" aria-pressed="false" data-club-filter="nss">Social Impact (NSS) <svg width="14" height="14"><use href="#i-move-right"/></svg></button>
+      <button type="button" aria-pressed="false" data-club-filter="debate">Debate &amp; Lit <svg width="14" height="14"><use href="#i-move-right"/></svg></button>
+    </div>
+  </div>
+  <div class="cl-clubs__grid" data-clubs aria-live="polite">
+    <button type="button" class="cl-club" data-club="tech" aria-expanded="false"><img src="img/cl/club-coding.webp" width="324" height="290" alt="" loading="lazy"><span class="cl-tag">Tech &amp; AI</span><strong>SNUC Coding &amp; AI Collective</strong><span class="cl-club__more">24-hour hackathons, open-source sprints, and peer mentorship for every branch.</span></button>
+    <button type="button" class="cl-club" data-club="tech" aria-expanded="false"><img src="img/cl/club-robotics.webp" width="324" height="290" alt="" loading="lazy"><span class="cl-tag">Tech &amp; AI</span><strong>Robotics &amp; Makerspace Guild</strong><span class="cl-club__more">Autonomous rovers, drones, and hardware tinkering in our open project labs.</span></button>
+    <button type="button" class="cl-club" data-club="arts" aria-expanded="false"><img src="img/cl/club-music.webp" width="324" height="290" alt="" loading="lazy"><span class="cl-tag">Arts &amp; Music</span><strong>Rhythm &amp; Acoustics Society</strong><span class="cl-club__more">Carnatic fusion, indie bands, and sunset acoustic sessions on the main lawn.</span></button>
+    <button type="button" class="cl-club" data-club="arts" aria-expanded="false"><img src="img/cl/club-dance.webp" width="324" height="290" alt="" loading="lazy"><span class="cl-tag">Arts &amp; Music</span><strong>Performing Arts &amp; Dance</strong><span class="cl-club__more">Classical, contemporary, and street choreography lighting up campus stages.</span></button>
+    <button type="button" class="cl-club" data-club="tech" aria-expanded="false"><img src="img/cl/club-coding.webp" width="324" height="290" alt="" loading="lazy"><span class="cl-tag">Tech &amp; AI</span><strong>SNUC Coding &amp; AI Collective</strong><span class="cl-club__more">24-hour hackathons, open-source sprints, and peer mentorship for every branch.</span></button>
+    <button type="button" class="cl-club" data-club="tech" aria-expanded="false"><img src="img/cl/club-makerspace.webp" width="324" height="290" alt="" loading="lazy"><span class="cl-tag">Tech &amp; AI</span><strong>Robotics &amp; Makerspace Guild</strong><span class="cl-club__more">Autonomous rovers, drones, and hardware tinkering in our open project labs.</span></button>
+    <button type="button" class="cl-club cl-club--plain" data-club="ent" data-only aria-expanded="false" hidden><span class="cl-tag">Entrepreneurship</span><strong>SNUC Founders &amp; E-Cell</strong><span class="cl-club__more">Pitch startup ideas, meet Chennai founders, and turn dorm prototypes into ventures.</span></button>
+    <button type="button" class="cl-club cl-club--plain" data-club="nss" data-only aria-expanded="false" hidden><span class="cl-tag">Social Impact (NSS)</span><strong>National Service Scheme (NSS)</strong><span class="cl-club__more">Weekend village teaching, coastal cleanups, and community health initiatives.</span></button>
+    <button type="button" class="cl-club cl-club--plain" data-club="debate" data-only aria-expanded="false" hidden><span class="cl-tag">Debate &amp; Lit</span><strong>Debate, MUN &amp; Literary Guild</strong><span class="cl-club__more">Parliamentary debates, poetry evenings, and Model UN conferences.</span></button>
+  </div>
+</section>
+
+<!-- ========== 6. AC buses ========== -->
+<section class="cl-sec cl-wrap cl-buses" id="buses" aria-labelledby="cl-bus-title">
+  <img class="cl-buses__img" src="img/cl/bus.webp" width="1320" height="315" alt="Students walking past an SNU Chennai bus at the campus gate" loading="lazy">
+  <div class="cl-buses__grid">
+    <div class="cl-side">
+      <h2 id="cl-bus-title" class="cl-h2">Air-Conditioned <br>Buses Across Chennai</h2>
+      <p class="cl-lead">Day scholars travel comfortably from every major Chennai neighborhood straight to Kalavakkam, with morning pickups and flexible evening returns.</p>
+      <button type="button" class="btn btn--orange cl-btn" data-fee-open="bus" aria-haspopup="dialog">Bus fee structure</button>
+    </div>
+    <div class="cl-route">
+      <form class="cl-route__find" data-route-form role="search">
+        <label class="sr-only" for="cl-area">Check your Chennai area</label>
+        <input id="cl-area" type="search" value="Adyar" placeholder="Type your area, a stop or a route number" autocomplete="off" data-route-input>
+        <button type="button" class="cl-route__all" data-routes-open="">View All Bus Routes</button>
+      </form>
+      <div class="cl-route__areas" role="group" aria-label="Pick an area" data-route-areas></div>
+      <div class="cl-route__card" aria-live="polite" data-route-card></div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 7. Programs ========== -->
+<section class="cl-end" aria-labelledby="cl-end-title">
+  <div class="cl-end__copy">
+    <h2 id="cl-end-title">See what happens inside the classrooms &amp; labs.</h2>
+    <p>Compare degrees, specializations, faculty mentorship, and research centres across Engineering, Commerce, Economics &amp; Data Science, and Law.</p>
+    <a href="home.html#programs" class="btn btn--orange cl-btn">View All Programs <svg width="14" height="14"><use href="#i-arrow-from-line"/></svg></a>
+  </div>
+</section>
+</main>
+
+
+<div class="dock" id="apply" data-dock>
+  <a class="icon-btn dock__dl" aria-label="Download brochure"><svg width="20" height="20"><use href="#i-download"/></svg></a>
+  <a href="https://www.snuchennai.edu.in/admissions/" class="btn btn--orange" target="_blank" rel="noopener">Apply Now</a>
+  <button class="icon-btn dock__bot" aria-label="Chat with our assistant"><svg width="20" height="20"><use href="#i-bot"/></svg></button>
+</div>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <a href="home.html" class="logo logo--white" aria-label="Shiv Nadar University Chennai home"><img src="img/logo-white.png" width="590" height="165" alt="Shiv Nadar University Chennai"></a>
+      <div class="footer__tools">
+        <div class="footer__social">
+          <a href="#" aria-label="Facebook"><svg><use href="#i-fb"/></svg></a>
+          <a href="#" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a>
+          <a href="#" aria-label="YouTube"><svg><use href="#i-yt"/></svg></a>
+          <a href="#" aria-label="LinkedIn"><svg><use href="#i-in"/></svg></a>
+          <a href="#" aria-label="X"><svg><use href="#i-x"/></svg></a>
+        </div>
+        <form class="search-pill" role="search" data-search>
+          <svg width="14" height="14"><use href="#i-search"/></svg>
+          <label class="sr-only" for="foot-q">Search programs</label>
+          <input id="foot-q" type="search" name="q" placeholder="Search “Programs”" autocomplete="off">
+        </form>
+      </div>
+    </div>
+
+    <div class="footer__main">
+      <address class="footer__contact" style="font-style:normal">
+        <div><svg class="footer__icon" width="22" height="22"><use href="#i-pin"/></svg>Shiv Nadar University Chennai, Rajiv Gandhi<br>Salai (OMR), Kalavakkam - 603 110,<br>Chengalpattu (Dt), Tamil Nadu, India.</div>
+        <div><svg class="footer__icon" width="22" height="22"><use href="#i-phone"/></svg><a href="tel:04435119300">044 - 3511 9300</a> <span class="sep">|</span> <a href="tel:04427461700">044 - 2746 1700</a> <span class="sep">|</span> <a href="tel:9043567057">9043567057</a> <span class="sep">|</span> <a href="tel:18002081199">1800 208 1199</a></div>
+        <div><svg class="footer__icon" width="22" height="22"><use href="#i-mail"/></svg><a href="mailto:info@snuchennai.edu.in">info@snuchennai.edu.in</a><br><a href="mailto:admissions@snuchennai.edu.in">admissions@snuchennai.edu.in</a></div>
+      </address>
+
+      <div class="footer__links">
+        <nav aria-label="Explore">
+          <h4>EXPLORE</h4>
+          <ul>
+            <li><a href="#">Home</a></li><li><a href="#">About Us</a></li><li><a href="#">Admissions</a></li><li><a href="#">Academics</a></li><li><a href="#">Placements</a></li><li><a href="#">Campus Life</a></li><li><a href="#">Student Counselling</a></li><li><a href="#">Faculty</a></li><li><a href="#">News</a></li><li><a href="#">UGC's Handbook on Cyber Hygiene</a></li><li><a href="#">Events</a></li><li><a href="#">Careers</a></li><li><a href="#">MoUs</a></li><li><a href="#">Alumni</a></li><li><a href="#">Infohub - Faculty and Staff</a></li><li><a href="#">Contact Us</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Quick links">
+          <h4>QUICK LINKS</h4>
+          <ul>
+            <li><a href="#">Programs Offered</a></li><li><a href="#">Academic Calendar</a></li><li><a href="#">Brochure</a></li><li><a href="#">Annual Reports</a></li><li><a href="#">Annual Accounts</a></li><li><a href="#">Newsletter</a></li><li><a href="#">Circulars and Notices</a></li><li><a href="#">Press Release</a></li><li><a href="#">SNU Chennai Campus Tour</a></li><li><a href="#">Student's Code of conduct</a></li><li><a href="#">FAQs</a></li><li><a href="#">Bus Routes</a></li><li><a href="#">Library OPAC</a></li><li><a href="#">EduQuest</a></li><li><a href="#">Sexual Harassment of Women at Workplace Act, 2013</a></li><li><a href="#">Chat with Students</a></li><li><a href="#">UGC e-Samadhan</a></li><li><a href="#">Holiday List 2026-2027</a></li><li><a href="#">Scintilla - Student Magazine</a></li>
+          </ul>
+        </nav>
+        <nav aria-label="Disclosures">
+          <h4>DISCLOSURES</h4>
+          <ul>
+            <li><a href="#">UGC Public Advisory</a></li><li><a href="#">IQAC</a></li><li><a href="#">Information Submitted to UGC</a></li><li><a href="#">UGC Public Self-Disclosure</a></li><li><a href="#">Disclaimer</a></li><li><a href="#">Anti-Ragging Committee &amp; Squad</a></li><li><a href="#">Anti-Drug Committee</a></li><li><a href="#">Internal Complaints Committee &amp; Policy</a></li><li><a href="#">Students Grievance Redressal Committee</a></li><li><a href="#">Grievance Redressal Committee for Faculty &amp; Staff</a></li><li><a href="#">SC/ST/OBC Committee &amp; Complaints Portal</a></li><li><a href="#">Equal Opportunity Cell</a></li><li><a href="#">Entrepreneurship Cell</a></li><li><a href="#">IPR Committee</a></li><li><a href="#">Proctorial Board</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <p>© 2026 Shiv Nadar University Chennai. All Rights Reserved.</p>
+      <nav class="footer__legal" aria-label="Legal"><a href="#">Terms &amp; Conditions</a><a href="#">Privacy Policy</a><a href="#">Disclaimer</a><a href="#">Sitemap</a></nav>
+    </div>
+  </div>
+</footer>
+
+<!-- Full-screen menu -->
+<div class="mega" id="site-menu" data-mega aria-hidden="true" role="dialog" aria-modal="true" aria-label="Main menu" inert>
+  <div class="mega__top">
+    <a href="home.html" class="logo logo--white" aria-label="Shiv Nadar University Chennai home"><img src="img/logo-white.png" width="590" height="165" alt="Shiv Nadar University Chennai"></a>
+    <button type="button" class="mega__close" data-menu-close aria-label="Close menu"><svg width="26" height="26"><use href="#i-close"/></svg></button>
+  </div>
+  <div class="mega__body">
+    <div class="mega__panels">
+      <section class="mega__panel" id="mp-about" aria-label="About" hidden><a class="mega__explore"><span><strong>Explore About</strong><small>Who we are and what we stand for</small></span><span class="mega__go"><svg width="18" height="18"><use href="#i-arrow-r"/></svg></span></a><ul class="mega__links"><li><a href="#">Overview<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Vision &amp; Mission<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Leadership<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Shiv Nadar Foundation<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Governance<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Accreditations &amp; Rankings<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li></ul></section>
+      <section class="mega__panel" id="mp-academics" aria-label="Academics"><a href="academics.html" class="mega__explore"><span><strong>Explore Academics</strong><small>Discover what and where to study</small></span><span class="mega__go"><svg width="18" height="18"><use href="#i-arrow-r"/></svg></span></a><div class="mega__acc"><button type="button" class="mega__acc-btn" aria-expanded="true" aria-controls="ma-ssn" data-mega-acc>SSN School of Engineering<svg width="14" height="14"><use href="#i-chev-d"/></svg></button><ul class="mega__links mega__links--sub" id="ma-ssn"><li><a href="engineering.html">Overview<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Biomedical Engineering<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Chemical Engineering<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Civil and Infrastructure Engineering<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="cse.html">Computer Science and Engineering<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Electrical and Electronics Engineering<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Electronics and Communication Engineering<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Information Technology<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Mechanical Engineering<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li></ul></div><div class="mega__acc"><button type="button" class="mega__acc-btn" aria-expanded="false" aria-controls="ma-law" data-mega-acc>Shiv Nadar School of Law<svg width="14" height="14"><use href="#i-chev-d"/></svg></button><ul class="mega__links mega__links--sub" id="ma-law" hidden><li><a href="law.html">Overview<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Programs<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Faculty<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Research<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Contact<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li></ul></div><div class="mega__acc"><button type="button" class="mega__acc-btn" aria-expanded="false" aria-controls="ma-mgmt" data-mega-acc>School of Management<svg width="14" height="14"><use href="#i-chev-d"/></svg></button><ul class="mega__links mega__links--sub" id="ma-mgmt" hidden><li><a href="management.html">Overview<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Programs<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Faculty<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Research<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Contact<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li></ul></div><div class="mega__acc"><button type="button" class="mega__acc-btn" aria-expanded="false" aria-controls="ma-com" data-mega-acc>School of Commerce<svg width="14" height="14"><use href="#i-chev-d"/></svg></button><ul class="mega__links mega__links--sub" id="ma-com" hidden><li><a href="commerce.html">Overview<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Programs<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Faculty<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Research<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Contact<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li></ul></div><div class="mega__acc"><button type="button" class="mega__acc-btn" aria-expanded="false" aria-controls="ma-sh" data-mega-acc>School of Science &amp; Humanities<svg width="14" height="14"><use href="#i-chev-d"/></svg></button><ul class="mega__links mega__links--sub" id="ma-sh" hidden><li><a href="science.html">Overview<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Programs<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Faculty<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Research<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Contact<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li></ul></div></section>
+      <section class="mega__panel" id="mp-admissions" aria-label="Admissions" hidden><a class="mega__explore"><span><strong>Explore Admissions</strong><small>How to apply, eligibility and fees</small></span><span class="mega__go"><svg width="18" height="18"><use href="#i-arrow-r"/></svg></span></a><ul class="mega__links"><li><a href="#">Undergraduate Admissions<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Postgraduate Admissions<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Eligibility<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Fee Structure<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Scholarships<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Admissions FAQs<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Contact Admissions<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li></ul></section>
+      <section class="mega__panel" id="mp-research" aria-label="Research" hidden><a class="mega__explore"><span><strong>Explore Research</strong><small>Centres, projects and publications</small></span><span class="mega__go"><svg width="18" height="18"><use href="#i-arrow-r"/></svg></span></a><ul class="mega__links"><li><a href="#">Research Overview<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Centres of Excellence<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Funded Projects<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Publications<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">IPR Committee<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li></ul></section>
+      <section class="mega__panel" id="mp-campus" aria-label="Campus Life" hidden><a class="mega__explore"><span><strong>Explore Campus Life</strong><small>Life beyond the classroom</small></span><span class="mega__go"><svg width="18" height="18"><use href="#i-arrow-r"/></svg></span></a><ul class="mega__links"><li><a href="#">Campus Tour<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Hostels<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Sports<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Clubs &amp; Societies<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Student Counselling<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Bus Routes<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li></ul></section>
+      <section class="mega__panel" id="mp-careers" aria-label="Careers" hidden><a class="mega__explore"><span><strong>Explore Careers</strong><small>Placements and opportunities</small></span><span class="mega__go"><svg width="18" height="18"><use href="#i-arrow-r"/></svg></span></a><ul class="mega__links"><li><a href="#">Placements<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Our Recruiters<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Careers at SNU Chennai<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Infohub - Faculty and Staff<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li></ul></section>
+    </div>
+    <nav class="mega__nav" aria-label="Main">
+      <button type="button" class="mega__item" data-mega-target="mp-about" aria-controls="mp-about" aria-expanded="false">About</button>
+      <button type="button" class="mega__item is-active" data-mega-target="mp-academics" aria-controls="mp-academics" aria-expanded="true">Academics</button>
+      <button type="button" class="mega__item" data-mega-target="mp-admissions" aria-controls="mp-admissions" aria-expanded="false">Admissions</button>
+      <button type="button" class="mega__item" data-mega-target="mp-research" aria-controls="mp-research" aria-expanded="false">Research</button>
+      <button type="button" class="mega__item" data-mega-target="mp-campus" aria-controls="mp-campus" aria-expanded="false">Campus Life</button>
+      <button type="button" class="mega__item" data-mega-target="mp-careers" aria-controls="mp-careers" aria-expanded="false">Careers</button>
+    </nav>
+  </div>
+  <div class="mega__foot">
+    <p><a href="mailto:info@snuchennai.edu.in">info@snuchennai.edu.in</a><br><a href="mailto:admissions@snuchennai.edu.in">admissions@snuchennai.edu.in</a></p>
+    <div class="mega__social">
+      <a href="#" aria-label="Facebook"><svg><use href="#i-fb"/></svg></a>
+      <a href="#" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a>
+      <a href="#" aria-label="YouTube"><svg><use href="#i-yt"/></svg></a>
+      <a href="#" aria-label="LinkedIn"><svg><use href="#i-in"/></svg></a>
+      <a href="#" aria-label="X"><svg><use href="#i-x"/></svg></a>
+    </div>
+  </div>
+</div>
+
+
+<!-- All AC bus routes -->
+<!-- Fee pop-ups: same side drawer as the department pages -->
+<dialog class="dw dw--fee" aria-labelledby="fee-hostel-title" data-fee-drawer="hostel">
+  <div class="dw__head">
+    <img src="img/cl/hostel-3d.webp" width="1200" height="653" alt="">
+    <button type="button" class="dw__close" data-dw-close aria-label="Close hostel fees"><svg width="20" height="20" aria-hidden="true"><use href="#i-close"/></svg></button>
+    <h2 id="fee-hostel-title">Hostel Fee Structure</h2>
+  </div>
+  <div class="dw__body" tabindex="0">
+    <div class="dp-table dw-fee">
+      <table>
+        <caption class="sr-only">Hostel and mess fees</caption>
+        <colgroup><col><col><col></colgroup>
+        <thead><tr><th scope="col">Fee</th><th scope="col">Amount</th><th scope="col">Caution Deposit**</th></tr></thead>
+        <tbody>
+          <tr class="is-tint"><th scope="row">Hostel Admissions Fee***<span class="dp-sub">For all UG Programs</span></th><td class="dp-amt">Rs. 27,500</td><td class="dp-amt">NA</td></tr>
+          <tr class="is-tint"><th scope="rowgroup" colspan="3">Annual Hostel Room Rent*</th></tr>
+          <tr><td>Shared Room</td><td class="dp-amt">Rs. 88,000</td><td class="dp-amt">Rs. 9,000</td></tr>
+          <tr><td>Shared Room with Attached Toilet</td><td class="dp-amt">Rs. 1,25,000</td><td class="dp-amt">Rs. 12,500</td></tr>
+          <tr><td>Air Conditioned Shared Room</td><td class="dp-amt">Rs. 1,44,000<span class="dp-sub">+ Electricity Charges on shared basis</span></td><td class="dp-amt">Rs. 14,000</td></tr>
+          <tr><td>Air Conditioned Shared Room with Attached Toilet</td><td class="dp-amt">Rs. 1,75,000<span class="dp-sub">+ Electricity Charges on shared basis</span></td><td class="dp-amt">Rs. 17,500</td></tr>
+          <tr><td>Single Room without Attached Toilet</td><td class="dp-amt">Rs. 1,08,000</td><td class="dp-amt">Rs. 11,500</td></tr>
+          <tr><td>Single Room with Attached Toilet</td><td class="dp-amt">Rs. 1,58,000</td><td class="dp-amt">Rs. 16,000</td></tr>
+          <tr><td>Air Conditioned Single Room without Attached Toilet</td><td class="dp-amt">Rs. 1,63,000<span class="dp-sub">+ Electricity Charges</span></td><td class="dp-amt">Rs. 16,500</td></tr>
+          <tr><td>Air Conditioned Single Room with Attached Toilet</td><td class="dp-amt">Rs. 1,89,000<span class="dp-sub">+ Electricity Charges</span></td><td class="dp-amt">Rs. 19,000</td></tr>
+          <tr><td>Air Conditioned Furnished Single Room with Balcony and Attached Toilet</td><td class="dp-amt">Rs. 2,00,000<span class="dp-sub">+ Electricity Charges</span></td><td class="dp-amt">Rs. 20,000</td></tr>
+          <tr class="is-tint"><th scope="row">Annual Mess Charges<span class="dp-sub">(mandatory &amp; payable along with Hostel Fees)</span></th><td class="dp-amt">Rs. 80,000</td><td class="dp-amt">NA</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="dw__foot">
+    <a href="academics.html" class="btn dw__btn dw__btn--line">Check Academics</a>
+    <a href="https://www.snuchennai.edu.in/admissions/" class="btn btn--orange dw__btn">Start 2027 Application</a>
+  </div>
+</dialog>
+<dialog class="dw dw--fee" aria-labelledby="fee-bus-title" data-fee-drawer="bus">
+  <div class="dw__head">
+    <img src="img/cl/bus.webp" width="1320" height="315" alt="">
+    <button type="button" class="dw__close" data-dw-close aria-label="Close bus fees"><svg width="20" height="20" aria-hidden="true"><use href="#i-close"/></svg></button>
+    <h2 id="fee-bus-title">Bus Fee Structure</h2>
+  </div>
+  <div class="dw__body" tabindex="0">
+    <div class="dp-table dw-fee">
+      <table>
+        <caption class="sr-only">Transport fees</caption>
+        <colgroup><col><col><col></colgroup>
+        <thead><tr><th scope="col">Fee</th><th scope="col">Amount</th><th scope="col">Caution Deposit**</th></tr></thead>
+        <tbody>
+          <tr class="is-tint"><th scope="row">Transport Fees (A/c Bus)</th><td class="dp-amt">Rs. 88,000</td><td class="dp-amt">NA</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="dw__foot">
+    <a href="academics.html" class="btn dw__btn dw__btn--line">Check Academics</a>
+    <a href="https://www.snuchennai.edu.in/admissions/" class="btn btn--orange dw__btn">Start 2027 Application</a>
+  </div>
+</dialog>
+<dialog class="cl-routes" data-routes aria-labelledby="cl-routes-title">
+  <div class="cl-routes__head">
+    <h2 id="cl-routes-title">SNU Chennai AC Bus Routes</h2>
+    <button type="button" class="cl-routes__close" data-routes-close aria-label="Close bus routes"><svg width="22" height="22"><use href="#i-close"/></svg></button>
+    <div class="cl-routes__find">
+      <label class="sr-only" for="cl-routes-q">Search bus routes</label>
+      <input id="cl-routes-q" type="search" placeholder="Search any stop, landmark, area, or route no. (e.g., Mylapore, Adyar, 14, Anna Nagar, Tambaram...)" autocomplete="off" data-routes-q>
+      <span class="cl-routes__count" aria-live="polite" data-routes-count></span>
+    </div>
+    <div class="cl-routes__zones" role="group" aria-label="Filter by zone" data-routes-zones></div>
+  </div>
+  <ol class="cl-routes__list" data-routes-list></ol>
+</dialog>
+
+<!-- Hostel room and canteen in 3D -->
+<dialog class="cl-view" data-view aria-label="3D view">
+  <button type="button" class="cl-view__close" data-view-close aria-label="Close the 3D view"><svg width="22" height="22"><use href="#i-close"/></svg></button>
+  <div class="cl-seg cl-view__seg" role="group" aria-label="Switch hostel" data-view-hostel hidden>
+    <button type="button" aria-pressed="true" data-view-pick="room">Boys Hostel</button>
+    <button type="button" aria-pressed="false" data-view-pick="room-girls">Girls Hostel</button>
+  </div>
+</dialog>
+
+<script src="js/ticker.js" defer></script>
+<script src="js/menu.js" defer></script>
+<script src="js/search.js" defer></script>
+<script src="js/dock.js" defer></script>
+<script>
+(function () {
+  var $ = function (s, r) { return (r || document).querySelector(s); };
+  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var still = matchMedia("(prefers-reduced-motion: reduce)");
+
+  // Header search icon jumps to the footer search
+  $$("[data-focus-search]").forEach(function (a) {
+    a.addEventListener("click", function (e) { var q = $("#foot-q"); if (!q) return; e.preventDefault(); q.focus({ preventScroll: true }); q.scrollIntoView({ block: "center", behavior: still.matches ? "auto" : "smooth" }); });
+  });
+
+  // Section bar: highlight the section in view
+  var bar = $("[data-clbar]"), links = $$(".cl-bar__tabs a", bar);
+  var secs = links.map(function (a) { return document.getElementById(a.hash.slice(1)); });
+  var pill = $(".cl-bar__pill", bar), lock = -1, lockTimer;
+  function movePill(a) { pill.style.width = a.offsetWidth + "px"; pill.style.transform = "translate(" + a.offsetLeft + "px," + a.offsetTop + "px)"; }
+  function spy() {
+    var line = bar.getBoundingClientRect().bottom + 120, cur = 0;
+    secs.forEach(function (s, i) { if (s.getBoundingClientRect().top <= line) cur = i; });
+    if (lock > -1) cur = lock;   // while a clicked tab scrolls into place, keep the pill on it
+    links.forEach(function (a, i) { a.classList.toggle("is-active", i === cur); if (i === cur) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+    movePill(links[cur]);
+    if (cur !== spy.last) { spy.last = cur; var nav = links[cur].parentNode; nav.scrollTo({ left: nav.scrollLeft + links[cur].getBoundingClientRect().left - nav.getBoundingClientRect().left - (nav.clientWidth - links[cur].offsetWidth) / 2, behavior: still.matches ? "auto" : "smooth" }); }
+    bar.classList.toggle("is-stuck", bar.getBoundingClientRect().top <= parseFloat(getComputedStyle(bar).top) + 1);
+  }
+  addEventListener("scroll", function () {
+    if (lock > -1) { clearTimeout(lockTimer); lockTimer = setTimeout(function () { lock = -1; spy(); }, 150); }
+    spy();
+  }, { passive: true });
+  addEventListener("resize", spy); spy();
+  document.fonts.ready.then(function () { spy(); requestAnimationFrame(function () { pill.classList.add("is-ready"); }); });
+  // Tabs glide the page to their section instead of jumping
+  links.forEach(function (a, i) {
+    a.addEventListener("click", function (e) {
+      e.preventDefault(); lock = i; spy();
+      clearTimeout(lockTimer); lockTimer = setTimeout(function () { lock = -1; spy(); }, 1200);
+      secs[i].scrollIntoView({ behavior: still.matches ? "auto" : "smooth" });
+      history.replaceState(null, "", a.hash);
+    });
+  });
+
+  // Hostel room and canteen open in a pop-up; each frame loads once, on first open
+  var view = $("[data-view]"), viewSeg = $("[data-view-hostel]"), frames = {}, viewLabel = { room: "Boys hostel room in 3D", "room-girls": "Girls hostel room in 3D", canteen: "Canteen, 360° view" };
+  function openView(key) {
+    if (!frames[key]) {
+      var f = document.createElement("iframe");
+      f.setAttribute("allow", "fullscreen"); f.src = key === "room-girls" ? "map-3d.html?embed=room&theme=girls" : "map-3d.html?embed=" + key;
+      view.appendChild(f); frames[key] = f;
+    }
+    Object.keys(frames).forEach(function (k) { frames[k].hidden = k !== key; });
+    frames[key].title = viewLabel[key]; view.setAttribute("aria-label", viewLabel[key]);
+    // Hostel rooms get a boys/girls switch; it also keeps the page picker in step
+    var room = key !== "canteen"; viewSeg.hidden = !room;
+    if (room) { $$("[data-view-pick]").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.viewPick === key); }); var pg = $('[data-hostel-pick="' + (key === "room" ? "boys" : "girls") + '"]'); if (pg.getAttribute("aria-pressed") !== "true") pg.click(); }
+    view.classList.remove("is-closing"); if (!view.open) view.showModal();
+    setTimeout(function () { try { frames[key].contentWindow.focus(); } catch (e) {} }, 400);
+  }
+  function closeView() {
+    if (!view.open || view.classList.contains("is-closing")) return;
+    if (still.matches) return view.close();
+    view.classList.add("is-closing");
+    setTimeout(function () { view.classList.remove("is-closing"); view.close(); }, 260);
+  }
+  $$("[data-view-open]").forEach(function (a) { a.addEventListener("click", function (e) { e.preventDefault(); openView(a.dataset.viewOpen); }); });
+  $("[data-view-close]").addEventListener("click", closeView);
+  $$("[data-view-pick]").forEach(function (b) { b.addEventListener("click", function () { openView(b.dataset.viewPick); }); });
+  view.addEventListener("cancel", function (e) { e.preventDefault(); closeView(); });
+  view.addEventListener("click", function (e) { if (e.target === view) closeView(); });
+  addEventListener("message", function (e) { if (e.origin === location.origin && e.data === "cl-close") closeView(); });
+
+  // Health photos: crossfade every 4s while the tab is visible; pauses on hover or focus
+  var show = $("[data-slides]"), slides = $$("img", show), dots = $$("[data-slides-dots] button", show), at = 0, held = false;
+  function go(i) {
+    at = (i + slides.length) % slides.length;
+    slides.forEach(function (im, k) { im.classList.toggle("is-on", k === at); });
+    dots.forEach(function (d, k) { d.toggleAttribute("aria-current", k === at); });
+  }
+  dots.forEach(function (d, k) { d.addEventListener("click", function () { go(k); }); });
+  ["mouseenter", "focusin"].forEach(function (t) { show.addEventListener(t, function () { held = true; }); });
+  ["mouseleave", "focusout"].forEach(function (t) { show.addEventListener(t, function () { held = false; }); });
+  setInterval(function () { if (!held && !still.matches && !document.hidden && !show.closest("[hidden]")) go(at + 1); }, 4000);
+
+  // Fee drawers: slide in from the right; Esc or a backdrop click closes
+  var feeFrom = null;
+  function closeFee(d) {
+    if (!d.open || d.classList.contains("is-closing")) return;
+    d.classList.add("is-closing");
+    setTimeout(function () { d.classList.remove("is-closing"); d.close(); }, still.matches ? 0 : 280);
+  }
+  $$("[data-fee-open]").forEach(function (b) {
+    b.addEventListener("click", function () { feeFrom = b; var d = $('[data-fee-drawer="' + b.dataset.feeOpen + '"]'); d.showModal(); $(".dw__body", d).scrollTop = 0; });
+  });
+  $$("[data-fee-drawer]").forEach(function (d) {
+    d.addEventListener("cancel", function (e) { e.preventDefault(); closeFee(d); });
+    d.addEventListener("click", function (e) { if (e.target === d) closeFee(d); });
+    $("[data-dw-close]", d).addEventListener("click", function () { closeFee(d); });
+    d.addEventListener("close", function () { if (feeFrom) feeFrom.focus(); });
+  });
+
+  // Hostel & care tabs, with arrow keys as in any tablist
+  var tabs = $$("[data-care-tabs] [role=tab]");
+  function pickTab(t, focus) {
+    tabs.forEach(function (b) {
+      var on = b === t, p = document.getElementById(b.getAttribute("aria-controls"));
+      b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; p.hidden = !on;
+    });
+    if (focus) t.focus();
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener("click", function () { pickTab(t); });
+    t.addEventListener("keydown", function (e) {
+      var d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (!d) return;
+      e.preventDefault(); pickTab(tabs[(i + d + tabs.length) % tabs.length], true);
+    });
+  });
+  $$("[data-hostel-pick]").forEach(function (b, _, all) {
+    b.addEventListener("click", function () {
+      all.forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
+      var girls = b.dataset.hostelPick === "girls";
+      $("[data-hostel-label]").textContent = "360° view of " + (girls ? "girls hostel" : "hostel");
+      $("#cp-hostel [data-view-open]").dataset.viewOpen = girls ? "room-girls" : "room";
+      var img = $("[data-hostel-img]");
+      img.src = "img/cl/hostel-3d" + (girls ? "-girls" : "") + ".webp";
+      img.alt = "3D model of a " + (girls ? "girls" : "boys") + " hostel room: two beds, study desks and wardrobes";
+    });
+  });
+
+  // Clubs: filter by passion; a card opens its story
+  var filters = $$("[data-club-filter]"), clubs = $$("[data-club]");
+  filters.forEach(function (f) {
+    f.addEventListener("click", function () {
+      var cat = f.dataset.clubFilter;
+      filters.forEach(function (x) { x.setAttribute("aria-pressed", x === f); });
+      clubs.forEach(function (c) { c.hidden = cat === "all" ? c.hasAttribute("data-only") : c.dataset.club !== cat; });
+    });
+  });
+  clubs.forEach(function (c) {
+    c.addEventListener("click", function () { var open = c.getAttribute("aria-expanded") !== "true"; clubs.forEach(function (x) { x.setAttribute("aria-expanded", x === c && open); }); });
+  });
+
+  // Official AC bus routes (Ref R6/2022/Mar/002); every bus reaches campus by 7:40 AM
+  var ROUTES = [
+        { no: '01', zone: 'West & Anna Nagar', via: 'Tambaram Bypass Road', contact: ['9791179434', '8838901753'], stops: [{ t: '6:10 AM', n: 'Ambattur Estate' }, { t: '7:40 AM', n: 'College' }] },
+        { no: '02', zone: 'Chengalpattu & Kalpakkam', contact: ['9789138761'], stops: [{ t: '6:20 AM', n: 'Ratinakanaru' }, { t: '6:23 AM', n: 'Chengalpettu New BS' }, { t: '6:25 AM', n: 'Chengalpettu Old BS' }, { t: '6:40 AM', n: 'Singaperumal Koil Signal' }, { t: '6:45 AM', n: 'Maraimalai Nagar BS' }, { t: '6:46 AM', n: 'Indian Oil PK' }, { t: '6:48 AM', n: 'Gurukulam' }, { t: '6:49 AM', n: 'Potheri' }, { t: '6:50 AM', n: 'A2Z' }, { t: '6:51 AM', n: 'Srinivasapuram' }, { t: '6:53 AM', n: 'Guduvanchery' }, { t: '6:54 AM', n: 'EB' }, { t: '6:55 AM', n: 'Urapakkam Teakadai' }, { t: '6:56 AM', n: 'Urapakkam School' }, { t: '7:40 AM', n: 'College' }] },
+        { no: '03', zone: 'North Chennai', contact: ['9444883970', '8124805435'], stops: [{ t: '6:05 AM', n: 'Peravallur BS' }, { t: '6:07 AM', n: 'Venus (Gandhi Statue)' }, { t: '6:10 AM', n: 'Perambur Rly St.' }, { t: '6:15 AM', n: 'Jamalia' }, { t: '6:20 AM', n: 'Ottery' }, { t: '7:40 AM', n: 'College' }] },
+        { no: '04', zone: 'West & Anna Nagar', contact: ['9444883970', '9677191364'], stops: [{ t: '6:15 AM', n: 'Porur (Kumar Sweets)' }, { t: '6:17 AM', n: 'Saravana Stores (Shell PB)' }, { t: '6:20 AM', n: 'Mugalaivakkam BS' }, { t: '7:40 AM', n: 'College' }] },
+        { no: '05', zone: 'Central & Mylapore', contact: ['9789138761'], stops: [{ t: '6:20 AM', n: 'Beach Station' }, { t: '6:30 AM', n: 'Light House' }, { t: '6:35 AM', n: 'Santhome Church' }, { t: '6:38 AM', n: 'Kutchery Road' }, { t: '6:40 AM', n: 'LUZ Corner' }, { t: '6:45 AM', n: 'Mylapore Tank' }, { t: '7:26 AM', n: 'Victoria Apt. Kazhipatur' }, { t: '7:28 AM', n: 'Padur BS' }, { t: '7:29 AM', n: 'Hindustan College' }, { t: '7:31 AM', n: 'Puruvankara Apt' }, { t: '7:32 AM', n: 'Kelambakkam' }, { t: '7:33 AM', n: 'Pebble Apt' }, { t: '7:34 AM', n: 'Chenganmal BS' }, { t: '7:35 AM', n: 'ALTA Apt' }, { t: '7:40 AM', n: 'College' }] },
+        { no: '06', zone: 'Adyar, OMR & ECR', contact: ['9444883970', '8124805435'], stops: [{ t: '6:20 AM', n: 'Beach Station' }, { t: '6:40 AM', n: 'Foreshore Estate' }, { t: '6:41 AM', n: 'MRC Nagar' }, { t: '', n: 'ECR Kottivakkam (Samsung)' }, { t: '', n: 'Palavakkam (opp. Govt School)' }, { t: '', n: 'OMR Food Court' }, { t: '7:40 AM', n: 'College' }] },
+        { no: '07', zone: 'West & Anna Nagar', via: 'Tambaram Bypass Road', contact: ['9444883970', '9677191364'], stops: [{ t: '6:00 AM', n: 'Golden Flats BS' }, { t: '6:02 AM', n: 'Golden Flats (Mangaleri) Park' }, { t: '6:10 AM', n: 'Wavin' }, { t: '7:40 AM', n: 'College' }] },
+        { no: '08', zone: 'Central & Mylapore', contact: ['9791179434', '8838901753'], stops: [{ t: '6:15 AM', n: 'P1 Police Station (Pulianthope)' }, { t: '6:20 AM', n: 'Nataraja Theatre' }, { t: '6:25 AM', n: 'Choolai PO' }, { t: '6:30 AM', n: 'Vepery Fire Service' }, { t: '', n: 'Chindadripet' }, { t: '', n: 'Ramada Hotel' }, { t: '', n: 'Gaiety Theatre' }, { t: '6:42 AM', n: 'Gopalapuram Ground' }, { t: '6:43 AM', n: 'Royapettah TTK Road' }, { t: '6:44 AM', n: 'Alwarpet (Winners Bakery)' }, { t: '6:59 AM', n: 'RTO Office' }, { t: '7:05 AM', n: 'Chinna Neelankarai (ICE Factory)' }, { t: '', n: 'Peria Neelankarai (Vasan Eye Care)' }, { t: '7:40 AM', n: 'College' }] },
+        { no: '09', zone: 'West & Anna Nagar', via: 'Tambaram Bypass Road', contact: ['8668146046', '9382701648'], stops: [{ t: '6:00 AM', n: 'TSK Nagar' }, { t: '6:03 AM', n: 'Collector Nagar' }, { t: '6:10 AM', n: 'Park Road' }, { t: '6:17 AM', n: 'Toyota' }, { t: '6:18 AM', n: 'Nerkundram (Vengayamandi)' }, { t: '6:20 AM', n: 'Ration Kadai' }, { t: '7:40 AM', n: 'College' }] },
+        { no: '10', zone: 'West & Anna Nagar', contact: ['8939994848', '9381109060'], stops: [{ t: '6:10 AM', n: 'Thirumangalam' }, { t: '6:13 AM', n: 'CPWD Quarters' }, { t: '6:17 AM', n: 'Goldmine Hotel' }, { t: '6:18 AM', n: 'CMBT Park' }, { t: '6:24 AM', n: 'MMDA (Valluva H)' }, { t: '6:26 AM', n: 'Tirunagar (Periyar Pathai)' }, { t: '6:28 AM', n: 'Ashok Pillar' }, { t: '6:32 AM', n: 'Kasi Theatre (Hyundai Showroom)' }, { t: '6:35 AM', n: 'Ekattuthangal (Alagappa U)' }, { t: '', n: 'National School' }, { t: '7:40 AM', n: 'College' }] },
+        { no: '11', zone: 'North Chennai', contact: ['9444883970', '8124805435'], stops: [{ t: '6:00 AM', n: 'Perambur Market' }, { t: '6:06 AM', n: 'Perambur RS' }, { t: '6:07 AM', n: 'Perambur BS' }, { t: '6:11 AM', n: 'Pattalam BS' }, { t: '6:13 AM', n: 'Bhuvaneswari Theatre' }, { t: '6:16 AM', n: 'Doveton' }, { t: '6:18 AM', n: 'Gangadeeswaran Koil' }, { t: '6:22 AM', n: 'Dhasprakash' }, { t: '6:25 AM', n: 'Egmore (Stadium)' }, { t: '6:30 AM', n: 'Church Park Convent' }, { t: '6:31 AM', n: 'DMS' }, { t: '6:31 AM', n: 'Anna Arivalayam' }, { t: '7:40 AM', n: 'College' }] },
+        { no: '12', zone: 'North Chennai', contact: ['9791179434', '8838901753'], stops: [{ t: '6:05 AM', n: 'Villivakkam (Shanthi Bhavan)' }, { t: '6:10 AM', n: 'ICF' }, { t: '6:12 AM', n: 'Ayanavaram Rly Qtrs' }, { t: '6:15 AM', n: 'Joint Office' }, { t: '6:18 AM', n: 'Sayani' }, { t: '6:20 AM', n: 'ESI' }, { t: '6:22 AM', n: 'Kellys' }, { t: '6:25 AM', n: 'Kilpauk Garden' }, { t: '6:30 AM', n: 'EGA' }, { t: '6:31 AM', n: 'Chetpet Signal' }, { t: '6:34 AM', n: 'Shastri Bhavan (College Road)' }, { t: '6:36 AM', n: 'Sterling Road Jn.' }, { t: '6:41 AM', n: 'Kotturpuram' }, { t: '7:40 AM', n: 'College' }] },
+        { no: '13', zone: 'West & Anna Nagar', contact: ['9791179434', '8838901753'], stops: [{ t: '6:10 AM', n: 'Nathamuni (Sidco Nagar BS)' }, { t: '6:11 AM', n: 'K4 PS' }, { t: '6:15 AM', n: 'Bougainvillea Jn' }, { t: '6:20 AM', n: 'Chintamani' }, { t: '6:21 AM', n: 'Kallarai' }, { t: '6:23 AM', n: 'New Avadi Road PB' }, { t: '6:28 AM', n: "Pachaiyappa's Signal" }, { t: '6:31 AM', n: 'Chetpet Signal' }, { t: '', n: 'Gemini' }, { t: '6:38 AM', n: 'Anna Arivalayam' }, { t: '6:40 AM', n: 'SIET College' }, { t: '6:42 AM', n: 'IIT Madras' }, { t: '7:40 AM', n: 'College' }] },
+        { no: '14', zone: 'Central & Mylapore', contact: ['8939994848', '9381109060'], stops: [{ t: '6:15 AM', n: 'Arumbakkam BS' }, { t: '6:16 AM', n: 'Panjaliamman Koil' }, { t: '6:20 AM', n: 'Anna Arch' }, { t: '6:22 AM', n: 'Nelson Manickam Road' }, { t: '6:25 AM', n: 'Mehta Nagar' }, { t: '6:26 AM', n: 'Choolaimedu' }, { t: '6:28 AM', n: 'Pushpa Nagar' }, { t: '6:30 AM', n: 'Valluvarkottam' }, { t: '6:35 AM', n: 'T. Nagar TP Road' }, { t: '6:36 AM', n: 'Vani Mahal' }, { t: '6:37 AM', n: 'Dr. Nair Road' }, { t: '6:38 AM', n: 'T. Nagar PH' }, { t: '6:39 AM', n: 'Kasi Arcade' }, { t: '6:42 AM', n: 'Cenotaph Road' }, { t: '7:40 AM', n: 'College' }] },
+        { no: '15', zone: 'West & Anna Nagar', contact: ['8939994848', '9381109060'], stops: [{ t: '6:15 AM', n: 'Chinmaya Nagar (Sainagar IOB)' }, { t: '6:16 AM', n: 'Natesan Nagar' }, { t: '6:25 AM', n: 'Elango Nagar' }, { t: '6:28 AM', n: 'Avichi School' }, { t: '6:35 AM', n: 'Ram Theatre' }, { t: '6:38 AM', n: 'Liberty' }, { t: '6:39 AM', n: 'Kodambakkam Bridge' }, { t: '6:41 AM', n: 'Venkatanarayana Road' }, { t: '7:40 AM', n: 'College' }] },
+        { no: '16', zone: 'South & Tambaram', contact: ['8668146046', '9382701648'], stops: [{ t: '6:40 AM', n: 'P. Thangal Subway (Amutha Medicals)' }, { t: '6:43 AM', n: 'Chidambaram Store' }, { t: '6:49 AM', n: 'Madipakkam Mega Mart' }, { t: '6:52 AM', n: 'Keelkattalai BS' }, { t: '6:57 AM', n: 'Kovilambakkam' }, { t: '7:02 AM', n: 'Vellakal' }, { t: '7:10 AM', n: 'Medavakkam Koot Road' }, { t: '7:40 AM', n: 'College' }] },
+        { no: '17', zone: 'Central & Mylapore', contact: ['9677012278', '938216263'], stops: [{ t: '6:25 AM', n: 'Ram Theatre' }, { t: '6:30 AM', n: 'Liberty' }, { t: '6:38 AM', n: 'Power House' }, { t: '6:40 AM', n: 'Periyar Road' }, { t: '6:42 AM', n: 'North Usman Road' }, { t: '6:44 AM', n: 'T. Nagar BS' }, { t: '6:45 AM', n: 'CIT Nagar' }, { t: '6:50 AM', n: 'Saidapet' }, { t: '6:52 AM', n: 'Saidapet Court' }, { t: '6:57 AM', n: 'Madhya Kailash' }, { t: '7:40 AM', n: 'College' }] },
+        { no: '18', zone: 'West & Anna Nagar', via: 'Tambaram Bypass Road', contact: ['8939994848', '9381109060'], stops: [{ t: '6:05 AM', n: 'Korattur (G3 Police Station)' }, { t: '6:06 AM', n: 'Post Office' }, { t: '6:12 AM', n: 'Korattur Signal' }, { t: '6:13 AM', n: 'TVS BS' }, { t: '6:14 AM', n: 'Anna Nagar W. Depot' }, { t: '6:18 AM', n: 'Blue Star (Saravana Bhavan)' }, { t: '6:23 AM', n: 'Maduravoyal Erikarai' }, { t: '7:40 AM', n: 'College' }] },
+        { no: '19', zone: 'West & Anna Nagar', contact: ['9444883970', '8124805435'], stops: [{ t: '6:15 AM', n: 'Valasaravakkam (Municipal Office)' }, { t: '6:17 AM', n: 'Kesavarthini' }, { t: '6:19 AM', n: 'Alwarthirunagar' }, { t: '6:22 AM', n: 'Virugambakkam' }, { t: '6:24 AM', n: 'KK Nagar Pondy GH' }, { t: '6:27 AM', n: 'Amman Koil' }, { t: '6:28 AM', n: 'KK Nagar Roundana' }, { t: '6:29 AM', n: 'Ashok Pillar' }, { t: '7:40 AM', n: 'College' }] },
+        { no: '20', zone: 'Central & Mylapore', contact: ['9791179434', '8838901753'], returnNote: 'Return trip also covers: Kannathur, Uthandi, Echambakkam, Buhari, Church, Kottivakkam (Bigboss)', stops: [{ t: '6:39 AM', n: 'Royapettah Clock Tower' }, { t: '6:41 AM', n: 'Royapettah Hospital' }, { t: '6:42 AM', n: 'Police Station' }, { t: '6:44 AM', n: 'Ajantha' }, { t: '6:47 AM', n: 'Valluvar Statue' }, { t: '6:48 AM', n: 'LUZ Corner' }, { t: '6:49 AM', n: 'Mylapore Tank' }, { t: '7:00 AM', n: 'Marundeeswarar Temple' }, { t: '7:40 AM', n: 'College' }] },
+        { no: '21', zone: 'West & Anna Nagar', contact: ['9444883970', '8124805435'], stops: [{ t: '6:20 AM', n: 'Avichi School' }, { t: '6:23 AM', n: 'Sooriya Hospital' }, { t: '6:27 AM', n: 'Vadapalani Depot' }, { t: '6:30 AM', n: 'Vadapalani Signal' }, { t: '6:31 AM', n: 'Ashok Nagar Canara Bank (Lakshman Sruthi)' }, { t: '6:37 AM', n: 'Ashok Nagar' }, { t: '6:41 AM', n: 'Srinivasa Theatre' }, { t: '6:43 AM', n: 'Aranganathan Subway' }, { t: '6:47 AM', n: 'CIT Nagar' }, { t: '6:48 AM', n: 'Saidapet Court' }, { t: '6:53 AM', n: "McDonald's (Velachery)" }, { t: '7:40 AM', n: 'College' }] },
+        { no: '22', zone: 'Central & Mylapore', contact: ['9791179434', '8838901753'], stops: [{ t: '6:20 AM', n: 'PSBB School' }, { t: '6:23 AM', n: 'Double Tank' }, { t: '6:25 AM', n: 'KK Nagar Depot' }, { t: '6:27 AM', n: 'ESI Hospital' }, { t: '6:28 AM', n: 'Ashok Pillar' }, { t: '6:34 AM', n: 'Govindan Road' }, { t: '6:35 AM', n: 'Mettupalayam' }, { t: '6:36 AM', n: 'Srinivasa Theatre' }, { t: '6:37 AM', n: 'Aranganathan Subway' }, { t: '6:38 AM', n: 'CIT Nagar' }, { t: '6:41 AM', n: 'Saidapet Court' }, { t: '6:45 AM', n: 'Madhya Kailash' }, { t: '7:40 AM', n: 'College' }] },
+        { no: '23', zone: 'Central & Mylapore', contact: ['8939994848', '9381109060'], stops: [{ t: '6:25 AM', n: 'Jeyaraj Theatre' }, { t: '6:27 AM', n: 'Govt Boys School' }, { t: '6:33 AM', n: 'Hotel Sangamam' }, { t: '6:35 AM', n: 'Postal Colony' }, { t: '6:38 AM', n: 'Ayodhya Mandapam (West Mambalam)' }, { t: '6:40 AM', n: 'Panigrah Kalyanamandapam' }, { t: '6:41 AM', n: 'Brindavan Street' }, { t: '6:43 AM', n: 'Duraisamy Road' }, { t: '6:45 AM', n: 'Venkatanarayana Road' }, { t: '6:46 AM', n: 'TTD' }, { t: '7:40 AM', n: 'College' }] },
+        { no: '24', zone: 'Central & Mylapore', contact: ['8668146046', '9382701648'], stops: [{ t: '6:25 AM', n: 'Power House (Kodambakkam)' }, { t: '6:30 AM', n: 'Liberty Meenakshi College' }, { t: '6:40 AM', n: 'Periyar Road (BBC)' }, { t: '6:41 AM', n: 'Bharathi Nagar (NUR)' }, { t: '6:43 AM', n: 'T. Nagar BS' }, { t: '6:44 AM', n: 'CIT Nagar' }, { t: '6:48 AM', n: 'Saidapet' }, { t: '6:49 AM', n: 'Kalaignar Arch' }, { t: '6:50 AM', n: 'Saidapet Court' }, { t: '6:56 AM', n: 'Indira Nagar Rly St.' }, { t: '7:40 AM', n: 'College' }] },
+        { no: '25', zone: 'Central & Mylapore', contact: ['9444883970', '8124805435'], stops: [{ t: '6:25 AM', n: 'Chepauk Stadium (Bells Road BS)' }, { t: '6:27 AM', n: 'Pycrofts Road' }, { t: '6:29 AM', n: 'Rathna Café' }, { t: '6:30 AM', n: 'Triplicane UBI' }, { t: '6:35 AM', n: 'ICE House NKT' }, { t: '6:36 AM', n: 'ICE House' }, { t: '6:38 AM', n: 'Kalyani Hospital' }, { t: '6:40 AM', n: 'Sanskrit College' }, { t: '6:43 AM', n: 'Mylapore Tank' }, { t: '6:47 AM', n: 'Sathya Studio' }, { t: '6:50 AM', n: 'Adyar Depot' }, { t: '6:55 AM', n: 'Thiruvanmiyur PO' }, { t: '7:40 AM', n: 'College' }] },
+        { no: '26', zone: 'South & Tambaram', contact: ['9444883970', '8124805435'], stops: [{ t: '6:22 AM', n: 'Ramapuram BS' }, { t: '6:23 AM', n: 'Butt Road BS' }, { t: '6:24 AM', n: 'Kathipara BS' }, { t: '6:35 AM', n: 'Vanuvampet Church' }, { t: '6:38 AM', n: 'Oil Mill' }, { t: '6:40 AM', n: 'Sri Krishna Sweets' }, { t: '6:41 AM', n: 'Rajendra Stores' }, { t: '6:42 AM', n: 'UTI Bank' }, { t: '7:40 AM', n: 'College' }] },
+        { no: '27', zone: 'Adyar, OMR & ECR', contact: ['9677012278', '938216263'], returnNote: 'Return trip also covers: Indira Nagar, Ambika Appalam', stops: [{ t: '6:40 AM', n: 'BSS Hospital' }, { t: '6:41 AM', n: 'MRTS BS' }, { t: '6:45 AM', n: 'Sangeetha' }, { t: '6:47 AM', n: 'MGR Janaki College' }, { t: '6:48 AM', n: 'Adyar Depot' }, { t: '', n: 'LB Road' }, { t: '6:55 AM', n: 'Thiruvanmiyur PO' }, { t: '7:40 AM', n: 'College' }] },
+        { no: '28', zone: 'Chengalpattu & Kalpakkam', contact: ['9791179434', '8838901753'], stops: [{ t: '6:30 AM', n: 'Kalpakkam (Sadras Gate)' }, { t: '6:35 AM', n: 'Baba Temple' }, { t: '6:36 AM', n: 'Fountain Stop Hospital' }, { t: '6:37 AM', n: 'Ambedkar Statue' }, { t: '6:38 AM', n: 'ICE Cafe' }, { t: '7:00 AM', n: 'Anupuram' }, { t: '7:05 AM', n: 'Anupuram End' }, { t: '7:10 AM', n: 'Pooncheri' }, { t: '7:30 AM', n: 'Thiruporur BS' }, { t: '7:35 AM', n: 'Kalavakkam' }, { t: '7:40 AM', n: 'College' }] },
+        { no: '29', zone: 'South & Tambaram', contact: ['9789138761'], stops: [{ t: '6:25 AM', n: 'Anakaputhur BS' }, { t: '6:29 AM', n: 'Amman Koil' }, { t: '6:30 AM', n: 'Pammal' }, { t: '6:32 AM', n: 'Church' }, { t: '6:35 AM', n: 'Krishna Nagar BS' }, { t: '6:36 AM', n: 'Puthu Koil' }, { t: '6:40 AM', n: 'Pallavaram' }, { t: '6:42 AM', n: 'Ponds ESI (Reliance Trends)' }, { t: '6:43 AM', n: 'Sanatorium' }, { t: '7:40 AM', n: 'College' }] },
+        { no: '30', zone: 'Adyar, OMR & ECR', contact: ['8668146046', '9382701648'], stops: [{ t: '6:30 AM', n: 'Stella Maris' }, { t: '6:35 AM', n: 'Music Academy (Church)' }, { t: '6:36 AM', n: 'Alwarpet Narada Gana Sabha' }, { t: '6:37 AM', n: 'CP Ramasamy Road' }, { t: '6:40 AM', n: 'Park Sheraton' }, { t: '6:50 AM', n: 'Madhya Kailash' }, { t: '7:12 AM', n: 'Aavin Sholinganallur' }, { t: '7:14 AM', n: 'Kumaran Nagar PB' }, { t: '7:15 AM', n: 'Olympia (opp. AGS)' }, { t: '7:23 AM', n: 'Navalur Cognizant' }, { t: '7:24 AM', n: 'Tollgate' }, { t: '7:25 AM', n: 'SIPCOT' }, { t: '7:26 AM', n: 'SIPCOT BS' }, { t: '7:40 AM', n: 'College' }] },
+        { no: '31', zone: 'South & Tambaram', contact: ['9444883970', '9677191364'], stops: [{ t: '6:30 AM', n: 'ID Park' }, { t: '6:35 AM', n: 'Saravana Square' }, { t: '6:50 AM', n: 'S. Kolathur' }, { t: '7:40 AM', n: 'College' }] },
+        { no: '32', zone: 'South & Tambaram', contact: ['9444883970', '9677191364'], stops: [{ t: '6:35 AM', n: 'Hastinapuram BS' }, { t: '6:36 AM', n: 'Amman Koil' }, { t: '6:37 AM', n: 'Kumara Kundram' }, { t: '6:39 AM', n: 'Nehru Nagar BS' }, { t: '6:42 AM', n: 'MIT' }, { t: '6:43 AM', n: 'TP Hospital BS' }, { t: '6:44 AM', n: 'Sanatorium (GK Hotel)' }, { t: '6:46 AM', n: 'Hindu Mission Hospital' }, { t: '6:52 AM', n: 'Vandalur Rly Gate' }, { t: '6:55 AM', n: 'Vandalur Zoo' }, { t: '7:40 AM', n: 'College' }] },
+        { no: '33', zone: 'South & Tambaram', contact: ['8668146046', '9382701648'], stops: [{ t: '6:35 AM', n: 'St. Thomas Mount (Jeyalakshmi Theatre)' }, { t: '6:38 AM', n: 'Surender Nagar' }, { t: '6:44 AM', n: 'Ponniamman Koil' }, { t: '6:46 AM', n: 'Balaiya Garden' }, { t: '6:47 AM', n: 'Sadasiva Nagar' }, { t: '6:48 AM', n: 'Ram Nagar' }, { t: '6:49 AM', n: 'Srinivasa Nagar' }, { t: '6:52 AM', n: 'Okkiyam' }, { t: '7:40 AM', n: 'College' }] },
+        { no: '34', zone: 'South & Tambaram', contact: ['9791179434', '8838901753'], stops: [{ t: '6:35 AM', n: 'Adambakkam P Koil' }, { t: '6:40 AM', n: 'Vandikaran St.' }, { t: '6:43 AM', n: 'Kakkan Bridge' }, { t: '6:55 AM', n: 'Balaji Dental' }, { t: '6:56 AM', n: 'Narayanapuram Pallikaranai' }, { t: '6:58 AM', n: 'Jeyachandra Pallikaranai' }, { t: '7:40 AM', n: 'College' }] },
+        { no: '35', zone: 'Adyar, OMR & ECR', contact: ['9677012278', '938216263'], stops: [{ t: '6:40 AM', n: 'Aavin (opp. Malar Hospital)' }, { t: '6:41 AM', n: 'Avvai Home' }, { t: '6:42 AM', n: 'Rajaji Bhavan' }, { t: '6:45 AM', n: 'Besant Nagar Depot' }, { t: '6:47 AM', n: 'Vannandurai' }, { t: '6:50 AM', n: 'Jayanthi Theatre Thiruvanmiyur' }, { t: '7:04 AM', n: 'Thiruvanmiyur TMB Bank' }, { t: '7:10 AM', n: 'Vettuvankani (Church)' }, { t: '7:14 AM', n: 'Sholinganallur Jn (ECR)' }, { t: '7:40 AM', n: 'College' }] },
+        { no: '36', zone: 'South & Tambaram', contact: ['9677012278', '938216263'], stops: [{ t: '6:40 AM', n: 'Chromepet' }, { t: '6:47 AM', n: 'Irumbuliyur' }, { t: '6:50 AM', n: 'Perungalathur' }, { t: '7:05 AM', n: 'Kolapakkam' }, { t: '7:10 AM', n: 'Tagore Engg College' }, { t: '7:15 AM', n: 'Kandigai' }, { t: '7:20 AM', n: 'Mambakkam' }, { t: '7:25 AM', n: 'Pudupakkam' }, { t: '7:30 AM', n: 'Kelambakkam' }, { t: '7:40 AM', n: 'College' }] },
+        { no: '37', zone: 'Adyar, OMR & ECR', contact: ['9791179434', '8838901753'], returnNote: 'Return trip also covers: Kannathur, Uthandi, Echambakkam, Buhari, Church, Kottivakkam (Bigboss)', stops: [{ t: '6:45 AM', n: 'Ambika Appalam' }, { t: '6:46 AM', n: 'Indira Nagar PK' }, { t: '6:47 AM', n: 'Indira Nagar CPWD' }, { t: '', n: 'Jayanthi Theatre' }, { t: '6:52 AM', n: 'Srinivasapuram (Bata Showroom)' }, { t: '6:56 AM', n: 'Palavakkam (Antony Church)' }, { t: '6:57 AM', n: 'Neelankarai (Buhari Hotel)' }, { t: '6:58 AM', n: 'Vettuvankani Church' }, { t: '7:00 AM', n: 'Echambakkam (Bus Stop)' }, { t: '7:12 AM', n: 'Uthandi (Toll Gate)' }, { t: '7:13 AM', n: 'Kannathur' }, { t: '7:40 AM', n: 'College' }] },
+        { no: '38', zone: 'Adyar, OMR & ECR', contact: ['9962191136', '9962404780'], stops: [{ t: '6:40 AM', n: 'Jayanthi Theatre' }, { t: '6:42 AM', n: 'Post Office' }, { t: '6:43 AM', n: 'IG BS' }, { t: '6:50 AM', n: 'Kandanchavadi' }, { t: '6:53 AM', n: 'Perungudi BS' }, { t: '6:58 AM', n: 'Thoraipakkam BS' }, { t: '7:00 AM', n: 'Jain College' }, { t: '7:02 AM', n: 'Mettukuppam' }, { t: '7:04 AM', n: 'PTC Qtrs' }, { t: '7:09 AM', n: 'Karapakkam BS' }, { t: '7:11 AM', n: 'Dollar Biscuit' }, { t: '7:40 AM', n: 'College' }] },
+        { no: '39', zone: 'South & Tambaram', contact: ['8668146046', '9382701648'], stops: [{ t: '6:40 AM', n: 'Guindy RS' }, { t: '6:42 AM', n: 'Guru Nanak College' }, { t: '6:47 AM', n: 'Dandeeswaran' }, { t: '6:50 AM', n: 'Vijayanagar' }, { t: '6:53 AM', n: 'Tansi Nagar' }, { t: '6:54 AM', n: 'Baby Nagar' }, { t: '6:58 AM', n: 'Taramani Church' }, { t: '7:00 AM', n: 'Kalyanamandapam' }, { t: '7:40 AM', n: 'College' }] },
+        { no: '40', zone: 'South & Tambaram', contact: ['9677012278', '938216263'], stops: [{ t: '6:20 AM', n: 'Nesapakkam (Golden Jubilee Block)' }, { t: '6:42 AM', n: "Velachery 100' Road (opp. Sangeetha Hotel)" }, { t: '6:42 AM', n: 'Erikarai' }, { t: '6:43 AM', n: 'opp. Murugan KM' }, { t: '6:44 AM', n: 'Metro Water' }, { t: '6:46 AM', n: 'Vijayanagar BS' }, { t: '6:50 AM', n: 'Kaiveli' }, { t: '6:57 AM', n: 'Oil Mill' }, { t: '6:58 AM', n: 'Asan College' }, { t: '7:40 AM', n: 'College' }] },
+        { no: '41', zone: 'South & Tambaram', contact: ['9791179434', '8838901753'], stops: [{ t: '6:40 AM', n: 'East Tambaram (UCO Bank)' }, { t: '6:43 AM', n: 'Aadhi Nagar BS' }, { t: '6:45 AM', n: 'Selaiyur PS' }, { t: '6:47 AM', n: 'Coromandel Flats' }, { t: '6:52 AM', n: 'Camp Road' }, { t: '6:55 AM', n: 'Mahalakshmi Nagar' }, { t: '6:57 AM', n: 'Kamarajapuram' }, { t: '7:00 AM', n: 'Gowrivakkam' }, { t: '7:02 AM', n: 'Medavakkam Koot Road' }, { t: '', n: 'Medavakkam (S. Nallur Road)' }, { t: '7:40 AM', n: 'College' }] },
+        { no: '42', zone: 'South & Tambaram', contact: ['9791179434', '8838901753'], stops: [{ t: '6:40 AM', n: 'Devaraj Nagar (Bharath Engg)' }, { t: '6:41 AM', n: 'Indira Nagar' }, { t: '6:43 AM', n: 'Camp Road' }, { t: '6:47 AM', n: 'Rajakilpakkam' }, { t: '6:51 AM', n: 'Sembakkam' }, { t: '6:56 AM', n: 'Santhoshapuram' }, { t: '6:57 AM', n: 'Puthukoil' }, { t: '7:00 AM', n: 'Medavakkam' }, { t: '7:02 AM', n: 'Perumbakkam' }, { t: '7:03 AM', n: 'Global BS' }, { t: '7:40 AM', n: 'College' }] }
+  ];
+  var ZONES = ["All", "Central & Mylapore", "Adyar, OMR & ECR", "West & Anna Nagar", "South & Tambaram", "North Chennai", "Chengalpattu & Kalpakkam"];
+  var AREAS = ["Mylapore", "Velachery", "Anna Nagar", "Adyar", "T. Nagar", "Tambaram", "Sholinganallur"];
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function mark(s, q) {
+    s = esc(s); if (!q) return s;
+    var i = s.toLowerCase().indexOf(esc(q).toLowerCase());
+    return i < 0 ? s : s.slice(0, i) + "<mark>" + s.slice(i, i + esc(q).length) + "</mark>" + s.slice(i + esc(q).length);
+  }
+  function matches(r, q) {
+    if (!q) return true;
+    var n = q.toLowerCase(), num = String(parseInt(r.no, 10));
+    return r.no === n || num === n.replace(/^route\s*/, "") || r.zone.toLowerCase().indexOf(n) > -1 ||
+      (r.via || "").toLowerCase().indexOf(n) > -1 || (r.returnNote || "").toLowerCase().indexOf(n) > -1 ||
+      r.stops.some(function (s) { return s.n.toLowerCase().indexOf(n) > -1; });
+  }
+  function routeHTML(r, q, tag) {
+    var s = r.stops, meta = [];
+    if (r.via) meta.push("Via " + esc(r.via));
+    if (r.returnNote) meta.push(mark(r.returnNote, q));
+    meta.push("Coordinator: " + r.contact.map(function (p) { return '<a href="tel:' + p + '">' + p + "</a>"; }).join(" / "));
+    return '<div class="cl-route__head"><span class="cl-route__time">' + s[0].t + " → " + s[s.length - 1].t + "</span><" + tag + ">" + mark(s[0].n, q) + ' → College</' + tag + '><span class="cl-route__no">Route ' + r.no + "</span></div>" +
+      '<ol class="cl-route__stops">' + s.map(function (x, i) { return "<li><span>" + (x.t ? "<b>" + x.t + "</b> " : "") + mark(x.n, q) + "</span>" + (i < s.length - 1 ? '<svg width="9" height="12" aria-hidden="true"><use href="#i-next-stop"/></svg>' : "") + "</li>"; }).join("") + "</ol>" +
+      '<p class="cl-route__meta">' + meta.join(" · ") + "</p>";
+  }
+
+  // Area finder in the section: shows the first route that serves the search
+  var areasEl = $("[data-route-areas]"), card = $("[data-route-card]"), input = $("[data-route-input]"), query = "Adyar";
+  function render() {
+    var q = query.trim(), n = q.toLowerCase(), hits = ROUTES.filter(function (r) { return matches(r, q); });
+    function rank(r) { return r.stops.some(function (s) { return s.n.toLowerCase().indexOf(n) > -1; }) ? 0 : 1; }
+    hits.sort(function (a, b) { return rank(a) - rank(b); });
+    areasEl.innerHTML = AREAS.map(function (n) { return '<button type="button" aria-pressed="' + (n.toLowerCase() === q.toLowerCase()) + '" data-area="' + n + '">' + n + "</button>"; }).join("");
+    if (!q) hits = [];
+    card.innerHTML = hits.length
+      ? routeHTML(hits[0], q, "h3") + '<button type="button" class="cl-route__more" data-routes-open="' + esc(q) + '">' + (hits.length > 1 ? "See all " + hits.length + " routes serving " + esc(q) : "Open in all bus routes") + ' <svg width="14" height="14"><use href="#i-move-right"/></svg></button>'
+      : '<p class="cl-route__none">' + (q ? "No stop named “" + esc(q) + "” yet. Try a nearby main road or landmark." : "Type your area, a stop or a route number.") + '</p><button type="button" class="cl-route__more" data-routes-open="">Browse all ' + ROUTES.length + ' routes <svg width="14" height="14"><use href="#i-move-right"/></svg></button>';
+  }
+  areasEl.addEventListener("click", function (e) { var b = e.target.closest("[data-area]"); if (b) { query = input.value = b.dataset.area; render(); } });
+  input.addEventListener("input", function () { query = input.value; render(); });
+  $("[data-route-form]").addEventListener("submit", function (e) { e.preventDefault(); });
+  render();
+
+  // All bus routes pop-up: search any stop, landmark, area or route number, and filter by zone
+  var dlg = $("[data-routes]"), list = $("[data-routes-list]"), find = $("[data-routes-q]"), zonesEl = $("[data-routes-zones]"), countEl = $("[data-routes-count]"), zone = "All";
+  function renderAll() {
+    var q = find.value.trim(), shown = ROUTES.filter(function (r) { return (zone === "All" || r.zone === zone) && matches(r, q); });
+    zonesEl.innerHTML = ZONES.map(function (z) { return '<button type="button" aria-pressed="' + (z === zone) + '" data-zone="' + z + '">' + z + (z === "All" ? " (" + ROUTES.length + ")" : "") + "</button>"; }).join("");
+    countEl.textContent = shown.length === ROUTES.length ? "Showing all " + ROUTES.length + " routes" : "Showing " + shown.length + " of " + ROUTES.length + " routes";
+    list.innerHTML = shown.length ? shown.map(function (r) { return '<li class="cl-route__card">' + routeHTML(r, q, "h3") + "</li>"; }).join("")
+      : '<li class="cl-routes__empty"><p>No matching bus routes found.</p><button type="button" class="btn cl-btn cl-btn--line" data-routes-reset>Reset search &amp; zones</button></li>';
+  }
+  function openRoutes(q) { zone = "All"; find.value = q || ""; renderAll(); dlg.showModal(); list.scrollTop = 0; }
+  document.addEventListener("click", function (e) { var b = e.target.closest("[data-routes-open]"); if (b) { e.preventDefault(); openRoutes(b.dataset.routesOpen); } });
+  zonesEl.addEventListener("click", function (e) { var b = e.target.closest("[data-zone]"); if (b) { zone = b.dataset.zone; renderAll(); } });
+  list.addEventListener("click", function (e) { if (e.target.closest("[data-routes-reset]")) { zone = "All"; find.value = ""; renderAll(); find.focus(); } });
+  find.addEventListener("input", renderAll);
+  $("[data-routes-close]").addEventListener("click", function () { dlg.close(); });
+  dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+})();
+</script>
+</body>
+</html>

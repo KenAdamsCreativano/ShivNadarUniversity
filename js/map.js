@@ -204,6 +204,11 @@
     setPhoto(view, 0);
 
     var target = { tx: W / 2 - P[0], ty: H * 0.86 - P[1], rx: TILT, rz: 0, s: scrolling() ? 1.5 : 2.1 };
+    // Spots near the image edge: shift sideways so the tilted map still fills the frame
+    var sw = stage.offsetWidth, pad = W * 0.12, edge = w / 2 + 24;
+    target.tx = Math.min(target.tx, (target.s - 1) * P[0] - pad);
+    target.tx = Math.max(target.tx, W - P[0] - target.s * (sw - P[0]) + pad);
+    target.tx = Math.min(Math.max(target.tx, edge - P[0]), W - edge - P[0]);   // the photo card stays whole
     view.style.transition = "none";
     view.style.transform = boardTransform(target, false);
     stage.offsetWidth; // apply the start state before animating

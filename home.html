@@ -27,6 +27,9 @@
   <symbol id="i-chev-r" viewBox="0 0 14 14" fill="none"><path d="M5.25 10.5L8.75 7L5.25 3.5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="black"/></symbol>
   <symbol id="i-menu" viewBox="0 0 14 14" fill="none"><path d="M2.33325 2.91675H11.6666M2.33325 7.00008H11.6666M2.33325 11.0834H11.6666" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/></symbol>
   <symbol id="i-arrow-r" viewBox="0 0 24 24"><path d="M5 12h14m-6-6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-chev-r2" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9a2 2 0 0 1-2 2H6l-4 4V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2z"/><path d="M18 9h2a2 2 0 0 1 2 2v11l-4-4h-6a2 2 0 0 1-2-2v-1"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></symbol>
   <symbol id="i-chev-d" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-car-prev" viewBox="0 0 24 32" fill="none"><path d="M14 10L8 16L14 22" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></symbol>
   <symbol id="i-car-next" viewBox="0 0 24 32" fill="none"><path d="M10 10L16 16L10 22" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></symbol>
@@ -76,8 +79,9 @@
       </a>
 
       <nav class="site-header__nav" aria-label="Utility">
-        <a href="#campus">Visit Campus</a>
-        <a href="mailto:admissions@snuchennai.edu.in">Contact Admissions</a>
+        <a href="campus-life.html">Campus Life</a>
+        <a href="scholarships.html">Scholarship</a>
+        <a href="#foot-q" class="sch-hsearch" data-focus-search aria-label="Search the site"><svg width="14" height="14"><use href="#i-search"/></svg></a>
         <button class="btn btn--blue menu-btn" data-menu-open aria-controls="site-menu" aria-expanded="false"><svg width="14" height="14"><use href="#i-menu"/></svg>Menu</button>
       </nav>
     </div>
@@ -87,27 +91,26 @@
 <main>
 <!-- ========== Hero banner ========== -->
 <section class="hero" aria-labelledby="hero-title">
-  <div class="hero__grid">
-    <div class="hero__copy">
-      <h1 class="hero__title" id="hero-title"><span><span class="hw" style="--i:0">Where</span></span><span><span class="hw" style="--i:1">curious</span></span><span><span class="hw" style="--i:2">minds</span> <span class="hw" style="--i:3">find</span></span><span class="ink"><span class="hw" style="--i:4">their</span> <span class="hw" style="--i:5">place.</span></span></h1>
-      <div class="hero__aside">
-        <p>We believe in the simple virtues of hard work and an open, curious mind.</p>
-        <a href="#apply" class="btn btn--orange" data-apply-source>Apply Now</a>
-      </div>
-    </div>
-    <div class="hero__media">
-      <video class="hero__video" autoplay muted loop playsinline preload="auto" poster="img/hero-campus-gate.jpg" aria-label="Shiv Nadar University Chennai campus video"><source src="video/hero.webm" type="video/webm"></video>
+  <div class="hero__copy">
+    <h1 class="hero__title" id="hero-title"><span class="hero__line"><span class="hw" style="--i:0">Where</span> <span class="hw" style="--i:1">curious</span> <span class="hw" style="--i:2">minds</span></span> <span class="hero__line"><span class="hw" style="--i:3">find</span> <span class="ink"><span class="hw" style="--i:4">their</span> <span class="hw" style="--i:5">place.</span></span></span></h1>
+    <div class="hero__aside">
+      <p>We believe in the simple virtues of hard work and an open, curious mind.</p>
+      <a href="academics.html" class="btn btn--orange">View Programs</a>
     </div>
   </div>
+  <div class="hero__media">
+    <img class="hero__img" src="img/hero-tower.webp" width="1792" height="768" alt="The clock tower above the amphitheatre at sunset" fetchpriority="high">
+    <svg class="hero__badge" viewBox="0 0 120 120" role="img" aria-label="100% merit. No management quota, every seat is earned.">
+        <circle cx="60" cy="60" r="60" fill="#2160ad"/>
+        <path id="hero-ring" d="M60 107a47 47 0 1 1 0-94a47 47 0 1 1 0 94" fill="none"/>
+        <g class="hero__badge-spin"><text class="hero__badge-ring"><textPath href="#hero-ring" startOffset="6.6%">NO MANAGEMENT QUOTA</textPath><textPath href="#hero-ring" startOffset="59.2%">EVERY SEAT IS EARNED</textPath></text></g>
+        <g class="hero__badge-mid" transform="rotate(-12 60 60)"><text x="60" y="58.4" text-anchor="middle">100%</text><text x="60" y="79.4" text-anchor="middle">MERIT</text></g>
+      </svg>
+  </div>
 
-  <div class="dock" id="apply" data-dock data-apply-slot>
-    <a href="#" class="icon-btn dock__dl" aria-label="Download brochure"><svg width="20" height="20"><use href="#i-download"/></svg></a>
-    <a href="#" class="btn btn--orange dock__apply">Apply Now</a>
-    <form class="dock__search" role="search" data-search>
-      <svg width="16" height="16"><use href="#i-search"/></svg>
-      <label class="sr-only" for="dock-q">Search programs</label>
-      <input id="dock-q" type="search" name="q" placeholder="Search “programs”" autocomplete="off">
-    </form>
+  <div class="dock" id="apply" data-dock>
+    <a class="icon-btn dock__dl" aria-label="Download brochure"><svg width="20" height="20"><use href="#i-download"/></svg></a>
+    <a href="https://www.snuchennai.edu.in/admissions/" class="btn btn--orange" target="_blank" rel="noopener">Apply Now</a>
     <button class="icon-btn dock__bot" aria-label="Chat with our assistant"><svg width="20" height="20"><use href="#i-bot"/></svg></button>
   </div>
 </section>
@@ -139,61 +142,60 @@
   </div>
 </section>
 
-<!-- ========== 3. Campus map ========== -->
+<!-- ========== 3. Merit & campus life ========== -->
+<section class="life" aria-label="Scholarships and campus life">
+  <div class="merit">
+    <p class="merit__copy"><span>Merit Tuition Waiver</span><b><i>Your scores can</i> pay your tuition.</b></p>
+    <div class="merit__opts">
+      <span>SNUCEE</span>
+      <span>Class XII</span>
+      <span>JEE/CLAT</span>
+    </div>
+    <a href="scholarships.html" class="merit__go">Check Eligibility <svg width="18" height="18" aria-hidden="true"><use href="#i-chev-r2"/></svg></a>
+  </div>
+  <div class="life__grid">
+    <article class="life__card">
+      <h2 class="life__title">A home away <i>from home.</i></h2>
+      <img src="img/hostel-room.webp" width="515" height="179" alt="A student studying at his desk in a hostel room" loading="lazy">
+      <ul class="life__list">
+        <li>AC and non-AC rooms, Wi-Fi, common lounges and friends next door</li>
+        <li>Resident wardens, 24/7 security, healthy mess and on-campus care</li>
+      </ul>
+      <a href="campus-life.html#hostel" class="btn btn--orange life__btn">View hostel</a>
+    </article>
+    <article class="life__card">
+      <h2 class="life__title">Championship grounds, <i>daily play.</i></h2>
+      <img src="img/cl/sport-tabletennis.webp" width="1696" height="986" alt="Students playing table tennis in the indoor sports hall" loading="lazy">
+      <ul class="life__list">
+        <li><b>Indoor</b> basketball, badminton, squash, table tennis...</li>
+        <li><b>Outdoor</b> Cricket ground, tennis courts and fitness centres for boys and girls.</li>
+        <li><b>Dedicated coach</b> Inter-university leagues and the annual sports fest.</li>
+      </ul>
+      <a href="campus-life.html#sports" class="btn btn--orange life__btn">View sports</a>
+    </article>
+    <article class="life__card">
+      <h2 class="life__title">Talent, never <i>held back by cost.</i></h2>
+      <img src="img/scholarship-day.webp" width="427" height="150" alt="A student receiving an award at Scholarship Day" loading="lazy">
+      <ul class="life__list">
+        <li><b>Merit</b> Tuition waivers for top SNUCEE, Class XII, JEE and CLAT performers</li>
+        <li><b>Sports</b> Fee waivers and training support for state, national and international athletes</li>
+        <li><b>Need-based</b> Shiv Nadar Foundation support for deserving students</li>
+      </ul>
+      <a href="scholarships.html" class="btn btn--orange life__btn">View scholarships</a>
+    </article>
+  </div>
+</section>
+
+<!-- ========== 4. Campus map ========== -->
 <section class="campus-map" id="campus" aria-label="Campus map">
   <div class="wrap">
-    <div class="map" data-map>
-      <div class="map__scroller" data-map-scroller>
-      <div class="map__stage" data-map-stage>
-        <img class="map__img" src="img/campus-map.webp" width="1320" height="617" alt="Aerial view of the Shiv Nadar University Chennai campus" loading="lazy">
-        <a href="#" class="pin" data-cat="academic" style="left:60%;top:7.6%"><svg width="14" height="14"><use href="#i-scale"/></svg>Shiv Nadar School of Law</a>
-        <a href="#" class="pin" data-cat="sports" style="left:19.4%;top:31.8%"><svg width="14" height="14"><use href="#i-trophy"/></svg>SSN Cricket Field</a>
-        <a href="#" class="pin" data-cat="academic" style="left:63.7%;top:31.6%"><svg width="14" height="14"><use href="#i-briefcase"/></svg>SSN School of Management</a>
-        <a href="#" class="pin" data-cat="student-life facilities" style="left:37.6%;top:42.4%"><svg width="14" height="14"><use href="#i-people"/></svg>Mini Auditorium</a>
-        <button type="button" class="pin pin--spot" data-cat="clock-tower" data-spot="spot-tower" style="left:51.8%;top:25.6%" aria-haspopup="dialog" aria-controls="spot-tower">Clock Tower</button>
-        <span class="spot-ground" aria-hidden="true" style="left:51.8%;top:25.6%"></span>
-        <div class="spot-view" id="spot-tower" role="dialog" aria-labelledby="spot-tower-title" hidden style="left:51.8%;top:25.6%">
-          <div class="spot-view__card">
-            <div class="spot-view__photos">
-              <img src="img/map/tower-haze.webp" width="520" height="650" alt="The clock tower above the amphitheatre in the morning haze" loading="lazy" class="is-on">
-              <img src="img/map/tower-steps.webp" width="520" height="650" alt="The clock tower at the top of the amphitheatre steps" loading="lazy">
-              <img src="img/map/tower-dusk.webp" width="520" height="650" alt="The clock tower against the evening sky" loading="lazy">
-              <img src="img/map/tower-pool.webp" width="520" height="650" alt="The clock tower rising from its reflecting pool" loading="lazy">
-            </div>
-            <div class="spot-view__bar">
-              <div><h3 id="spot-tower-title">Clock Tower</h3><p><span data-spot-count>1</span> of 4 · Amphitheatre</p></div>
-              <div class="spot-view__nav">
-                <button type="button" data-spot-step="-1" aria-label="Previous photo"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 3.5 5 7l3.5 3.5"/></svg></button>
-                <button type="button" data-spot-step="1" aria-label="Next photo"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 3.5 9 7l-3.5 3.5"/></svg></button>
-              </div>
-            </div>
-            <button type="button" class="spot-view__close" data-spot-close aria-label="Close the clock tower view"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7"/></svg></button>
-          </div>
-        </div>
-      </div>
-      </div>
-      <span class="map__hint">Swipe to explore</span>
-      <span class="map__wheel-hint" aria-hidden="true"></span>
-      <div class="map__filters" role="group" aria-label="Filter places">
-        <button class="map__filter is-active" data-filter="all" aria-pressed="true">All</button>
-        <button class="map__filter" data-filter="academic" aria-pressed="false">Academic</button>
-        <button class="map__filter" data-filter="sports" aria-pressed="false">Sports</button>
-        <button class="map__filter" data-filter="student-life" aria-pressed="false">Student Life</button>
-        <button class="map__filter" data-filter="facilities" aria-pressed="false">Facilities</button>
-        <button class="map__filter" data-filter="clock-tower" aria-pressed="false">Clock Tower</button>
-      </div>
-      <div class="map__controls">
-        <button class="map__ctrl" data-map-reset aria-label="Reset view (north up)"><svg width="14" height="14"><use href="#i-north"/></svg></button>
-        <div class="map__zoom">
-          <button class="map__ctrl" data-map-zoom="1" aria-label="Zoom in"><svg width="14" height="14"><use href="#i-plus"/></svg></button>
-          <button class="map__ctrl" data-map-zoom="-1" aria-label="Zoom out"><svg width="14" height="14"><use href="#i-minus"/></svg></button>
-        </div>
-      </div>
+    <div class="cl-map__card">
+      <iframe src="map-3d.html?embed=map" title="Interactive 3D campus map" loading="lazy" allow="fullscreen"></iframe>
     </div>
   </div>
 </section>
 
-<!-- ========== 4. Pillars ========== -->
+<!-- ========== 5. Pillars ========== -->
 <section class="pillars" aria-label="Why SNU Chennai" data-tabs>
   <div class="tabs" role="tablist">
     <button class="tab is-active" role="tab" aria-selected="true" aria-controls="p-legacy" id="t-legacy">Legacy of Excellence</button>
@@ -219,7 +221,7 @@
   </div>
 </section>
 
-<!-- ========== 5. Achievements ========== -->
+<!-- ========== 6. Achievements ========== -->
 <section class="achievers" aria-label="Student achievements">
   <div class="wrap">
     <div class="carousel" data-carousel data-interval="10000">
@@ -282,7 +284,7 @@
   </div>
 </section>
 
-<!-- ========== 6. News & Events ========== -->
+<!-- ========== 7. News & Events ========== -->
 <section class="news" aria-label="News and events" data-news>
   <div class="wrap">
     <div class="news__head">
@@ -292,7 +294,7 @@
         <button class="chip" data-filter="events" aria-pressed="false">Events</button>
         <button class="chip" data-filter="upcoming" aria-pressed="false">Upcoming events</button>
       </div>
-      <a href="#" class="news__all">All news &amp; events <svg width="15" height="15"><use href="#i-arrow-circle"/></svg></a>
+      <a class="news__all">All news &amp; events <svg width="15" height="15"><use href="#i-arrow-circle"/></svg></a>
     </div>
     <div class="news__grid">
       <div class="news__col">
@@ -329,9 +331,32 @@
     <p class="news__empty" data-news-empty hidden>No upcoming events right now. Check back soon.</p>
   </div>
 </section>
+
+<!-- ========== 8. Ready when you are ========== -->
+<section class="ready" aria-labelledby="ready-title">
+  <h2 class="ready__title" id="ready-title">Ready when <i>you are.</i></h2>
+  <div class="ready__grid">
+    <div class="ready__card">
+      <span class="ready__icon"><svg width="24" height="24" aria-hidden="true"><use href="#i-chat"/></svg></span>
+      <div>
+        <h3>Talk to a counsellor</h3>
+        <p>Questions about programmes, fees or scholarships? Call 1800 208 1199 (toll-free) or chat with us.</p>
+        <a class="ready__btn">Call admissions</a>
+      </div>
+    </div>
+    <div class="ready__card">
+      <span class="ready__icon"><svg width="24" height="24" aria-hidden="true"><use href="#i-zap"/></svg></span>
+      <div>
+        <h3>Apply for 2027-28</h3>
+        <p>Applications are open for all undergraduate programmes, MBA, M.Tech and PhD.</p>
+        <a class="btn btn--orange ready__btn">Apply Now</a>
+      </div>
+    </div>
+  </div>
+</section>
 </main>
 
-<!-- ========== 7. Footer ========== -->
+<!-- ========== 9. Footer ========== -->
 <footer class="footer">
   <div class="wrap">
     <div class="footer__top">
@@ -396,12 +421,12 @@
   </div>
   <div class="mega__body">
     <div class="mega__panels">
-      <section class="mega__panel" id="mp-about" aria-label="About" hidden><a href="#" class="mega__explore"><span><strong>Explore About</strong><small>Who we are and what we stand for</small></span><span class="mega__go"><svg width="18" height="18"><use href="#i-arrow-r"/></svg></span></a><ul class="mega__links"><li><a href="#">Overview<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Vision &amp; Mission<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Leadership<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Shiv Nadar Foundation<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Governance<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Accreditations &amp; Rankings<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li></ul></section>
-      <section class="mega__panel" id="mp-academics" aria-label="Academics"><a href="#" class="mega__explore"><span><strong>Explore Academics</strong><small>Discover what and where to study</small></span><span class="mega__go"><svg width="18" height="18"><use href="#i-arrow-r"/></svg></span></a><div class="mega__acc"><button type="button" class="mega__acc-btn" aria-expanded="true" aria-controls="ma-ssn" data-mega-acc>SSN School of Engineering<svg width="14" height="14"><use href="#i-chev-d"/></svg></button><ul class="mega__links mega__links--sub" id="ma-ssn"><li><a href="engineering.html">Overview<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Biomedical Engineering<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Chemical Engineering<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Civil and Infrastructure Engineering<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Computer Science and Engineering<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Electrical and Electronics Engineering<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Electronics and Communication Engineering<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Information Technology<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Mechanical Engineering<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li></ul></div><div class="mega__acc"><button type="button" class="mega__acc-btn" aria-expanded="false" aria-controls="ma-law" data-mega-acc>Shiv Nadar School of Law<svg width="14" height="14"><use href="#i-chev-d"/></svg></button><ul class="mega__links mega__links--sub" id="ma-law" hidden><li><a href="law.html">Overview<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Programs<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Faculty<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Research<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Contact<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li></ul></div><div class="mega__acc"><button type="button" class="mega__acc-btn" aria-expanded="false" aria-controls="ma-mgmt" data-mega-acc>School of Management<svg width="14" height="14"><use href="#i-chev-d"/></svg></button><ul class="mega__links mega__links--sub" id="ma-mgmt" hidden><li><a href="management.html">Overview<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Programs<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Faculty<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Research<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Contact<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li></ul></div><div class="mega__acc"><button type="button" class="mega__acc-btn" aria-expanded="false" aria-controls="ma-com" data-mega-acc>School of Commerce<svg width="14" height="14"><use href="#i-chev-d"/></svg></button><ul class="mega__links mega__links--sub" id="ma-com" hidden><li><a href="commerce.html">Overview<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Programs<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Faculty<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Research<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Contact<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li></ul></div><div class="mega__acc"><button type="button" class="mega__acc-btn" aria-expanded="false" aria-controls="ma-sh" data-mega-acc>School of Science &amp; Humanities<svg width="14" height="14"><use href="#i-chev-d"/></svg></button><ul class="mega__links mega__links--sub" id="ma-sh" hidden><li><a href="science.html">Overview<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Programs<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Faculty<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Research<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Contact<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li></ul></div></section>
-      <section class="mega__panel" id="mp-admissions" aria-label="Admissions" hidden><a href="#" class="mega__explore"><span><strong>Explore Admissions</strong><small>How to apply, eligibility and fees</small></span><span class="mega__go"><svg width="18" height="18"><use href="#i-arrow-r"/></svg></span></a><ul class="mega__links"><li><a href="#">Undergraduate Admissions<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Postgraduate Admissions<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Eligibility<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Fee Structure<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Scholarships<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Admissions FAQs<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Contact Admissions<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li></ul></section>
-      <section class="mega__panel" id="mp-research" aria-label="Research" hidden><a href="#" class="mega__explore"><span><strong>Explore Research</strong><small>Centres, projects and publications</small></span><span class="mega__go"><svg width="18" height="18"><use href="#i-arrow-r"/></svg></span></a><ul class="mega__links"><li><a href="#">Research Overview<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Centres of Excellence<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Funded Projects<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Publications<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">IPR Committee<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li></ul></section>
-      <section class="mega__panel" id="mp-campus" aria-label="Campus Life" hidden><a href="#" class="mega__explore"><span><strong>Explore Campus Life</strong><small>Life beyond the classroom</small></span><span class="mega__go"><svg width="18" height="18"><use href="#i-arrow-r"/></svg></span></a><ul class="mega__links"><li><a href="#">Campus Tour<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Hostels<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Sports<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Clubs &amp; Societies<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Student Counselling<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Bus Routes<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li></ul></section>
-      <section class="mega__panel" id="mp-careers" aria-label="Careers" hidden><a href="#" class="mega__explore"><span><strong>Explore Careers</strong><small>Placements and opportunities</small></span><span class="mega__go"><svg width="18" height="18"><use href="#i-arrow-r"/></svg></span></a><ul class="mega__links"><li><a href="#">Placements<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Our Recruiters<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Careers at SNU Chennai<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Infohub - Faculty and Staff<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li></ul></section>
+      <section class="mega__panel" id="mp-about" aria-label="About" hidden><a class="mega__explore"><span><strong>Explore About</strong><small>Who we are and what we stand for</small></span><span class="mega__go"><svg width="18" height="18"><use href="#i-arrow-r"/></svg></span></a><ul class="mega__links"><li><a href="#">Overview<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Vision &amp; Mission<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Leadership<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Shiv Nadar Foundation<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Governance<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Accreditations &amp; Rankings<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li></ul></section>
+      <section class="mega__panel" id="mp-academics" aria-label="Academics"><a href="academics.html" class="mega__explore"><span><strong>Explore Academics</strong><small>Discover what and where to study</small></span><span class="mega__go"><svg width="18" height="18"><use href="#i-arrow-r"/></svg></span></a><div class="mega__acc"><button type="button" class="mega__acc-btn" aria-expanded="true" aria-controls="ma-ssn" data-mega-acc>SSN School of Engineering<svg width="14" height="14"><use href="#i-chev-d"/></svg></button><ul class="mega__links mega__links--sub" id="ma-ssn"><li><a href="engineering.html">Overview<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Biomedical Engineering<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Chemical Engineering<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Civil and Infrastructure Engineering<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="cse.html">Computer Science and Engineering<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Electrical and Electronics Engineering<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Electronics and Communication Engineering<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Information Technology<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Mechanical Engineering<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li></ul></div><div class="mega__acc"><button type="button" class="mega__acc-btn" aria-expanded="false" aria-controls="ma-law" data-mega-acc>Shiv Nadar School of Law<svg width="14" height="14"><use href="#i-chev-d"/></svg></button><ul class="mega__links mega__links--sub" id="ma-law" hidden><li><a href="law.html">Overview<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Programs<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Faculty<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Research<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Contact<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li></ul></div><div class="mega__acc"><button type="button" class="mega__acc-btn" aria-expanded="false" aria-controls="ma-mgmt" data-mega-acc>School of Management<svg width="14" height="14"><use href="#i-chev-d"/></svg></button><ul class="mega__links mega__links--sub" id="ma-mgmt" hidden><li><a href="management.html">Overview<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Programs<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Faculty<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Research<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Contact<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li></ul></div><div class="mega__acc"><button type="button" class="mega__acc-btn" aria-expanded="false" aria-controls="ma-com" data-mega-acc>School of Commerce<svg width="14" height="14"><use href="#i-chev-d"/></svg></button><ul class="mega__links mega__links--sub" id="ma-com" hidden><li><a href="commerce.html">Overview<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Programs<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Faculty<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Research<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Contact<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li></ul></div><div class="mega__acc"><button type="button" class="mega__acc-btn" aria-expanded="false" aria-controls="ma-sh" data-mega-acc>School of Science &amp; Humanities<svg width="14" height="14"><use href="#i-chev-d"/></svg></button><ul class="mega__links mega__links--sub" id="ma-sh" hidden><li><a href="science.html">Overview<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Programs<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Faculty<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Research<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Contact<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li></ul></div></section>
+      <section class="mega__panel" id="mp-admissions" aria-label="Admissions" hidden><a class="mega__explore"><span><strong>Explore Admissions</strong><small>How to apply, eligibility and fees</small></span><span class="mega__go"><svg width="18" height="18"><use href="#i-arrow-r"/></svg></span></a><ul class="mega__links"><li><a href="#">Undergraduate Admissions<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Postgraduate Admissions<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Eligibility<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Fee Structure<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Scholarships<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Admissions FAQs<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Contact Admissions<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li></ul></section>
+      <section class="mega__panel" id="mp-research" aria-label="Research" hidden><a class="mega__explore"><span><strong>Explore Research</strong><small>Centres, projects and publications</small></span><span class="mega__go"><svg width="18" height="18"><use href="#i-arrow-r"/></svg></span></a><ul class="mega__links"><li><a href="#">Research Overview<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Centres of Excellence<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Funded Projects<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Publications<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">IPR Committee<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li></ul></section>
+      <section class="mega__panel" id="mp-campus" aria-label="Campus Life" hidden><a class="mega__explore"><span><strong>Explore Campus Life</strong><small>Life beyond the classroom</small></span><span class="mega__go"><svg width="18" height="18"><use href="#i-arrow-r"/></svg></span></a><ul class="mega__links"><li><a href="#">Campus Tour<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Hostels<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Sports<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Clubs &amp; Societies<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Student Counselling<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Bus Routes<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li></ul></section>
+      <section class="mega__panel" id="mp-careers" aria-label="Careers" hidden><a class="mega__explore"><span><strong>Explore Careers</strong><small>Placements and opportunities</small></span><span class="mega__go"><svg width="18" height="18"><use href="#i-arrow-r"/></svg></span></a><ul class="mega__links"><li><a href="#">Placements<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Our Recruiters<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Careers at SNU Chennai<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li><li><a href="#">Infohub - Faculty and Staff<svg class="mega__arrow" width="14" height="14"><use href="#i-arrow-r"/></svg></a></li></ul></section>
     </div>
     <nav class="mega__nav" aria-label="Main">
       <button type="button" class="mega__item" data-mega-target="mp-about" aria-controls="mp-about" aria-expanded="false">About</button>
@@ -426,62 +451,19 @@
 
 <script src="js/ticker.js" defer></script>
 <script src="js/menu.js" defer></script>
-<script src="js/map.js" defer></script>
 <script src="js/tabs.js" defer></script>
 <script src="js/carousel.js" defer></script>
 <script src="js/news.js" defer></script>
 <script src="js/search.js" defer></script>
 <script>
-  // Hero Apply Now travels to its dock slot in step with the scroll, over the first half screen.
-  (function () {
-    var dock = document.querySelector("[data-apply-slot]"), src = document.querySelector("[data-apply-source]");
-    if (!dock || !src) return;
-    var slot = dock.querySelector(".dock__apply"), ghost = null, target = null, ticking = false;
-    var calm = matchMedia("(prefers-reduced-motion: reduce)");
-    function slotRect() {
-      // Measure where the slot will sit with the dock opened, without disturbing the live dock.
-      var probe = dock.cloneNode(true);
-      probe.removeAttribute("id"); probe.classList.add("has-apply"); probe.style.visibility = "hidden"; probe.style.animation = "none";
-      [].forEach.call(probe.querySelectorAll("*"), function (n) { n.style.transition = "none"; n.removeAttribute("id"); });
-      dock.parentNode.appendChild(probe);
-      var r = probe.querySelector(".dock__apply").getBoundingClientRect();
-      probe.remove();
-      return r;
-    }
-    function makeGhost() {
-      ghost = src.cloneNode(true);
-      ghost.removeAttribute("data-apply-source"); ghost.classList.remove("is-away"); ghost.classList.add("apply-ghost"); ghost.setAttribute("aria-hidden", "true"); ghost.tabIndex = -1;
-      // Carry the hero button's own type and padding so the text size never jumps in flight.
-      var cs = getComputedStyle(src);
-      ghost.style.cssText = "left:0;top:0;font-size:" + cs.fontSize + ";line-height:" + cs.lineHeight + ";padding:" + cs.padding + ";animation:none;will-change:transform";
-      document.body.appendChild(ghost);
-    }
-    function dropGhost() { if (ghost) { ghost.remove(); ghost = null; } }
-    function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
-    function state(away, docked) {
-      dock.classList.toggle("has-apply", away);
-      src.classList.toggle("is-away", away);
-      slot.classList.toggle("is-landing", away && !docked);
-    }
-    function update() {
-      ticking = false;
-      if (src.offsetParent === null) { dropGhost(); dock.classList.add("has-apply"); return; }   // phones: the dock keeps its own button
-      var span = Math.max(240, innerHeight * .5), p = Math.min(1, Math.max(0, scrollY / span));
-      if (calm.matches || dock.classList.contains("is-hidden")) { dropGhost(); state(p >= .5, p >= .5); return; }
-      if (p <= 0 || p >= 1) { dropGhost(); target = null; state(p >= 1, true); return; }
-      state(true, false);
-      if (!target) target = slotRect();
-      if (!ghost) makeGhost();
-      var from = src.getBoundingClientRect(), k = ease(p), to = target;
-      var w = from.width + (to.width - from.width) * k, h = from.height + (to.height - from.height) * k;
-      ghost.style.width = w + "px"; ghost.style.height = h + "px";
-      ghost.style.transform = "translate(" + (from.left + (to.left - from.left) * k) + "px," + (from.top + (to.top - from.top) * k) + "px)";
-    }
-    function queue() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
-    update();
-    window.addEventListener("scroll", queue, { passive: true });
-    window.addEventListener("resize", function () { target = null; queue(); });
-  })();
+  // Header search icon jumps to the footer search
+  document.querySelectorAll("[data-focus-search]").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      var q = document.getElementById("foot-q"); if (!q) return;
+      e.preventDefault(); q.focus({ preventScroll: true });
+      q.scrollIntoView({ block: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    });
+  });
 </script>
 <script src="js/dock.js" defer></script>
 </body>

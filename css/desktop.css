@@ -11,25 +11,34 @@
 .site-header .ticker__dots { margin-top: 3px; }
 .site-header .logo { font-size: 21px; justify-self: center; }
 .site-header__nav { justify-self: end; display: flex; align-items: center; gap: 24px; font-size: 12px; color: #222; }
-.site-header__nav a:hover { color: var(--blue-btn); }
+.site-header__nav a[href]:hover { color: var(--blue-btn); }
+.site-header__nav a:not([href]) { cursor: default; }   /* plain labels, not links */
+.site-header__nav a[aria-current="page"] { color: var(--blue-btn); }
 .menu-btn { height: 40px; padding: 0 14px; gap: 9px; font-size: 12px; margin-left: 0; }
 
 /* ---------- Hero banner ---------- */
-/* Hero fills the first screen under the 62px header; content centred, bottom 80px kept clear for the fixed dock */
-.hero { display: flex; flex-direction: column; justify-content: center; width: 100%; min-height: calc(100vh - 62px); min-height: calc(100svh - 62px); padding: 18px 60px 80px; }
-.hero .hero__video { max-height: max(320px, calc(100svh - 160px)); }
-.hero__grid { display: grid; grid-template-columns: 1fr 51.5%; align-items: center; gap: 24px; }
-.hero__copy { display: flex; flex-wrap: wrap; align-items: center; gap: 0; padding-left: 2px; position: relative; container-type: inline-size; }
-.hero__title { font-family: var(--serif); font-weight: 400; font-size: 92px; line-height: .925; letter-spacing: -.02em; color: var(--blue-head); }
-.hero__title span { display: block; }
-.hero__title .ink { color: var(--ink); }
-.hero__aside { position: absolute; left: min(411px, calc(100% - 172px)); top: 8%; width: 172px; }
-.hero__aside p { font-size: 13px; line-height: 1.33; color: #333; margin-bottom: 16px; }
-.hero__aside .btn { height: 40px; padding: 0 13px; font-size: 12px; }
-/* Too narrow to sit beside "curious": the line and button drop below the headline */
-@container (max-width: 480px) { .hero__aside { position: static; flex-basis: 100%; width: auto; max-width: 260px; margin-top: 28px; } }
-.hero__media { border-radius: 4px; overflow: hidden; }
-.hero__media img { width: 100%; height: auto; }
+/* Headline and line above; the sunset photo rises behind them, its misty top fading into the page */
+.hero { --h: clamp(58px, 5.74vw, 100px); display: flex; flex-direction: column; justify-content: flex-end; width: 100%; min-height: calc(100vh - 62px); min-height: calc(100svh - 62px); padding: 40px 60px 106px; }
+.hero__copy { position: relative; z-index: 1; padding-left: 46px; }
+.hero__title { font-family: var(--serif); font-weight: 400; font-size: var(--h); line-height: .89; letter-spacing: -.036em; color: var(--blue-head); }
+.hero__line { display: block; }
+.hero__title .ink { font-style: italic; color: var(--ink); }
+.hero__aside { position: absolute; left: calc(46px + var(--h) * 6.96); top: calc(var(--h) * 1.54); width: 172px; }
+.hero__aside p { font-size: 14.5px; line-height: 1.31; color: #333; margin-bottom: 16px; }
+.hero__aside .btn { height: 44px; padding: 0 14px; font-size: 13px; }
+.hero__media { position: relative; container-type: inline-size; aspect-ratio: 1792 / 753; min-height: 0; margin-top: calc(var(--h) * -.18 - 5.77%); }
+.hero__img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; border-radius: 0 0 20px 20px; }
+.hero__badge { position: absolute; top: .58cqw; right: 8cqw; width: 9.9cqw; height: auto; }
+/* Narrow screens: the line and button stack under the headline; the photo crops in around the tower */
+@media (max-width: 960px) {
+  .hero { --h: clamp(58px, 8.4vw, 80px); justify-content: center; padding: 96px 40px 100px; }
+  .hero__copy { padding-left: 0; }
+  .hero__aside { position: static; width: auto; margin-top: 24px; }
+  .hero__aside p { max-width: 260px; }
+  .hero__media { aspect-ratio: auto; margin-top: -56px; }
+  .hero__img { height: min(520px, 66vw); object-fit: cover; object-position: 100% 100%; }
+  .hero__badge { top: 8px; right: 98px; width: 116px; }
+}
 
 .dock { position: fixed; left: 50%; bottom: 20px; z-index: 40; display: flex; gap: 5px; transform: translateX(-50%); transition: opacity .3s ease, transform .3s ease, visibility .3s; }
 .dock.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; transform: translate(-50%, 16px); }
@@ -44,6 +53,10 @@
 
 /* ---------- 2. Schools ---------- */
 .schools { padding: 108px 60px 180px; }
+.life { padding: 0 60px 180px; }
+.life__grid { margin-top: 204px; }
+@media (max-width: 1100px) { .merit { grid-template-columns: repeat(3, 1fr) 1.2fr; } .merit__copy { grid-column: 1 / -1; padding: 16px 24px; } .merit__opts span { min-height: 64px; border-top: 1.5px solid #e6edf4; } .merit__opts span:first-child { border-left: 0; } .life__grid { grid-template-columns: 1fr 1fr; row-gap: 80px; } }
+
 .schools__intro { max-width: 600px; margin: 0 auto 40px; text-align: center; font-size: 15px; line-height: 1.45; color: #333; }
 .schools__grid { width: 100%; display: grid; grid-template-columns: repeat(5, 1fr); }
 .school { position: relative; height: clamp(170px, 12.2vw, 240px); padding: 0 20px clamp(28px, 2.4vw, 46px); display: flex; flex-direction: column; justify-content: flex-end; border-right: 1px solid var(--ice-line); background: #fff; transition: background-color .25s, color .25s; }
@@ -86,6 +99,8 @@
 
 /* ---------- 6. News ---------- */
 .news { padding: 0 0 120px; }
+.ready { padding: 80px 60px 200px; }
+@media (max-width: 900px) { .ready__grid { grid-template-columns: 1fr; max-width: 460px; gap: 10px; } }
 .news__head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 44px; }
 .news__filters { display: flex; gap: 6px; }
 .chip { height: 33px; padding: 0 9px; font-size: 13px; }
@@ -165,7 +180,6 @@
 @media (max-width: 1100px) {
   .site-header .ticker__viewport { width: 240px; }
   .site-header__nav { gap: 14px; }
-  .hero__title { font-size: clamp(60px, 7.6vw, 92px); }
   .tabs, .pillar { width: min(673px, 100%); }
   .pillar { grid-template-columns: minmax(0, 381px) 1fr; }
   .pillar img { width: 100%; height: auto; aspect-ratio: 381 / 292; }
@@ -196,3 +210,7 @@
   .footer__contact > div { margin-bottom: 0; }
   .footer__links { padding-left: 0; }
 }
+
+/* CSE page: desktop subtexts 2px larger again */
+.dp-page .cl-hero p, .dp-page .cl-end p, .dp-page .dp-row__text p, .dp-page .dp-progs ul, .dp-page .dp-sub { font-size: 16px; }
+.dp-page .dp-table .dp-note, .dp-page .dw__body { font-size: 18px; }
