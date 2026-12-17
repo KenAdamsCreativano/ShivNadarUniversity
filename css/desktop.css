@@ -18,7 +18,7 @@
 
 /* ---------- Hero banner ---------- */
 /* Headline and line above; the sunset photo rises behind them, its misty top fading into the page */
-.hero { --h: clamp(58px, 5.74vw, 100px); display: flex; flex-direction: column; justify-content: flex-end; width: 100%; min-height: calc(100vh - 62px); min-height: calc(100svh - 62px); padding: 40px 60px 106px; }
+.hero { --h: clamp(58px, 5.74vw, 100px); display: flex; flex-direction: column; justify-content: flex-end; width: 100%; min-height: calc(100vh - 62px); min-height: calc(100svh - 62px); padding: 80px 60px 106px; }
 .hero__copy { position: relative; z-index: 1; padding-left: 46px; }
 .hero__title { font-family: var(--serif); font-weight: 400; font-size: var(--h); line-height: .89; letter-spacing: -.036em; color: var(--blue-head); }
 .hero__line { display: block; }
