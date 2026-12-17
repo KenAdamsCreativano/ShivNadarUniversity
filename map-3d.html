@@ -1473,6 +1473,8 @@ function setFade(k) {
     m.color.copy(m.userData.base).lerp(haze, a);
   }
   scene.fog.density = THREE.MathUtils.lerp(CONFIG.fog.flat, CONFIG.fog.explore, k);
+  // Clouds clear away in 3D so they never hide the place you zoomed into
+  for (const c of world.clouds) { c.userData.base ??= c.material.opacity; c.material.opacity = c.userData.base * (1 - k); c.visible = k < .99; }
 }
 
 // Slide the picture away from the panel (left on desktop, up on phones) without moving the orbit centre
